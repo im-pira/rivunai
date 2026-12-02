@@ -38,7 +38,7 @@ export class HeroFluid {
     }
 
     splat(x: number, y: number, dx: number, dy: number, turn: number) {
-        const radius = 5.5;
+        const radius = 3.85;
         const minX = Math.max(1, Math.floor(x - radius * 3));
         const maxX = Math.min(this.width - 2, Math.ceil(x + radius * 3));
         const minY = Math.max(1, Math.floor(y - radius * 3));
@@ -50,8 +50,8 @@ export class HeroFluid {
                 const oy = (row - y) / radius;
                 const influence = Math.exp(-0.7 * (ox * ox + oy * oy));
                 const index = row * this.width + col;
-                this.horizontal[index] += (dx - oy * turn) * influence;
-                this.vertical[index] += (dy + ox * turn) * influence;
+                this.horizontal[index] += (dx - oy * turn) * influence * 0.7;
+                this.vertical[index] += (dy + ox * turn) * influence * 0.7;
                 this.density[index] = Math.min(
                     2,
                     this.density[index] + influence ** 2 * 0.39,
@@ -63,7 +63,7 @@ export class HeroFluid {
     step(dt: number) {
         this.advectVelocity(dt);
         this.projectVelocity();
-        const decay = Math.exp(-dt * 1.55);
+        const decay = Math.exp(-dt * 1.8);
 
         for (let y = 1; y < this.height - 1; y++) {
             for (let x = 1; x < this.width - 1; x++) {
@@ -94,7 +94,7 @@ export class HeroFluid {
                 image.data[pixel + 2] =
                     158;
             image.data[pixel + 3] =
-                112 *
+                78 *
                 (1 - Math.exp(-this.density[index] * 1.28)) *
                 this.grain[index];
         }
