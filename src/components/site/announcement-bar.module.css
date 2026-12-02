@@ -1,33 +1,53 @@
 .smoke {
     position: absolute;
-    inset: -100% -12%;
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
-    background:
-        radial-gradient(
-            ellipse at 25% 42%,
-            var(--muted-foreground) 0%,
-            transparent 32%
-        ),
-        radial-gradient(
-            ellipse at 70% 58%,
-            var(--muted-foreground) 0%,
-            transparent 35%
-        ),
-        radial-gradient(
-            ellipse at 50% 72%,
-            var(--surface-raised) 0%,
-            transparent 40%
-        );
-    opacity: 0.16;
-    transform: translateX(-5%);
+}
 
-    @media (prefers-reduced-motion: no-preference) {
-        animation: drift 28s ease-in-out infinite alternate;
+.smoke::before,
+.smoke::after {
+    position: absolute;
+    inset: -55% -25%;
+    content: "";
+    background: url("./announcement-smoke.png") center / cover no-repeat;
+}
+
+.smoke::before {
+    transform: translate(-6%, -4%);
+}
+
+.smoke::after {
+    opacity: 0.38;
+    transform: translate(8%, 5%) rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .smoke::before {
+        animation: drift 53s ease-in-out -12s infinite alternate;
+    }
+
+    .smoke::after {
+        animation: billow 79s ease-in-out -31s infinite alternate;
     }
 }
 
 @keyframes drift {
+    45% {
+        transform: translate(1%, 10%) scale(1.08);
+    }
+
     to {
-        transform: translateX(9%) scale(1.15);
+        transform: translate(12%, -6%) scale(1.03);
+    }
+}
+
+@keyframes billow {
+    55% {
+        transform: translate(-2%, -9%) rotate(180deg) scale(1.1);
+    }
+
+    to {
+        transform: translate(-13%, 7%) rotate(180deg);
     }
 }
