@@ -27,6 +27,26 @@ the root element to select a palette.
 - Use Tailwind spacing utilities on the 4px grid, `rounded-control` for controls,
   and `rounded-panel` for panels.
 
+## Component registry
+
+The root [registry.json](registry.json) is the shadcn manifest.
+[Distributable source](src/registry/) lives under `src/registry/<item-name>/`,
+with supporting files alongside each item.
+
+- List each shipped file in the item’s `files` array with its path, registry
+  type, and an installation target where needed.
+- Declare other registry items in `registryDependencies`. Use full item URLs
+  for Rivunai dependencies once published. Bare names resolve to built-in
+  shadcn items.
+- Declare npm runtime packages in `dependencies` and tooling packages in
+  `devDependencies`.
+
+Run `pnpm registry:build` after editing the manifest or source. The shadcn CLI
+rebuilds the catalog and item JSON in `public/r/`, served by Next.js at
+`/r/registry.json` and `/r/<item-name>.json`. These generated files are ignored
+by Git. The generator replaces the entire output directory on each run.
+`pnpm build` generates them before compiling the site.
+
 ## Checks
 
 ```sh
