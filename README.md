@@ -13,6 +13,12 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000) to view the app.
 
+## Brand identity
+
+Rivunai uses a temporary white logo traced from the supplied reference. The
+website favicon and reusable `Logo` component share the same SVG. Verify usage
+rights for the reference and traced logo before public launch.
+
 ## Design tokens
 
 The website defaults to dark. Set `data-theme="light"` or `data-theme="dark"` on
