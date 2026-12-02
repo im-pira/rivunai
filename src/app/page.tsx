@@ -1,4 +1,5 @@
 import { AnnouncementBar } from "@/components/site/announcement-bar";
+import { HeroBackground } from "@/components/site/hero-background";
 import { SiteNavbar } from "@/components/site/site-navbar";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
                 <SiteNavbar />
                 <main className="flex-1">
                     <h1 className="sr-only">Rivunai</h1>
+                    <HeroBackground />
                 </main>
             </div>
         </div>
