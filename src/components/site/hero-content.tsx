@@ -28,7 +28,7 @@ export function HeroContent() {
                 </svg>
             </p>
 
-            <h1 className="mt-7 max-w-4xl text-display text-balance sm:mt-9">
+            <h1 className="mt-7 max-w-4xl text-display text-balance sm:mt-8">
                 Bring your interfaces to life.
             </h1>
 
@@ -37,7 +37,7 @@ export function HeroContent() {
                 Designed for beautiful interfaces, built to make them yours.
             </p>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10">
+            <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-9">
                 <button
                     type="button"
                     disabled

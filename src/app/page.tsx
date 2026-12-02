@@ -20,7 +20,7 @@ export default function Home() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[30%] rounded-t-2xl border border-b-0 border-border [mask-image:linear-gradient(black,transparent)]"
                 />
                 <SiteNavbar />
-                <main className="relative isolate grid min-h-svh flex-1 place-items-center px-5 pt-16 pb-28 sm:px-8 sm:pt-20 sm:pb-40">
+                <main className="relative isolate grid min-h-svh flex-1 place-items-center px-5 pt-14 pb-36 sm:px-8 sm:pt-16 sm:pb-48">
                     <HeroParticles />
                     <HeroContent />
                 </main>
