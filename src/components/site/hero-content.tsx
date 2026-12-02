@@ -1,7 +1,7 @@
 import styles from "./hero-content.module.css";
 
 const actionClass =
-    "inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-medium whitespace-nowrap";
+    "inline-flex min-h-10 items-center justify-center gap-2 rounded-control px-4 py-2 text-[13px]/5 font-medium whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150";
 
 export function HeroContent() {
     return (
@@ -34,25 +34,37 @@ export function HeroContent() {
                 Bring your interfaces to life.
             </h1>
 
-            <p className="mt-5 max-w-xl text-lead text-pretty text-muted-foreground sm:mt-6">
-                A growing library of animated and interactive React components.
-                Designed for beautiful interfaces, built to make them yours.
+            <p className="mt-5 max-w-lg text-sm/6 font-[350] text-balance text-muted-foreground sm:mt-6 sm:text-[15px]/6">
+                Craft expressive interfaces with animated, customizable React
+                components. Make every interaction feel intentional.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-9">
                 <button
                     type="button"
                     disabled
-                    className={`${actionClass} bg-accent text-accent-foreground`}
+                    className={`${actionClass} ${styles.primaryAction} bg-white text-black hover:bg-neutral-200`}
                 >
                     Explore components
                 </button>
                 <button
                     type="button"
                     disabled
-                    className={`${actionClass} border border-foreground/15 bg-foreground/5 text-foreground`}
+                    className={`${actionClass} ${styles.secondaryAction} border border-border bg-surface text-foreground hover:bg-surface-hover`}
                 >
                     Get started
+                    <svg
+                        aria-hidden="true"
+                        className="size-3.5 shrink-0 text-muted-foreground"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.15"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
+                        <path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" />
+                    </svg>
                 </button>
             </div>
         </div>
