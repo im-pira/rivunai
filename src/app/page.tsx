@@ -1,5 +1,6 @@
 import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { HeroBackground } from "@/components/site/hero-background";
+import { HeroContent } from "@/components/site/hero-content";
 import { SiteNavbar } from "@/components/site/site-navbar";
 
 export default function Home() {
@@ -18,8 +19,8 @@ export default function Home() {
                     className="pointer-events-none absolute inset-x-0 top-0 h-[30%] rounded-t-2xl border border-b-0 border-border [mask-image:linear-gradient(black,transparent)]"
                 />
                 <SiteNavbar />
-                <main className="min-h-svh flex-1">
-                    <h1 className="sr-only">Rivunai</h1>
+                <main className="grid min-h-svh flex-1 place-items-center px-5 pt-16 pb-28 sm:px-8 sm:pt-20 sm:pb-40">
+                    <HeroContent />
                 </main>
             </HeroBackground>
         </div>
