@@ -28,10 +28,33 @@ the root element to select a palette.
   `border-border`. Pair `bg-accent` with `text-accent-foreground`.
 - Use the matching hover and active colors for surfaces and accents. Use
   `outline-focus-ring` to color visible focus outlines.
-- Use the system sans-serif stack, `text-body` for body copy, and `text-heading`
-  for primary headings.
 - Use Tailwind spacing utilities on the 4px grid, `rounded-control` for controls,
   and `rounded-panel` for panels.
+
+## Typography
+
+Geist is the default for headings and prose. Geist Mono is used for code. Both
+are self-hosted through `next/font` and licensed under the SIL Open Font
+License 1.1. See the [bundled license notice](licenses/geist-ofl.txt).
+
+These conventions follow computed styles from the
+[UIBrik homepage](https://uibrik.com/) and
+[installation guide](https://uibrik.com/docs/installation). Sizes below assume
+a 16px root.
+
+| Role            | Utility                | Size                 | Weight | Line height | Tracking |
+| --------------- | ---------------------- | -------------------- | ------ | ----------- | -------- |
+| Display heading | `text-display`         | 28–76px              | 500    | 1.05        | −0.055em |
+| Section heading | `text-heading`         | 32–52px              | 500    | 1.08        | −0.045em |
+| Compact heading | `text-heading-compact` | 28–40px              | 500    | 1.1         | −0.04em  |
+| Body            | `text-body`            | 16px                 | 400    | 24px        | Normal   |
+| Lead            | `text-lead`            | 16px, 18px from `sm` | 400    | 1.625       | −0.01em  |
+| Code block      | `pre` defaults         | 13px                 | 400    | 24px        | Normal   |
+
+For documentation titles and section headings, use `text-3xl` and `text-xl`
+respectively, both with `font-semibold tracking-tight`. Use
+`text-base font-medium` for documentation subheadings. Inline code uses the
+same family and size as code blocks and inherits the surrounding line height.
 
 ## Component registry
 

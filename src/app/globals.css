@@ -40,6 +40,9 @@
 }
 
 @theme inline {
+    --font-sans: var(--font-geist), sans-serif;
+    --font-mono: var(--font-geist-mono), monospace;
+
     --color-background: var(--background);
     --color-surface: var(--surface);
     --color-surface-raised: var(--surface-raised);
@@ -73,16 +76,43 @@
     --spacing: 0.25rem;
     --text-body: 1rem;
     --text-body--line-height: 1.5;
-    --text-heading: 2.25rem;
-    --text-heading--line-height: 1.15;
-    --text-heading--letter-spacing: -0.035em;
-    --text-heading--font-weight: 600;
+    --text-body--font-weight: 400;
+    --text-display: clamp(1.75rem, 7.4vw, 4.75rem);
+    --text-display--line-height: 1.05;
+    --text-display--letter-spacing: -0.055em;
+    --text-display--font-weight: 500;
+    --text-heading: clamp(2rem, 1.2rem + 3vw, 3.25rem);
+    --text-heading--line-height: 1.08;
+    --text-heading--letter-spacing: -0.045em;
+    --text-heading--font-weight: 500;
+    --text-heading-compact: clamp(1.75rem, 1.1rem + 2.4vw, 2.5rem);
+    --text-heading-compact--line-height: 1.1;
+    --text-heading-compact--letter-spacing: -0.04em;
+    --text-heading-compact--font-weight: 500;
+    --text-code: 0.8125rem;
     --radius-control: 0.5rem;
     --radius-panel: 0.75rem;
+}
+
+@utility text-lead {
+    @apply text-base leading-relaxed font-normal tracking-[-0.01em];
+
+    @variant sm {
+        @apply text-lg leading-relaxed;
+    }
 }
 
 @layer base {
     body {
         @apply bg-background font-sans text-body text-foreground;
+    }
+
+    code,
+    pre {
+        @apply font-mono text-code font-normal;
+    }
+
+    pre {
+        @apply leading-6;
     }
 }
