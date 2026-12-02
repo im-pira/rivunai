@@ -54,6 +54,20 @@ export function SiteNavbar() {
                         </svg>
                         <span className="hidden sm:inline">Star</span>
                     </a>
+                    <button
+                        type="button"
+                        disabled
+                        className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-surface-raised px-4 text-sm font-medium text-foreground lg:inline-flex"
+                    >
+                        Sign in
+                    </button>
+                    <button
+                        type="button"
+                        disabled
+                        className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-brand-accent/75 px-4 text-sm font-medium text-black lg:inline-flex"
+                    >
+                        Get Pro
+                    </button>
                 </div>
             </nav>
         </header>
