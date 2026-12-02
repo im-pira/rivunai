@@ -1,3 +1,20 @@
+.pill {
+    color: #ababab;
+    background:
+        radial-gradient(
+            ellipse 65% 54% at 50% 114%,
+            rgb(206 206 206 / 0.2),
+            transparent
+        ),
+        linear-gradient(180deg, #202020, #111 45%, #242424);
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-bottom-color: rgb(220 220 220 / 0.46);
+    box-shadow:
+        inset 0 1px 2px rgb(255 255 255 / 0.08),
+        inset 0 -2px 4px rgb(207 207 207 / 0.14),
+        0 3px 10px -4px rgb(221 221 221 / 0.36);
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .content > * {
         animation: enter 260ms cubic-bezier(0.23, 1, 0.32, 1) backwards;

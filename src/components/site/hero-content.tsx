@@ -8,19 +8,21 @@ export function HeroContent() {
         <div
             className={`${styles.content} mx-auto flex w-full max-w-4xl flex-col items-center text-center`}
         >
-            <p className="inline-flex min-h-8 items-center gap-2 rounded-full border border-foreground/12 bg-foreground/5 px-3.5 py-1 text-xs leading-5 text-foreground/85 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)] sm:gap-2.5 sm:px-4">
-                <span
-                    aria-hidden="true"
-                    className="size-1.5 shrink-0 rounded-full bg-brand-accent/70 shadow-[0_0_8px_var(--color-brand-accent)]"
-                />
-                Open source · Built for the modern web
+            <p
+                className={`${styles.pill} inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1 text-xs leading-5 sm:gap-2.5 sm:px-4 sm:text-[13px]`}
+            >
+                <span className="shrink-0 text-white">Open source</span>
+                <span aria-hidden="true" className="opacity-65">
+                    ·
+                </span>
+                <span>Built for the modern web</span>
                 <svg
                     aria-hidden="true"
-                    className="size-3 shrink-0 text-muted-foreground"
+                    className="size-3.5 shrink-0"
                     viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.25"
+                    strokeWidth="1.15"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                 >
