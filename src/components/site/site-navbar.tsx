@@ -64,6 +64,10 @@ export function SiteNavbar() {
                     >
                         Sign in
                     </button>
+                    <span
+                        aria-hidden="true"
+                        className="hidden h-4 w-px shrink-0 bg-border lg:block"
+                    />
                     <button
                         type="button"
                         disabled
