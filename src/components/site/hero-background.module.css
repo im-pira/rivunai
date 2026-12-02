@@ -16,12 +16,13 @@
 .folds {
     position: absolute;
     inset: 0;
+    filter: blur(clamp(26px, 4vw, 62px));
     background:
-        radial-gradient(ellipse at 26% 35%, #111 0%, transparent 37%),
-        radial-gradient(ellipse at 63% 9%, #171717 0%, transparent 35%),
-        radial-gradient(ellipse at 51% 36%, #333 0%, transparent 41%),
-        radial-gradient(ellipse at 84% 48%, #292929 0%, transparent 36%),
-        radial-gradient(ellipse at 17% 12%, #303030 0%, transparent 34%);
+        radial-gradient(ellipse at 26% 35%, #111, rgb(17 17 17 / 0) 58%),
+        radial-gradient(ellipse at 63% 9%, #171717, rgb(23 23 23 / 0) 53%),
+        radial-gradient(ellipse at 51% 36%, #333, rgb(51 51 51 / 0) 60%),
+        radial-gradient(ellipse at 84% 48%, #292929, rgb(41 41 41 / 0) 58%),
+        radial-gradient(ellipse at 17% 12%, #303030, rgb(48 48 48 / 0) 54%);
 }
 
 .background::after {
@@ -33,7 +34,8 @@
         linear-gradient(
             180deg,
             transparent 12%,
-            color-mix(in srgb, var(--background) 28%, transparent) 43%,
+            color-mix(in srgb, var(--background) 18%, transparent) 35%,
+            color-mix(in srgb, var(--background) 62%, transparent) 64%,
             var(--background) 87%
         ),
         url("./hero-grain.png");
