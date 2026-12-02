@@ -3,8 +3,8 @@ import { Logo } from "./logo";
 import { NavbarSearch } from "./navbar-search";
 
 const actionClass =
-    "h-9 shrink-0 items-center justify-center px-2.5 text-xs font-normal";
-const actionPillClass = `${actionClass} rounded-full bg-surface text-foreground hover:bg-surface-hover`;
+    "shrink-0 items-center justify-center px-2.5 text-xs font-normal";
+const actionPillClass = `${actionClass} h-9 rounded-full bg-surface text-foreground hover:bg-surface-hover`;
 
 export function SiteNavbar() {
     return (
@@ -72,7 +72,7 @@ export function SiteNavbar() {
                     <button
                         type="button"
                         disabled
-                        className={`${actionClass} hidden rounded-xl bg-white text-black whitespace-nowrap shadow-sm shadow-black/30 hover:bg-neutral-200 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-150 lg:inline-flex`}
+                        className={`${actionClass} hidden h-8 rounded-xl bg-white text-black whitespace-nowrap shadow-sm shadow-black/30 hover:bg-neutral-200 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-150 lg:inline-flex`}
                     >
                         Get Pro
                     </button>
