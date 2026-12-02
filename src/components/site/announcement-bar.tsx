@@ -14,7 +14,7 @@ export function AnnouncementBar({ children }: { children: ReactNode }) {
         <aside
             aria-label="Announcement"
             data-theme="dark"
-            className="relative isolate grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center overflow-hidden border-b border-border bg-surface text-foreground"
+            className="relative isolate grid min-h-13 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center overflow-hidden border-b border-border bg-surface text-foreground"
         >
             <span className={styles.smoke} aria-hidden="true" />
             <p className="relative col-start-2 py-1.5 text-center text-xs/4 sm:text-sm/5">
