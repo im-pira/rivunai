@@ -7,7 +7,7 @@ export function SiteNavbar() {
         <header>
             <nav
                 aria-label="Main navigation"
-                className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 py-1 ps-1 pe-2 sm:grid-cols-[auto_1fr_auto] sm:gap-x-3 sm:py-2 sm:ps-2 sm:pe-3"
+                className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 py-1 ps-1 pe-2 sm:grid-cols-[auto_1fr_auto] sm:gap-x-3 sm:py-2 sm:ps-2 sm:pe-3 lg:gap-x-10 lg:px-12"
             >
                 <Link
                     href="/"
