@@ -34,7 +34,7 @@ export function HeroContent() {
                 Bring your interfaces to life.
             </h1>
 
-            <p className="mt-5 max-w-lg text-sm/6 font-[350] text-balance text-muted-foreground sm:mt-6 sm:text-[15px]/6">
+            <p className="mt-5 max-w-lg text-[13px]/6 font-[325] text-muted-foreground [text-shadow:0_0_8px_rgb(255_255_255/0.09)] sm:mt-6 sm:text-sm/6 lg:max-w-none lg:whitespace-nowrap">
                 Craft expressive interfaces with animated, customizable React
                 components. Make every interaction feel intentional.
             </p>
