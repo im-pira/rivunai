@@ -47,6 +47,14 @@ rebuilds the catalog and item JSON in `public/r/`, served by Next.js at
 by Git. The generator replaces the entire output directory on each run.
 `pnpm build` generates them before compiling the site.
 
+### Distribution verification
+
+shadcn CLI 4.23.1 installed the temporary `test-button` from Rivunai's local
+`/r/test-button.json` endpoint into separate Next.js 16.4.6 and Vite 8.4.1 React
+projects. Both production builds passed. The button appeared in Next.js's
+prerendered HTML and in the Vite production preview's DOM in headless Chrome.
+The temporary projects and button were removed after verification.
+
 ## Checks
 
 ```sh
