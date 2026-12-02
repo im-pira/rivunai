@@ -31,10 +31,10 @@ export function NavbarSearch() {
     return (
         <div
             className={cn(
-                "relative flex h-11 shrink-0 items-center overflow-hidden rounded-full bg-surface text-muted-foreground focus-within:outline-2 focus-within:outline-focus-ring",
+                "relative flex h-9 shrink-0 items-center overflow-hidden rounded-full bg-surface text-muted-foreground has-[:focus-visible]:bg-surface-hover",
                 expanded
-                    ? "w-[34vw] sm:w-[clamp(9rem,calc(100vw-30rem),20rem)]"
-                    : "w-[4.5rem]",
+                    ? "w-[40vw] sm:w-[clamp(9rem,calc(100vw-30rem),20rem)]"
+                    : "w-[6.5rem]",
                 animate &&
                     "motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-in-out",
             )}
@@ -60,10 +60,10 @@ export function NavbarSearch() {
                 aria-controls={inputId}
                 aria-keyshortcuts="Meta+K"
                 className={cn(
-                    "grid h-11 cursor-pointer touch-manipulation place-items-center rounded-full hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring active:bg-surface-active",
+                    "flex h-9 cursor-pointer touch-manipulation items-center rounded-full hover:text-foreground focus-visible:outline-none active:bg-surface-active",
                     expanded
-                        ? "w-10 shrink-0"
-                        : "absolute inset-0 justify-items-start pl-3",
+                        ? "w-8 shrink-0 justify-center"
+                        : "absolute inset-0 gap-1.5 pl-2",
                 )}
                 onClick={(event) => {
                     setAnimate(event.detail > 0);
@@ -72,16 +72,19 @@ export function NavbarSearch() {
             >
                 <svg
                     aria-hidden="true"
-                    className="size-4"
+                    className="size-3.5 shrink-0"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.5"
+                    strokeWidth="1.4"
                     strokeLinecap="round"
                 >
                     <circle cx="11" cy="11" r="6" />
                     <path d="m16 16 3.5 3.5" />
                 </svg>
+                {!expanded && (
+                    <span className="text-xs font-normal">Search</span>
+                )}
             </button>
             <input
                 ref={input}
@@ -93,7 +96,7 @@ export function NavbarSearch() {
                 autoComplete="off"
                 disabled={!expanded}
                 className={cn(
-                    "min-w-0 flex-1 bg-transparent pr-2 text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm",
+                    "min-w-0 flex-1 bg-transparent pr-2 text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-xs",
                     expanded ? "opacity-100" : "pointer-events-none opacity-0",
                     animate &&
                         "motion-safe:transition-opacity motion-safe:duration-300",
@@ -103,8 +106,8 @@ export function NavbarSearch() {
             <kbd
                 aria-hidden="true"
                 className={cn(
-                    "pointer-events-none font-mono text-xs",
-                    expanded ? "mr-3 hidden sm:block" : "absolute right-2.5",
+                    "pointer-events-none rounded-sm bg-surface-raised px-1 py-0.5 font-mono text-[10px]/3 font-normal",
+                    expanded ? "mr-2 hidden sm:block" : "absolute right-1.5",
                 )}
             >
                 ⌘K

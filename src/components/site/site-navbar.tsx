@@ -7,12 +7,12 @@ export function SiteNavbar() {
         <header>
             <nav
                 aria-label="Main navigation"
-                className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 px-3 py-1 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:px-6 sm:py-2"
+                className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 px-2 py-1 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:px-3 sm:py-2"
             >
                 <Link
                     href="/"
                     aria-label="Rivunai home"
-                    className="flex min-h-11 w-fit touch-manipulation items-center gap-2 rounded-control px-1 text-base font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-focus-ring"
+                    className="flex min-h-11 w-fit touch-manipulation items-center gap-2 rounded-control text-base font-normal tracking-tight focus-visible:outline-2 focus-visible:outline-focus-ring"
                 >
                     <Logo size={22} className="shrink-0 invert dark:invert-0" />
                     <span>Rivunai</span>
@@ -42,11 +42,11 @@ export function SiteNavbar() {
                     <a
                         href="https://github.com/im-pira/rivunai"
                         aria-label="Star Rivunai on GitHub"
-                        className="flex h-11 min-w-11 shrink-0 touch-manipulation items-center justify-center gap-2 rounded-full bg-surface px-3 text-sm font-medium text-foreground hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-active"
+                        className="flex h-9 min-w-9 shrink-0 touch-manipulation items-center justify-center gap-1.5 rounded-full bg-surface px-2.5 text-xs font-normal text-foreground hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-active"
                     >
                         <svg
                             aria-hidden="true"
-                            className="size-[18px]"
+                            className="size-3.5"
                             viewBox="0 0 24 24"
                             fill="currentColor"
                         >
