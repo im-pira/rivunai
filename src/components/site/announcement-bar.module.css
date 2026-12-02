@@ -24,22 +24,48 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .smoke::before {
-        animation: drift 44s ease-in-out -10s infinite alternate;
+        animation:
+            drift 47s ease-in-out -10s infinite,
+            swell 31s ease-in-out -4s infinite alternate;
     }
 
     .smoke::after {
-        animation: billow 67s ease-in-out -26s infinite alternate;
+        animation:
+            billow 71s ease-in-out -26s infinite,
+            swell 43s ease-in-out -17s infinite alternate;
     }
 }
 
 @keyframes drift {
-    to {
-        transform: translate(15%, 11%) scale(1.08);
+    29% {
+        transform: translate(12%, 5%);
+    }
+
+    61% {
+        transform: translate(4%, -11%);
+    }
+
+    83% {
+        transform: translate(-13%, 8%);
     }
 }
 
 @keyframes billow {
+    23% {
+        transform: translate(1%, -13%) rotate(180deg);
+    }
+
+    52% {
+        transform: translate(-16%, 4%) rotate(180deg);
+    }
+
+    76% {
+        transform: translate(-5%, 11%) rotate(180deg);
+    }
+}
+
+@keyframes swell {
     to {
-        transform: translate(-16%, -12%) rotate(180deg) scale(1.1);
+        scale: 1.14;
     }
 }
