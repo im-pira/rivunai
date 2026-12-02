@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { NavbarSearch } from "./navbar-search";
 
+const actionPillClass =
+    "h-9 shrink-0 items-center justify-center rounded-full bg-surface px-2.5 text-xs font-normal text-foreground hover:bg-surface-hover";
+
 export function SiteNavbar() {
     return (
         <header>
@@ -42,7 +45,7 @@ export function SiteNavbar() {
                     <a
                         href="https://github.com/im-pira/rivunai"
                         aria-label="Star Rivunai on GitHub"
-                        className="flex h-9 min-w-9 shrink-0 touch-manipulation items-center justify-center gap-1.5 rounded-full bg-surface px-2.5 text-xs font-normal text-foreground hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-active"
+                        className={`${actionPillClass} flex min-w-9 touch-manipulation gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-active`}
                     >
                         <svg
                             aria-hidden="true"
@@ -57,14 +60,14 @@ export function SiteNavbar() {
                     <button
                         type="button"
                         disabled
-                        className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-surface-raised px-4 text-sm font-medium text-foreground lg:inline-flex"
+                        className={`${actionPillClass} hidden whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150 lg:inline-flex`}
                     >
                         Sign in
                     </button>
                     <button
                         type="button"
                         disabled
-                        className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-brand-accent/75 px-4 text-sm font-medium text-black lg:inline-flex"
+                        className={`${actionPillClass} hidden whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150 lg:inline-flex`}
                     >
                         Get Pro
                     </button>
