@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Logo } from "./logo";
 import { NavbarSearch } from "./navbar-search";
 
-const actionPillClass =
-    "h-9 shrink-0 items-center justify-center rounded-full bg-surface px-2.5 text-xs font-normal text-foreground hover:bg-surface-hover";
+const actionClass =
+    "h-9 shrink-0 items-center justify-center px-2.5 text-xs font-normal";
+const actionPillClass = `${actionClass} rounded-full bg-surface text-foreground hover:bg-surface-hover`;
 
 export function SiteNavbar() {
     return (
@@ -71,7 +72,7 @@ export function SiteNavbar() {
                     <button
                         type="button"
                         disabled
-                        className={`${actionPillClass} hidden whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150 lg:inline-flex`}
+                        className={`${actionClass} hidden rounded-xl bg-white text-black whitespace-nowrap shadow-sm shadow-black/30 hover:bg-neutral-200 motion-safe:transition-[background-color,box-shadow] motion-safe:duration-150 lg:inline-flex`}
                     >
                         Get Pro
                     </button>
