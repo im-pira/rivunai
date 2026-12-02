@@ -7,7 +7,7 @@ export function SiteNavbar() {
         <header>
             <nav
                 aria-label="Main navigation"
-                className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 px-2 py-1 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:px-3 sm:py-2"
+                className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 py-1 ps-1 pe-2 sm:grid-cols-[auto_1fr_auto] sm:gap-x-3 sm:py-2 sm:ps-2 sm:pe-3"
             >
                 <Link
                     href="/"
@@ -18,7 +18,7 @@ export function SiteNavbar() {
                     <span>Rivunai</span>
                 </Link>
 
-                <ul className="col-span-2 row-start-2 flex items-center gap-4 px-1 text-sm text-muted-foreground sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                <ul className="col-span-2 row-start-2 flex items-center gap-4 text-sm text-muted-foreground sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-7">
                     <li>
                         <span
                             aria-disabled="true"
