@@ -62,6 +62,30 @@
     transform: translate(5%, 3%) rotate(15deg);
 }
 
+.background::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: rgb(160 160 160 / 0.2);
+    mask-image:
+        repeating-linear-gradient(
+            to right,
+            transparent 0 6px,
+            black 6.75px 8.25px,
+            transparent 9px 15px
+        ),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 6px,
+            black 6.75px 8.25px,
+            transparent 9px 15px
+        ),
+        linear-gradient(black, rgb(0 0 0 / 0.4) 20%, transparent 35%);
+    mask-composite: intersect;
+}
+
 .background::after {
     position: absolute;
     inset: 0;
