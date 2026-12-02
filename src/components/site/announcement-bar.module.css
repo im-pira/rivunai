@@ -26,60 +26,28 @@
     mask-image: radial-gradient(ellipse, #000 16%, transparent 69%);
     opacity: 0.64;
     transform: var(--rest);
-
-    @media (prefers-reduced-motion: no-preference) {
-        animation: drift var(--duration) ease-in-out var(--delay) infinite;
-    }
 }
 
 .wisp:nth-child(1) {
     --left: -10%;
     --texture-position: 15% 30%;
     --rest: translate(-12%, 5%) rotate(-6deg);
-    --pass: translate(24%, -21%) rotate(5deg) scale(1.15);
-    --return: translate(8%, 13%) rotate(2deg) scale(1.06);
-    --duration: 27s;
-    --delay: -7s;
 }
 
 .wisp:nth-child(2) {
     --left: 19%;
     --texture-position: 42% 70%;
     --rest: translate(11%, -9%) rotate(8deg);
-    --pass: translate(-20%, 16%) rotate(-4deg) scale(1.09);
-    --return: translate(-4%, -23%) rotate(-9deg) scale(1.16);
-    --duration: 38s;
-    --delay: -25s;
 }
 
 .wisp:nth-child(3) {
     --left: 47%;
     --texture-position: 68% 24%;
     --rest: translate(-8%, 15%) rotate(-5deg);
-    --pass: translate(4%, -27%) rotate(4deg) scale(1.2);
-    --return: translate(19%, -5%) rotate(8deg) scale(1.04);
-    --duration: 33s;
-    --delay: -12s;
 }
 
 .wisp:nth-child(4) {
     --left: 72%;
     --texture-position: 90% 64%;
     --rest: translate(17%, -4%) rotate(4deg);
-    --pass: translate(-29%, -11%) rotate(-8deg) scale(1.13);
-    --return: translate(-12%, 19%) rotate(2deg) scale(1.05);
-    --duration: 49s;
-    --delay: -31s;
-}
-
-@keyframes drift {
-    39% {
-        transform: var(--pass);
-        opacity: 0.86;
-    }
-
-    73% {
-        transform: var(--return);
-        opacity: 0.52;
-    }
 }
