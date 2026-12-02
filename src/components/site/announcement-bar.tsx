@@ -16,8 +16,13 @@ export function AnnouncementBar({ children }: { children: ReactNode }) {
             data-theme="dark"
             className="relative isolate grid min-h-13 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center overflow-hidden border-b border-border bg-surface text-foreground"
         >
-            <span className={styles.smoke} aria-hidden="true" />
-            <p className="relative col-start-2 py-1.5 text-center text-xs/4 sm:text-sm/5">
+            <span className={styles.smoke} aria-hidden="true">
+                <span className={styles.wisp} />
+                <span className={styles.wisp} />
+                <span className={styles.wisp} />
+                <span className={styles.wisp} />
+            </span>
+            <p className="relative col-start-2 py-1.5 text-center text-[11px]/4 font-[350] sm:text-[13px]/5">
                 {children}
             </p>
             <button
