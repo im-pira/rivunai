@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
+
 :root,
 [data-theme="dark"] {
     color-scheme: dark;
@@ -16,6 +18,7 @@
     --surface-hover: #242424;
     --surface-active: #303030;
     --focus-ring: #a3a3a3;
+    --destructive: #f87171;
 }
 
 [data-theme="light"] {
@@ -33,6 +36,7 @@
     --surface-hover: #ededed;
     --surface-active: #e0e0e0;
     --focus-ring: #666666;
+    --destructive: #b91c1c;
 }
 
 @theme inline {
@@ -49,6 +53,20 @@
     --color-surface-hover: var(--surface-hover);
     --color-surface-active: var(--surface-active);
     --color-focus-ring: var(--focus-ring);
+
+    /* shadcn roles reuse Rivunai's palette. */
+    --color-card: var(--surface);
+    --color-card-foreground: var(--foreground);
+    --color-popover: var(--surface-raised);
+    --color-popover-foreground: var(--foreground);
+    --color-primary: var(--accent);
+    --color-primary-foreground: var(--accent-foreground);
+    --color-secondary: var(--surface-raised);
+    --color-secondary-foreground: var(--foreground);
+    --color-muted: var(--surface-raised);
+    --color-input: var(--border);
+    --color-ring: var(--focus-ring);
+    --color-destructive: var(--destructive);
 }
 
 @theme {
