@@ -25,6 +25,43 @@
         radial-gradient(ellipse at 17% 12%, #303030, rgb(48 48 48 / 0) 54%);
 }
 
+.folds::before,
+.folds::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.folds::before {
+    background:
+        radial-gradient(
+            ellipse 54% 13% at 43% 34%,
+            rgb(182 182 182 / 0.14),
+            transparent 74%
+        ),
+        radial-gradient(
+            ellipse 43% 15% at 67% 43%,
+            rgb(156 156 156 / 0.1),
+            transparent 79%
+        );
+    transform: translate(-4%, -3%) rotate(-19deg);
+}
+
+.folds::after {
+    background:
+        radial-gradient(
+            ellipse 54% 13% at 69% 46%,
+            rgb(172 172 172 / 0.16),
+            transparent 76%
+        ),
+        radial-gradient(
+            ellipse 37% 17% at 34% 57%,
+            rgb(137 137 137 / 0.1),
+            transparent 80%
+        );
+    transform: translate(5%, 3%) rotate(15deg);
+}
+
 .background::after {
     position: absolute;
     inset: 0;
@@ -50,6 +87,14 @@
     .folds {
         animation: drift 24s ease-in-out infinite alternate;
     }
+
+    .folds::before {
+        animation: swell 39s ease-in-out -8s infinite alternate;
+    }
+
+    .folds::after {
+        animation: recede 51s ease-in-out -17s infinite alternate;
+    }
 }
 
 @keyframes drift {
@@ -59,5 +104,19 @@
 
     to {
         transform: translate(3%, 2%) rotate(3deg) scale(1.1);
+    }
+}
+
+@keyframes swell {
+    to {
+        transform: translate(8%, 6%) rotate(-10deg) scale(1.13);
+        opacity: 0.7;
+    }
+}
+
+@keyframes recede {
+    to {
+        transform: translate(-9%, -6%) rotate(22deg) scale(1.08);
+        opacity: 0.62;
     }
 }
