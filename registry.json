@@ -2,5 +2,18 @@
     "$schema": "https://ui.shadcn.com/schema/registry.json",
     "name": "rivunai",
     "homepage": "https://github.com/im-pira/rivunai",
-    "items": []
+    "items": [
+        {
+            "name": "test-button",
+            "type": "registry:component",
+            "title": "Test Button",
+            "description": "A temporary button for verifying registry installation.",
+            "files": [
+                {
+                    "path": "src/registry/test-button/test-button.tsx",
+                    "type": "registry:component"
+                }
+            ]
+        }
+    ]
 }
