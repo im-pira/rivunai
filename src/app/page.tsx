@@ -12,13 +12,16 @@ export default function Home() {
                 </span>
             </AnnouncementBar>
 
-            <div className="mx-auto my-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-2xl border border-border sm:my-3 sm:w-[calc(100%-1.5rem)]">
+            <HeroBackground className="relative isolate mx-auto my-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-t-2xl sm:my-3 sm:w-[calc(100%-1.5rem)]">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[30%] rounded-t-2xl border border-b-0 border-border [mask-image:linear-gradient(black,transparent)]"
+                />
                 <SiteNavbar />
-                <main className="flex-1">
+                <main className="min-h-svh flex-1">
                     <h1 className="sr-only">Rivunai</h1>
-                    <HeroBackground />
                 </main>
-            </div>
+            </HeroBackground>
         </div>
     );
 }

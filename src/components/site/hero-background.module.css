@@ -1,8 +1,9 @@
 .background {
-    position: relative;
-    isolation: isolate;
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
     overflow: hidden;
-    min-block-size: 100svh;
     background-color: var(--background);
 }
 

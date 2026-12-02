@@ -1,9 +1,15 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
+import { useRef, type PointerEvent, type ReactNode } from "react";
 import styles from "./hero-background.module.css";
 
-export function HeroBackground() {
+export function HeroBackground({
+    children,
+    className,
+}: {
+    children: ReactNode;
+    className: string;
+}) {
     const field = useRef<HTMLDivElement>(null);
 
     function followPointer(event: PointerEvent<HTMLDivElement>) {
@@ -27,17 +33,22 @@ export function HeroBackground() {
 
     return (
         <div
-            aria-hidden="true"
-            data-theme="dark"
-            className={styles.background}
+            className={className}
             onPointerMove={followPointer}
             onPointerLeave={() =>
                 field.current?.style.removeProperty("--pointer-translate")
             }
         >
-            <div ref={field} className={styles.field}>
-                <div className={styles.folds} />
+            <div
+                aria-hidden="true"
+                data-theme="dark"
+                className={styles.background}
+            >
+                <div ref={field} className={styles.field}>
+                    <div className={styles.folds} />
+                </div>
             </div>
+            {children}
         </div>
     );
 }
