@@ -1,7 +1,22 @@
+import { AnnouncementBar } from "@/components/site/announcement-bar";
+import { SiteNavbar } from "@/components/site/site-navbar";
+
 export default function Home() {
     return (
-        <main className="grid min-h-screen place-items-center">
-            <h1 className="text-heading">Rivunai</h1>
-        </main>
+        <div className="flex min-h-svh flex-col">
+            <AnnouncementBar>
+                <span className="font-semibold dark:text-brand-accent">
+                    Rivunai
+                </span>{" "}
+                is in development.
+            </AnnouncementBar>
+
+            <div className="mx-auto my-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-2xl border border-border sm:my-3 sm:w-[calc(100%-1.5rem)]">
+                <SiteNavbar />
+                <main className="flex-1">
+                    <h1 className="sr-only">Rivunai</h1>
+                </main>
+            </div>
+        </div>
     );
 }

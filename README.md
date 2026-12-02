@@ -31,6 +31,15 @@ the root element to select a palette.
 - Use Tailwind spacing utilities on the 4px grid, `rounded-control` for controls,
   and `rounded-panel` for panels.
 
+### Website palette
+
+| Role                       | Color     |
+| -------------------------- | --------- |
+| Website background (dark)  | `#0C0C0C` |
+| Primary brand accent       | `#FACC15` |
+| Muted gold hero background | `#82764B` |
+| Halftone pattern           | `#50472C` |
+
 ## Typography
 
 Geist is the default for headings and prose. Geist Mono is used for code. Both

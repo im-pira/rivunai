@@ -5,7 +5,7 @@
 :root,
 [data-theme="dark"] {
     color-scheme: dark;
-    --background: #0a0a0a;
+    --background: #0c0c0c;
     --surface: #141414;
     --surface-raised: #1c1c1c;
     --border: #2c2c2c;
@@ -73,6 +73,9 @@
 }
 
 @theme {
+    --color-brand-accent: #facc15;
+    --color-brand-hero: #82764b;
+    --color-brand-halftone: #50472c;
     --spacing: 0.25rem;
     --text-body: 1rem;
     --text-body--line-height: 1.5;

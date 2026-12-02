@@ -1,0 +1,33 @@
+.smoke {
+    position: absolute;
+    inset: -100% -12%;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 25% 42%,
+            var(--muted-foreground) 0%,
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 70% 58%,
+            var(--muted-foreground) 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 72%,
+            var(--surface-raised) 0%,
+            transparent 40%
+        );
+    opacity: 0.16;
+    transform: translateX(-5%);
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: drift 28s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes drift {
+    to {
+        transform: translateX(9%) scale(1.15);
+    }
+}

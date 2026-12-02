@@ -1,0 +1,42 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import styles from "./announcement-bar.module.css";
+
+export function AnnouncementBar({ children }: { children: ReactNode }) {
+    const [dismissed, setDismissed] = useState(false);
+
+    if (dismissed) {
+        return null;
+    }
+
+    return (
+        <aside
+            aria-label="Announcement"
+            className="relative isolate grid min-h-11 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center overflow-hidden border-b border-border bg-surface text-foreground"
+        >
+            <span className={styles.smoke} aria-hidden="true" />
+            <p className="relative col-start-2 py-2 text-center text-xs font-medium sm:text-sm">
+                {children}
+            </p>
+            <button
+                type="button"
+                aria-label="Dismiss announcement"
+                onClick={() => setDismissed(true)}
+                className="relative col-start-3 grid size-11 cursor-pointer touch-manipulation place-items-center rounded-control text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-focus-ring active:bg-surface-active"
+            >
+                <svg
+                    aria-hidden="true"
+                    className="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                >
+                    <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+            </button>
+        </aside>
+    );
+}
