@@ -1,12 +1,12 @@
 import Image from "next/image";
 
 const agents = [
-    { name: "Claude Code", mark: "claude-code" },
-    { name: "Codex", mark: "codex" },
-    { name: "Cursor", mark: "cursor" },
-    { name: "Antigravity", mark: "antigravity" },
-    { name: "Windsurf", mark: "windsurf" },
-    { name: "GitHub Copilot", mark: "github-copilot" },
+    { name: "Claude Code", mark: "claude-code.svg" },
+    { name: "Codex", mark: "codex.svg" },
+    { name: "Cursor", mark: "cursor.svg" },
+    { name: "Antigravity", mark: "antigravity.svg" },
+    { name: "Windsurf", mark: "windsurf.svg" },
+    { name: "GitHub Copilot", mark: "github-copilot.png" },
 ] as const;
 
 export function HeroAgentStrip() {
@@ -31,11 +31,11 @@ export function HeroAgentStrip() {
                         className="flex min-w-0 flex-col items-center gap-2 text-center text-[11px] leading-tight text-muted-foreground hover:text-foreground motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-0.5"
                     >
                         <Image
-                            src={`/agents/${mark}.svg`}
+                            src={`/agents/${mark}`}
                             alt=""
                             width={22}
                             height={22}
-                            className="size-[22px] object-contain opacity-80 dark:invert"
+                            className="size-[22px] object-contain"
                             unoptimized
                         />
                         <span>{name}</span>
