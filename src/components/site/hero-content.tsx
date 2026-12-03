@@ -14,7 +14,7 @@ const actionClass =
 export function HeroContent() {
     return (
         <div
-            className={`${styles.content} mx-auto flex w-full max-w-4xl flex-col items-center text-center sm:row-start-2 lg:-translate-y-[clamp(0rem,calc(100svh-38rem),7rem)]`}
+            className={`${styles.content} mx-auto flex w-full max-w-4xl flex-col items-center text-center translate-y-11 sm:row-start-2 lg:translate-y-[calc(2.75rem-clamp(0rem,100svh-38rem,7rem))]`}
         >
             <p
                 className={`${styles.pill} inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1 text-xs leading-5 sm:gap-2.5 sm:px-4 sm:text-[13px]`}
