@@ -2,7 +2,6 @@ import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { HeroAgentStrip } from "@/components/site/hero-agent-strip";
 import { HeroBackground } from "@/components/site/hero-background";
 import { HeroContent } from "@/components/site/hero-content";
-import { HeroParticles } from "@/components/site/hero-particles";
 import { SiteNavbar } from "@/components/site/site-navbar";
 
 export default function Home() {
@@ -22,7 +21,6 @@ export default function Home() {
                 />
                 <SiteNavbar />
                 <main className="relative isolate grid min-h-svh flex-1 content-center justify-items-center px-5 pt-13 pb-36 sm:grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:px-8 sm:pt-10 sm:pb-48">
-                    <HeroParticles />
                     <HeroContent />
                     <HeroAgentStrip />
                 </main>
