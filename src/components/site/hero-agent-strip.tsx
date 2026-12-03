@@ -13,7 +13,7 @@ export function HeroAgentStrip() {
     return (
         <section
             aria-labelledby="hero-agent-heading"
-            className="mt-11 w-full text-center sm:absolute sm:inset-x-0 sm:top-full sm:mt-12"
+            className="mt-16 w-full self-start text-center sm:row-start-3"
         >
             <h2
                 id="hero-agent-heading"
