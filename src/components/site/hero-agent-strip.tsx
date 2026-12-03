@@ -6,7 +6,7 @@ const agents = [
     { name: "Cursor", mark: "cursor.svg" },
     { name: "Antigravity", mark: "antigravity.svg" },
     { name: "Windsurf", mark: "windsurf.svg" },
-    { name: "GitHub Copilot", mark: "github-copilot.png" },
+    { name: "GitHub Copilot", mark: "github-copilot.svg" },
 ] as const;
 
 export function HeroAgentStrip() {
