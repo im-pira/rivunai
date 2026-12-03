@@ -2,6 +2,7 @@ import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { HeroAgentStrip } from "@/components/site/hero-agent-strip";
 import { HeroBackground } from "@/components/site/hero-background";
 import { HeroContent } from "@/components/site/hero-content";
+import { ComponentShowcase } from "@/components/site/showcase/component-showcase";
 import { SiteNavbar } from "@/components/site/site-navbar";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
                     <HeroAgentStrip />
                 </main>
             </HeroBackground>
+            <ComponentShowcase />
         </div>
     );
 }
