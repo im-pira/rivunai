@@ -1,4 +1,12 @@
+import localFont from "next/font/local";
 import styles from "./hero-content.module.css";
+
+const pixelFont = localFont({
+    src: "./bitcount-prop-single.woff2",
+    weight: "100 900",
+    adjustFontFallback: false,
+    variable: "--font-hero-pixel",
+});
 
 const actionClass =
     "inline-flex min-h-10 items-center justify-center gap-2 rounded-control px-4 py-2 text-[13px]/5 font-medium whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150";
@@ -30,13 +38,15 @@ export function HeroContent() {
                 </svg>
             </p>
 
-            <h1 className="mt-7 max-w-4xl text-display text-balance sm:mt-8">
+            <h1
+                className={`${pixelFont.variable} ${styles.heading} mt-7 max-w-4xl text-display text-balance sm:mt-8 lg:max-w-none lg:whitespace-nowrap`}
+            >
                 Bring your interfaces to life.
             </h1>
 
             <p className="mt-5 max-w-lg text-xs/6 font-light text-muted-foreground/90 [text-shadow:0_0_8px_rgb(255_255_255/0.07)] sm:mt-6 sm:text-[13px]/6 lg:max-w-none lg:whitespace-nowrap">
                 Craft expressive interfaces with animated, customizable React
-                components. Make every interaction feel intentional.
+                components. <br /> Make every interaction feel intentional.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-9">

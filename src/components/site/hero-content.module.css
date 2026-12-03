@@ -1,3 +1,11 @@
+.heading {
+    font-family: var(--font-hero-pixel), var(--font-geist), sans-serif;
+    font-variation-settings:
+        "ELSH" 50,
+        "wght" 250;
+    font-synthesis: none;
+}
+
 .pill {
     color: #ababab;
     background:
