@@ -1,4 +1,5 @@
 import { AnnouncementBar } from "@/components/site/announcement-bar";
+import { CustomizationSection } from "@/components/site/customization/customization-section";
 import { HeroAgentStrip } from "@/components/site/hero-agent-strip";
 import { HeroBackground } from "@/components/site/hero-background";
 import { HeroContent } from "@/components/site/hero-content";
@@ -32,6 +33,7 @@ export default function Home() {
             </HeroBackground>
             <ComponentShowcase />
             <InstallationContent />
+            <CustomizationSection />
         </div>
     );
 }
