@@ -179,7 +179,7 @@ export function ComponentPreview({
     }
 
     return (
-        <article className="mb-5 break-inside-avoid sm:mb-7">
+        <article className={`${styles.card} mb-3 break-inside-avoid sm:mb-4`}>
             <div
                 ref={target}
                 id={id}
@@ -231,19 +231,25 @@ export function ComponentPreview({
                     </svg>
                 </span>
             </div>
-            <h3 className="text-sm font-medium">
+            <h3 className="text-xs font-medium">
                 <a
                     href={`#${id}`}
                     aria-label={`Jump to ${preview.name} preview`}
                     className={styles.footer}
                 >
                     {preview.name}
-                    <span
+                    <svg
                         aria-hidden="true"
-                        className="text-base text-muted-foreground"
+                        className="size-3 shrink-0 text-muted-foreground"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
                     >
-                        ↗
-                    </span>
+                        <path d="m4.5 2.75 3.25 3.25-3.25 3.25" />
+                    </svg>
                 </a>
             </h3>
         </article>
