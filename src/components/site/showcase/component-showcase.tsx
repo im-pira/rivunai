@@ -16,6 +16,7 @@ const previews = [
     { scene: "pixel", name: "Pixel Button", height: "short" },
     { scene: "location", name: "Location Tracking", height: "medium" },
     { scene: "copy", name: "Copy Component", height: "short" },
+    { scene: "retro-skeuomo", name: "Retro Skeuomo", height: "short" },
 ] satisfies Preview[];
 
 export function ComponentShowcase() {
