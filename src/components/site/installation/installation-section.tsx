@@ -5,7 +5,15 @@ import { InstallationDemo } from "./installation-demo";
 import { installationStages } from "./installation-stages";
 import styles from "./installation.module.css";
 
-export function InstallationSection() {
+export function InstallationSection({
+    source,
+    manifest,
+    itemCount,
+}: {
+    source: string;
+    manifest: string;
+    itemCount: number;
+}) {
     const track = useRef<HTMLDivElement>(null);
     const workspace = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(0);
@@ -159,6 +167,9 @@ export function InstallationSection() {
 
                     <InstallationDemo
                         active={active}
+                        source={source}
+                        manifest={manifest}
+                        itemCount={itemCount}
                         playing={visible && motionAllowed}
                     />
                 </div>

@@ -2,7 +2,7 @@ import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { HeroAgentStrip } from "@/components/site/hero-agent-strip";
 import { HeroBackground } from "@/components/site/hero-background";
 import { HeroContent } from "@/components/site/hero-content";
-import { InstallationSection } from "@/components/site/installation/installation-section";
+import { InstallationContent } from "@/components/site/installation/installation-content";
 import { ComponentShowcase } from "@/components/site/showcase/component-showcase";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import navbarStyles from "@/components/site/site-navbar.module.css";
@@ -31,7 +31,7 @@ export default function Home() {
                 </main>
             </HeroBackground>
             <ComponentShowcase />
-            <InstallationSection />
+            <InstallationContent />
         </div>
     );
 }
