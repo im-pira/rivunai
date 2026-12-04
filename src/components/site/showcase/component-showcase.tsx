@@ -62,18 +62,47 @@ export function ComponentShowcase() {
             aria-labelledby="showcase-heading"
             className="mx-auto w-full max-w-[90rem] px-5 pt-12 pb-20 sm:px-8 sm:pt-16 lg:px-12"
         >
-            <div className="mb-7 flex flex-wrap items-end justify-between gap-3 sm:mb-10">
-                <h2 id="showcase-heading" className="text-heading">
-                    Components in motion
-                </h2>
-                <button
-                    type="button"
-                    aria-pressed={!autoplay}
-                    className="min-h-9 rounded-control px-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus-ring motion-reduce:hidden"
-                    onClick={() => setAutoplay(!autoplay)}
-                >
-                    {autoplay ? "Pause previews" : "Play previews"}
-                </button>
+            <div className="mb-8 grid gap-5 sm:mb-10 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,19rem)] lg:items-end lg:gap-10">
+                <div>
+                    <p className="mb-3 text-[10px] font-medium tracking-[0.18em] text-muted-foreground">
+                        THE COLLECTION
+                    </p>
+                    <h2
+                        id="showcase-heading"
+                        className="max-w-2xl text-heading-compact font-medium text-balance"
+                    >
+                        Every interaction, thoughtfully crafted.
+                    </h2>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-3 lg:flex-col lg:items-start">
+                    <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
+                        Explore interactive components designed to make your
+                        interfaces feel alive.
+                    </p>
+                    <button
+                        type="button"
+                        className="inline-flex min-h-8 items-center gap-1.5 rounded-control border border-border px-2.5 text-xs text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-reduce:hidden"
+                        onClick={() => setAutoplay(!autoplay)}
+                    >
+                        <svg
+                            aria-hidden="true"
+                            className="size-3.5"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            {autoplay ? (
+                                <path d="M6 4v8m4-8v8" />
+                            ) : (
+                                <path d="m6 4 6 4-6 4z" />
+                            )}
+                        </svg>
+                        {autoplay ? "Pause previews" : "Play previews"}
+                    </button>
+                </div>
             </div>
             <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-5">
                 {previews.map((preview, index) => (
