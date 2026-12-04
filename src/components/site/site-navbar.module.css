@@ -31,12 +31,13 @@
     z-index: -1;
     inset: calc(-1 * var(--navbar-inset)) 0 var(--floating-trim);
     opacity: 0;
-    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--background) 90%, transparent);
+    backdrop-filter: blur(32px) saturate(0.55);
     mask-image: linear-gradient(
         to bottom,
-        black,
-        rgb(0 0 0 / 0.9) 28%,
-        rgb(0 0 0 / 0.45) 66%,
+        black 48%,
+        rgb(0 0 0 / 0.92) 64%,
+        rgb(0 0 0 / 0.55) 83%,
         transparent
     );
     content: "";
