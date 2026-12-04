@@ -107,15 +107,6 @@ export function InstallationSection({
             className={styles.section}
             aria-labelledby="installation-heading"
         >
-            <header className={styles.intro}>
-                <h2 id="installation-heading" className="text-heading-compact">
-                    From source to your interface.
-                </h2>
-                <p>
-                    Explore four simulated workflows. The public component
-                    catalog is planned.
-                </p>
-            </header>
             <div className={styles.story}>
                 <div className={styles.track} ref={track} aria-hidden="true">
                     {installationStages.map((stage) => (
@@ -124,55 +115,71 @@ export function InstallationSection({
                 </div>
 
                 <div className={styles.workspace} ref={workspace}>
-                    <div className={styles.steps}>
-                        <ol
-                            className={styles.stepList}
-                            aria-label="Installation steps"
-                            style={{ "--active-step": active } as CSSProperties}
+                    <header className={styles.intro}>
+                        <h2
+                            id="installation-heading"
+                            className="text-heading-compact"
                         >
-                            {installationStages.map((stage, index) => (
-                                <li key={stage.title}>
-                                    <button
-                                        type="button"
-                                        className={styles.step}
-                                        aria-label={stage.title}
-                                        aria-current={
-                                            active === index
-                                                ? "step"
-                                                : undefined
-                                        }
-                                        onClick={() => selectStage(index)}
+                            Install your way.
+                        </h2>
+                        <p>
+                            Explore four simulated workflows. The public
+                            component catalog is planned.
+                        </p>
+                    </header>
+                    <div className={styles.stageLayout}>
+                        <div className={styles.steps}>
+                            <ol
+                                className={styles.stepList}
+                                aria-label="Installation steps"
+                                style={
+                                    { "--active-step": active } as CSSProperties
+                                }
+                            >
+                                {installationStages.map((stage, index) => (
+                                    <li key={stage.title}>
+                                        <button
+                                            type="button"
+                                            className={styles.step}
+                                            aria-label={stage.title}
+                                            aria-current={
+                                                active === index
+                                                    ? "step"
+                                                    : undefined
+                                            }
+                                            onClick={() => selectStage(index)}
+                                        >
+                                            <span
+                                                className={styles.stepDot}
+                                                aria-hidden="true"
+                                            />
+                                        </button>
+                                    </li>
+                                ))}
+                            </ol>
+
+                            <div className={styles.headings}>
+                                {installationStages.map((stage, index) => (
+                                    <div
+                                        key={stage.title}
+                                        data-active={active === index}
+                                        aria-hidden={active !== index}
                                     >
-                                        <span
-                                            className={styles.stepDot}
-                                            aria-hidden="true"
-                                        />
-                                    </button>
-                                </li>
-                            ))}
-                        </ol>
-
-                        <div className={styles.headings}>
-                            {installationStages.map((stage, index) => (
-                                <div
-                                    key={stage.title}
-                                    data-active={active === index}
-                                    aria-hidden={active !== index}
-                                >
-                                    <h3>{stage.headline}</h3>
-                                    <p>{stage.description}</p>
-                                </div>
-                            ))}
+                                        <h3>{stage.headline}</h3>
+                                        <p>{stage.description}</p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
-                    </div>
 
-                    <InstallationDemo
-                        active={active}
-                        source={source}
-                        manifest={manifest}
-                        itemCount={itemCount}
-                        playing={visible && motionAllowed}
-                    />
+                        <InstallationDemo
+                            active={active}
+                            source={source}
+                            manifest={manifest}
+                            itemCount={itemCount}
+                            playing={visible && motionAllowed}
+                        />
+                    </div>
                 </div>
             </div>
         </section>

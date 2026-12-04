@@ -34,10 +34,14 @@
 }
 
 .workspace {
-    display: grid;
     grid-area: 1 / 1;
     min-width: 0;
     align-self: start;
+}
+
+.stageLayout {
+    display: grid;
+    min-width: 0;
     gap: 0.75rem;
 }
 
@@ -392,12 +396,12 @@
         --panel-height: clamp(20rem, 54svh, 29rem);
         --sticky-top: max(
             calc(var(--navbar-height) + var(--navbar-inset) + 1rem),
-            calc((100svh - var(--panel-height)) / 2)
+            calc((100svh - var(--panel-height) - 7rem) / 2)
         );
         padding-inline: 3rem;
     }
 
-    .workspace {
+    .stageLayout {
         grid-template-columns: minmax(14rem, 0.68fr) minmax(0, 1.5fr);
         align-items: center;
         gap: 2.5rem;
@@ -423,12 +427,12 @@
     }
 }
 
-@media (height >= 38rem) {
+@media (height >= 45rem), (width >= 64rem) and (height >= 38rem) {
     .track {
         display: grid;
         grid-area: 1 / 1;
         grid-template-rows: repeat(3, var(--step-travel)) calc(
-                100svh - var(--sticky-top)
+                100svh - var(--sticky-top) + var(--step-travel)
             );
         pointer-events: none;
     }
@@ -440,6 +444,7 @@
     .workspace {
         position: sticky;
         top: var(--sticky-top);
+        min-block-size: calc(100svh - var(--sticky-top));
     }
 }
 
