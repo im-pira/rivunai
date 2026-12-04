@@ -2,17 +2,16 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { InstallationDemo } from "./installation-demo";
-import { installationStages } from "./installation-stages";
+import {
+    installationStages,
+    type InstallationContent,
+} from "./installation-stages";
 import styles from "./installation.module.css";
 
 export function InstallationSection({
-    source,
-    manifest,
-    itemCount,
+    content,
 }: {
-    source: string;
-    manifest: string;
-    itemCount: number;
+    content: InstallationContent;
 }) {
     const track = useRef<HTMLDivElement>(null);
     const workspace = useRef<HTMLDivElement>(null);
@@ -181,9 +180,7 @@ export function InstallationSection({
 
                         <InstallationDemo
                             active={active}
-                            source={source}
-                            manifest={manifest}
-                            itemCount={itemCount}
+                            content={content}
                             playing={visible && motionAllowed}
                         />
                     </div>

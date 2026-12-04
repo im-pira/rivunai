@@ -1,6 +1,9 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import PixelButton from "../showcase/experiments/pixel-button/pixel-button";
-import { installationStages, pixelButtonSource } from "./installation-stages";
+import {
+    installationStages,
+    type InstallationContent,
+} from "./installation-stages";
 import styles from "./installation.module.css";
 
 type Stage = (typeof installationStages)[number];
@@ -8,7 +11,7 @@ const cycleMs = 7600;
 
 function HighlightedSource({ source }: { source: string }) {
     const tokens = source.split(
-        /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:import|from|export|default|function|const|return|null)\b|\b\d+\b|\b(?:PixelButton|useRef|useState)\b)/g,
+        /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:import|from|export|default|function|const|return|null)\b|\b\d+\b|\b[A-Za-z_$][\w$]*(?=\s*[(<]))/g,
     );
     return (
         <pre className={styles.source} tabIndex={0} aria-label="Source code">
@@ -22,7 +25,7 @@ function HighlightedSource({ source }: { source: string }) {
                           ? "keyword"
                           : /^\d+$/.test(token)
                             ? "number"
-                            : /^(PixelButton|useRef|useState)$/.test(token)
+                            : /^[A-Za-z_$][\w$]*$/.test(token)
                               ? "symbol"
                               : undefined;
                     return (
@@ -38,30 +41,48 @@ function HighlightedSource({ source }: { source: string }) {
 
 function WorkflowDetails({
     stage,
-    source,
-    manifest,
-    itemCount,
+    content,
 }: {
     stage: Stage;
-    source: string;
-    manifest: string;
-    itemCount: number;
+    content: InstallationContent;
 }) {
+    const {
+        componentName,
+        source,
+        sourcePath,
+        filename,
+        exportName,
+        dependencies,
+        catalogPath,
+        manifest,
+        manifestFilename,
+        itemCount,
+        listed,
+    } = content;
+    const file = <code title={sourcePath}>{filename}</code>;
+
     switch (stage.kind) {
         case "assistant":
             return (
                 <>
                     <p>
-                        <strong>Found source</strong>{" "}
-                        <span title={pixelButtonSource}>pixel-button.tsx</span>
+                        <strong data-state="unavailable">
+                            Simulated assistant
+                        </strong>{" "}
+                        No Rivunai assistant integration is connected.
                     </p>
                     <p>
-                        <strong>Checked dependencies</strong> React hooks and
-                        Tailwind CSS v4. No extra packages.
+                        <strong>Local source</strong> {file}
                     </p>
                     <p>
-                        <strong>Added in demo</strong> Copied the local source
-                        and rendered <code>&lt;PixelButton /&gt;</code>.
+                        <strong>Project dependencies</strong>{" "}
+                        {dependencies.join(", ")}. The project already declares
+                        them.
+                    </p>
+                    <p>
+                        <strong>Local render</strong> The preview runs{" "}
+                        <code>{`<${exportName} />`}</code> from the source
+                        below.
                     </p>
                     <HighlightedSource source={source} />
                 </>
@@ -70,20 +91,25 @@ function WorkflowDetails({
             return (
                 <>
                     <p>
-                        <strong>Build complete</strong>{" "}
-                        <code>✔ Building registry.</code>
+                        <strong>Registry build</strong> Run this project script
+                        from the Rivunai checkout.
                     </p>
-                    <p>
-                        <strong>Generated</strong>{" "}
-                        <code>public/r/registry.json</code> · {itemCount} items
-                    </p>
-                    <p>
-                        <strong data-state="unavailable">
-                            Install unavailable
-                        </strong>{" "}
-                        Pixel Button has no published registry entry. The
-                        preview renders from local source.
-                    </p>
+                    {catalogPath && (
+                        <p>
+                            <strong>Catalog output</strong>{" "}
+                            <code>{catalogPath}</code> · {itemCount}{" "}
+                            {itemCount === 1 ? "item" : "items"}
+                        </p>
+                    )}
+                    {!listed && (
+                        <p>
+                            <strong data-state="unavailable">
+                                Install unavailable
+                            </strong>{" "}
+                            {componentName} has no registry entry. The preview
+                            runs from local source.
+                        </p>
+                    )}
                     <HighlightedSource source={manifest} />
                 </>
             );
@@ -91,13 +117,15 @@ function WorkflowDetails({
             return (
                 <>
                     <p>
-                        <strong>Copy source</strong>{" "}
-                        <span title={pixelButtonSource}>pixel-button.tsx</span>{" "}
-                        into a React project with Tailwind CSS v4.
+                        <strong>Copy source</strong> Add {file} to your project.
                     </p>
                     <p>
-                        <strong>Import and render</strong> Use its default
-                        export, <code>PixelButton</code>.
+                        <strong>Project dependencies</strong>{" "}
+                        {dependencies.join(", ")}.
+                    </p>
+                    <p>
+                        <strong>Import and render</strong> Import the default
+                        export <code>{exportName}</code> from the copied file.
                     </p>
                     <HighlightedSource source={source} />
                 </>
@@ -106,16 +134,16 @@ function WorkflowDetails({
             return (
                 <>
                     <p>
-                        <strong>Inspected manifest</strong>{" "}
-                        <code>registry.json</code> · {itemCount} items
+                        <strong>Local manifest</strong>{" "}
+                        <code>{manifestFilename}</code> · {itemCount}{" "}
+                        {itemCount === 1 ? "item" : "items"}
                     </p>
                     <p>
                         <strong data-state="unavailable">
                             Planned integration
                         </strong>{" "}
-                        A future MCP client could browse published Rivunai
-                        items. No server is connected and no tool call runs in
-                        this demo.
+                        Rivunai has no MCP server. This walkthrough displays the
+                        local manifest without making a tool call.
                     </p>
                     <HighlightedSource source={manifest} />
                 </>
@@ -127,17 +155,19 @@ function DemoScene({
     stage,
     active,
     playing,
-    source,
-    manifest,
-    itemCount,
+    content,
 }: {
     stage: Stage;
     active: boolean;
     playing: boolean;
-    source: string;
-    manifest: string;
-    itemCount: number;
+    content: InstallationContent;
 }) {
+    const input = {
+        assistant: `Find ${content.componentName} and add it to my app.`,
+        terminal: content.buildCommand,
+        editor: `Copy ${content.filename} into your app.`,
+        mcp: `Inspect the ${content.registryName} registry manifest.`,
+    }[stage.kind];
     const preview = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -194,11 +224,11 @@ function DemoScene({
                             className={styles.typed}
                             style={
                                 {
-                                    "--characters": stage.input.length,
+                                    "--characters": input.length,
                                 } as CSSProperties
                             }
                         >
-                            {stage.input}
+                            {input}
                         </span>
                     </code>
                     <span className={styles.action}>
@@ -206,17 +236,12 @@ function DemoScene({
                     </span>
                 </div>
                 <div className={styles.output}>
-                    <WorkflowDetails
-                        stage={stage}
-                        source={source}
-                        manifest={manifest}
-                        itemCount={itemCount}
-                    />
+                    <WorkflowDetails stage={stage} content={content} />
                 </div>
                 {active && (
                     <div className={styles.result} ref={preview}>
                         <span className={styles.resultLabel}>
-                            Pixel Button · Local preview
+                            {content.componentName} · Local preview
                         </span>
                         <div className={styles.previewViewport}>
                             <div className={styles.pixelStage}>
@@ -246,15 +271,11 @@ function DemoScene({
 export function InstallationDemo({
     active,
     playing,
-    source,
-    manifest,
-    itemCount,
+    content,
 }: {
     active: number;
     playing: boolean;
-    source: string;
-    manifest: string;
-    itemCount: number;
+    content: InstallationContent;
 }) {
     return (
         <div className={styles.demo}>
@@ -264,9 +285,7 @@ export function InstallationDemo({
                     stage={stage}
                     active={active === index}
                     playing={playing && active === index}
-                    source={source}
-                    manifest={manifest}
-                    itemCount={itemCount}
+                    content={content}
                 />
             ))}
         </div>
