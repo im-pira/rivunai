@@ -16,6 +16,7 @@ export function InstallationSection({
 }) {
     const track = useRef<HTMLDivElement>(null);
     const workspace = useRef<HTMLDivElement>(null);
+    const stageLayout = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(0);
     const [visible, setVisible] = useState(false);
     const [motionAllowed, setMotionAllowed] = useState(false);
@@ -23,36 +24,40 @@ export function InstallationSection({
     useEffect(() => {
         const rail = track.current;
         const panel = workspace.current;
-        if (!rail || !panel) return;
+        const layout = stageLayout.current;
+        if (!rail || !panel || !layout) return;
 
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
         );
         let frame = 0;
         let inView = false;
+        let stickyTop = 0;
 
         function syncMotion() {
             setMotionAllowed(!reducedMotion.matches && !document.hidden);
         }
 
         function updateStage() {
-            if (!rail || !panel) return;
+            if (!rail) return;
 
-            const firstStep = rail.firstElementChild;
-            if (!firstStep || !rail.clientHeight) return;
-
-            const stepHeight = firstStep.getBoundingClientRect().height;
+            const stepHeight =
+                rail.firstElementChild?.getBoundingClientRect().height;
             if (!stepHeight) return;
 
-            const distance =
-                panel.getBoundingClientRect().top -
-                rail.getBoundingClientRect().top;
+            const distance = stickyTop - rail.getBoundingClientRect().top;
             setActive(
                 Math.min(
                     installationStages.length - 1,
                     Math.max(0, Math.floor((distance + 1) / stepHeight)),
                 ),
             );
+        }
+
+        function syncLayout() {
+            if (!panel) return;
+            stickyTop = Number.parseFloat(getComputedStyle(panel).top) || 0;
+            scheduleUpdate();
         }
 
         function scheduleUpdate() {
@@ -68,29 +73,31 @@ export function InstallationSection({
             if (inView) scheduleUpdate();
         }
 
-        const visibility = new IntersectionObserver(
-            ([entry]) => {
-                inView = entry.isIntersecting;
-                setVisible(entry.intersectionRatio >= 0.15);
-                if (inView) scheduleUpdate();
-            },
+        const trackVisibility = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            scheduleUpdate();
+        });
+        const demoVisibility = new IntersectionObserver(
+            ([entry]) => setVisible(entry.intersectionRatio >= 0.15),
             { threshold: [0, 0.15] },
         );
-        visibility.observe(panel);
+        trackVisibility.observe(rail);
+        demoVisibility.observe(layout);
 
         syncMotion();
-        updateStage();
+        syncLayout();
         reducedMotion.addEventListener("change", syncMotion);
         document.addEventListener("visibilitychange", syncMotion);
         window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", scheduleUpdate);
+        window.addEventListener("resize", syncLayout);
         return () => {
             cancelAnimationFrame(frame);
-            visibility.disconnect();
+            trackVisibility.disconnect();
+            demoVisibility.disconnect();
             reducedMotion.removeEventListener("change", syncMotion);
             document.removeEventListener("visibilitychange", syncMotion);
             window.removeEventListener("scroll", onScroll);
-            window.removeEventListener("resize", scheduleUpdate);
+            window.removeEventListener("resize", syncLayout);
         };
     }, []);
 
@@ -127,7 +134,7 @@ export function InstallationSection({
                             component catalog is planned.
                         </p>
                     </header>
-                    <div className={styles.stageLayout}>
+                    <div className={styles.stageLayout} ref={stageLayout}>
                         <div className={styles.steps}>
                             <ol
                                 className={styles.stepList}
