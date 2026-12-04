@@ -89,8 +89,7 @@
 .cursor {
     position: absolute;
     z-index: 1;
-    inset-inline: 0;
-    bottom: -0.35rem;
+    inset: 0 auto auto 0;
     color: var(--foreground);
     opacity: 0;
     pointer-events: none;

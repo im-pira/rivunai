@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { PortfolioPreview, type PortfolioScene } from "./portfolio-scenes";
 import { PreviewScene, type Scene } from "./preview-scene";
 import styles from "./component-showcase.module.css";
 
 export type Preview = {
-    scene: Scene;
     name: string;
-    options: readonly [string, string, string];
     height: "short" | "medium" | "tall";
-};
+} & (
+    | { scene: Scene; options: readonly [string, string, string] }
+    | { scene: PortfolioScene; options?: never }
+);
 
-type Playback = { target: number; phase: "move" | "click" };
+type Playback = { x: number; y: number; phase: "move" | "click" };
 
 export function ComponentPreview({
     preview,
@@ -23,7 +25,7 @@ export function ComponentPreview({
     index: number;
 }) {
     const target = useRef<HTMLDivElement>(null);
-    const selected = useRef(0);
+    const nextAction = useRef(0);
     const interactionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined,
     );
@@ -76,19 +78,32 @@ export function ComponentPreview({
 
         let timer: ReturnType<typeof setTimeout>;
         function demonstrate() {
-            const next = (selected.current + 1) % preview.options.length;
-            setPlayback({ target: next, phase: "move" });
+            const element = target.current;
+            const actions = element?.querySelectorAll<HTMLButtonElement>(
+                "button[data-demo-action]:not(:disabled)",
+            );
+            if (!element || !actions?.length) {
+                timer = setTimeout(demonstrate, 850);
+                return;
+            }
+
+            const action = actions[nextAction.current % actions.length];
+            const area = element.getBoundingClientRect();
+            const bounds = action.getBoundingClientRect();
+            const x = bounds.left - area.left + bounds.width * 0.55;
+            const y = bounds.top - area.top + bounds.height * 0.68;
+            setPlayback({ x, y, phase: "move" });
             timer = setTimeout(() => {
-                selected.current = next;
-                setValue(next);
-                setPlayback({ target: next, phase: "click" });
-                timer = setTimeout(demonstrate, 1700 + index * 130);
+                if (action.isConnected) action.click();
+                nextAction.current += 1;
+                setPlayback({ x, y, phase: "click" });
+                timer = setTimeout(demonstrate, 1700 + index * 65);
             }, 420);
         }
 
-        timer = setTimeout(demonstrate, 850 + index * 170);
+        timer = setTimeout(demonstrate, 850 + (index % 6) * 170);
         return () => clearTimeout(timer);
-    }, [index, preview.options.length, running]);
+    }, [index, running]);
 
     function handleBlur(event: FocusEvent<HTMLDivElement>) {
         if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -116,55 +131,61 @@ export function ComponentPreview({
                     setFocused(event.target.matches(":focus-visible"))
                 }
                 onBlur={handleBlur}
+                onClickCapture={(event) => {
+                    if (!event.nativeEvent.isTrusted) return;
+                    clearTimeout(interactionTimer.current);
+                    setInteracting(true);
+                    interactionTimer.current = setTimeout(
+                        () => setInteracting(false),
+                        1400,
+                    );
+                }}
             >
-                <PreviewScene scene={preview.scene} value={value} />
-
-                <div
-                    className={styles.controls}
-                    role="group"
-                    aria-label={`${preview.name} states`}
+                {preview.options ? (
+                    <>
+                        <PreviewScene scene={preview.scene} value={value} />
+                        <div
+                            className={styles.controls}
+                            role="group"
+                            aria-label={`${preview.name} states`}
+                        >
+                            {preview.options.map((option, optionIndex) => (
+                                <button
+                                    key={option}
+                                    type="button"
+                                    data-demo-action
+                                    aria-pressed={optionIndex === value}
+                                    onClick={() => setValue(optionIndex)}
+                                >
+                                    {option}
+                                </button>
+                            ))}
+                        </div>
+                    </>
+                ) : (
+                    <PortfolioPreview scene={preview.scene} />
+                )}
+                <span
+                    aria-hidden="true"
+                    className={styles.cursor}
+                    data-show={running && Boolean(playback)}
+                    data-phase={playback?.phase}
+                    style={{
+                        transform: `translate(${playback?.x ?? 0}px, ${playback?.y ?? 0}px)`,
+                    }}
                 >
-                    {preview.options.map((option, optionIndex) => (
-                        <button
-                            key={option}
-                            type="button"
-                            aria-pressed={optionIndex === value}
-                            onClick={() => {
-                                clearTimeout(interactionTimer.current);
-                                setInteracting(true);
-                                interactionTimer.current = setTimeout(
-                                    () => setInteracting(false),
-                                    1400,
-                                );
-                                selected.current = optionIndex;
-                                setValue(optionIndex);
-                            }}
-                        >
-                            {option}
-                        </button>
-                    ))}
-                    <span
-                        aria-hidden="true"
-                        className={styles.cursor}
-                        data-show={running && Boolean(playback)}
-                        data-phase={playback?.phase}
-                        style={{
-                            transform: `translateX(${(((playback?.target ?? 0) + 0.5) / preview.options.length) * 100}%)`,
-                        }}
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="17"
+                        height="17"
+                        fill="currentColor"
+                        stroke="#111"
+                        strokeWidth="1.2"
+                        strokeLinejoin="round"
                     >
-                        <svg
-                            viewBox="0 0 24 24"
-                            width="17"
-                            height="17"
-                            fill="currentColor"
-                            stroke="#111"
-                            strokeWidth="1.2"
-                            strokeLinejoin="round"
-                        >
-                            <path d="m5 3 13 10-6 1-3 6z" />
-                        </svg>
-                    </span>
-                </div>
+                        <path d="m5 3 13 10-6 1-3 6z" />
+                    </svg>
+                </span>
             </div>
             <h3 className="text-sm font-medium">
                 <a

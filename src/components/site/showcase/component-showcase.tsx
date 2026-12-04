@@ -40,6 +40,18 @@ const previews = [
         options: ["West", "North", "East"],
         height: "medium",
     },
+    { scene: "knob", name: "Knob", height: "medium" },
+    { scene: "wallet", name: "Wallet Holder", height: "tall" },
+    { scene: "profile", name: "Profile Card", height: "medium" },
+    { scene: "camera", name: "Camera Control Panel", height: "tall" },
+    { scene: "delete", name: "Delete Button", height: "short" },
+    { scene: "nft", name: "NFT Card", height: "tall" },
+    { scene: "switch", name: "Switch Button", height: "short" },
+    { scene: "heatmap", name: "GitHub Heatmap", height: "medium" },
+    { scene: "keyboard", name: "Keyboard", height: "medium" },
+    { scene: "pixel", name: "Pixel Button", height: "short" },
+    { scene: "location", name: "Location Tracking", height: "medium" },
+    { scene: "copy", name: "Copy Component", height: "short" },
 ] satisfies Preview[];
 
 export function ComponentShowcase() {
