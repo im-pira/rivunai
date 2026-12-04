@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FooterWordmark } from "./footer-wordmark";
 import { Logo } from "./logo";
 import styles from "./site-closing.module.css";
 
@@ -69,6 +70,7 @@ export function SiteClosing() {
                         </ul>
                     </div>
                 </nav>
+                <FooterWordmark />
             </footer>
         </div>
     );
