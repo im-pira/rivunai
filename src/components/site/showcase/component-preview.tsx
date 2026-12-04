@@ -15,11 +15,9 @@ type Playback = { x: number; y: number; phase: "move" | "click" };
 
 export function ComponentPreview({
     preview,
-    autoplay,
     index,
 }: {
     preview: Preview;
-    autoplay: boolean;
     index: number;
 }) {
     const target = useRef<HTMLDivElement>(null);
@@ -35,12 +33,7 @@ export function ComponentPreview({
     const [interacting, setInteracting] = useState(false);
     const id = `preview-${preview.scene}`;
     const running =
-        autoplay &&
-        visible &&
-        motionAllowed &&
-        !hovered &&
-        !focused &&
-        !interacting;
+        visible && motionAllowed && !hovered && !focused && !interacting;
 
     useEffect(() => {
         const element = target.current;
