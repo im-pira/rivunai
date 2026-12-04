@@ -57,63 +57,6 @@
     --demo-secondary: #5458cc;
 }
 
-.preview[data-scene="knob"] {
-    --demo-accent: #ffd176;
-    --demo-secondary: #c88128;
-}
-
-.preview[data-scene="wallet"] {
-    --demo-accent: #67dbb0;
-    --demo-secondary: #286ab6;
-}
-
-.preview[data-scene="profile"] {
-    --demo-accent: #ff9cbd;
-    --demo-secondary: #bb477f;
-}
-
-.preview[data-scene="camera"] {
-    --demo-accent: #ff8b69;
-    --demo-secondary: #773e83;
-}
-
-.preview[data-scene="delete"] {
-    --demo-accent: #ff8690;
-    --demo-secondary: #b92f50;
-}
-
-.preview[data-scene="nft"] {
-    --demo-accent: #e5a1ff;
-    --demo-secondary: #5a58ca;
-}
-
-.preview[data-scene="switch"] {
-    --demo-accent: #75dbfb;
-    --demo-secondary: #3188ba;
-}
-
-.preview[data-scene="heatmap"] {
-    --demo-accent: #72dc8a;
-}
-
-.preview[data-scene="keyboard"] {
-    --demo-accent: #efa5dc;
-    --demo-secondary: #8d509e;
-}
-
-.preview[data-scene="pixel"] {
-    --demo-accent: #ffda69;
-    --demo-secondary: #ba751e;
-}
-
-.preview[data-scene="location"] {
-    --demo-accent: #7ae2ce;
-}
-
-.preview[data-scene="copy"] {
-    --demo-accent: #92a5ff;
-}
-
 .preview:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
@@ -368,4 +311,34 @@
             transform 400ms ease-in-out,
             opacity 140ms ease;
     }
+}
+
+.experimentViewport {
+    position: absolute;
+    inset: 1rem;
+    display: grid;
+    place-items: center;
+    container-type: size;
+}
+
+.experimentStage {
+    width: calc(var(--experiment-width) * 1px);
+    height: calc(var(--experiment-height) * 1px);
+    overflow: hidden;
+    border-radius: 0.65rem;
+    color: black;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    --scale: min(
+        1,
+        calc(100cqw / (var(--experiment-width) * 1px)),
+        calc(100cqh / (var(--experiment-height) * 1px))
+    );
+    zoom: var(--scale);
+    transform: translateZ(0);
+}
+
+.preview[data-running="false"] .experimentStage * {
+    animation-play-state: paused;
 }

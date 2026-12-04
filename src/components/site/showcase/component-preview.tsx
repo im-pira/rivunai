@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { PortfolioPreview, type PortfolioScene } from "./portfolio-scenes";
 import { PreviewScene, type Scene } from "./preview-scene";
+import { findPreviewAction } from "./preview-actions";
 import styles from "./component-showcase.module.css";
 
 export type Preview = {
@@ -77,32 +78,102 @@ export function ComponentPreview({
         if (!running) return;
 
         let timer: ReturnType<typeof setTimeout>;
+        let clearAction: (() => void) | undefined;
+
         function demonstrate() {
+            clearAction?.();
             const element = target.current;
-            const actions = element?.querySelectorAll<HTMLButtonElement>(
-                "button[data-demo-action]:not(:disabled)",
-            );
-            if (!element || !actions?.length) {
+            const action =
+                element && findPreviewAction(element, nextAction.current);
+            if (!element || !action) {
                 timer = setTimeout(demonstrate, 850);
                 return;
             }
 
-            const action = actions[nextAction.current % actions.length];
+            const hover = action.hasAttribute("data-demo-hover");
+            const keyboard = element.dataset.scene === "keyboard";
+            const switchButton = element.dataset.scene === "switch";
+            const art = action.querySelector<HTMLElement>(
+                "[data-demo-nft-art]",
+            );
             const area = element.getBoundingClientRect();
-            const bounds = action.getBoundingClientRect();
-            const x = bounds.left - area.left + bounds.width * 0.55;
-            const y = bounds.top - area.top + bounds.height * 0.68;
-            setPlayback({ x, y, phase: "move" });
+            const bounds = (art ?? action).getBoundingClientRect();
+            const clientX =
+                bounds.left +
+                bounds.width *
+                    (art ? 0.3 + (nextAction.current % 3) * 0.2 : 0.55);
+            const clientY = bounds.top + bounds.height * 0.58;
+            const point = { x: clientX - area.left, y: clientY - area.top };
+            setPlayback({ ...point, phase: "move" });
+
+            clearAction = () => {
+                action.removeAttribute("data-demo-active");
+                action.removeAttribute("data-demo-pressed");
+                art?.removeAttribute("data-demo-active");
+                art?.querySelector("[data-demo-edition]")?.removeAttribute(
+                    "data-demo-active",
+                );
+                if (switchButton)
+                    action.dispatchEvent(
+                        new PointerEvent("pointercancel", { bubbles: true }),
+                    );
+                if (art)
+                    action.dispatchEvent(
+                        new MouseEvent("mouseout", { bubbles: true }),
+                    );
+            };
+
             timer = setTimeout(() => {
-                if (action.isConnected) action.click();
+                if (action.isConnected) {
+                    action.setAttribute("data-demo-active", "");
+                    if (art) {
+                        art.setAttribute("data-demo-active", "");
+                        art.querySelector("[data-demo-edition]")?.setAttribute(
+                            "data-demo-active",
+                            "",
+                        );
+                        action.dispatchEvent(
+                            new MouseEvent("mousemove", {
+                                bubbles: true,
+                                clientX,
+                                clientY,
+                            }),
+                        );
+                    }
+                    if (!hover) {
+                        if (keyboard) {
+                            action.setAttribute("data-demo-pressed", "");
+                        } else if (switchButton) {
+                            action.dispatchEvent(
+                                new PointerEvent("pointerdown", {
+                                    bubbles: true,
+                                }),
+                            );
+                        } else {
+                            action.click();
+                        }
+                        setPlayback({ ...point, phase: "click" });
+                    }
+                }
                 nextAction.current += 1;
-                setPlayback({ x, y, phase: "click" });
-                timer = setTimeout(demonstrate, 1700 + index * 65);
+                timer = setTimeout(() => {
+                    action.removeAttribute("data-demo-pressed");
+                    if (switchButton && action.isConnected) {
+                        action.dispatchEvent(
+                            new PointerEvent("pointerup", { bubbles: true }),
+                        );
+                        action.click();
+                    }
+                    timer = setTimeout(demonstrate, 1530 + index * 65);
+                }, 170);
             }, 420);
         }
 
         timer = setTimeout(demonstrate, 850 + (index % 6) * 170);
-        return () => clearTimeout(timer);
+        return () => {
+            clearTimeout(timer);
+            clearAction?.();
+        };
     }, [index, running]);
 
     function handleBlur(event: FocusEvent<HTMLDivElement>) {
@@ -164,7 +235,7 @@ export function ComponentPreview({
                         </div>
                     </>
                 ) : (
-                    <PortfolioPreview scene={preview.scene} />
+                    <PortfolioPreview scene={preview.scene} running={running} />
                 )}
                 <span
                     aria-hidden="true"
