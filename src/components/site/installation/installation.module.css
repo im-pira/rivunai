@@ -375,14 +375,14 @@
     overflow: hidden;
     container-type: size;
     border-radius: 0.375rem;
-    background: #fcfdff;
+    background: #111;
 }
 
-.pixelStage {
-    --pixel-scale: min(1, calc(100cqw / 452px), calc(100cqh / 175px));
-    width: calc(100cqw / var(--pixel-scale));
-    height: calc(100cqh / var(--pixel-scale));
-    zoom: var(--pixel-scale);
+.previewStage {
+    --preview-scale: min(1, calc(100cqw / 240px), calc(100cqh / 100px));
+    width: calc(100cqw / var(--preview-scale));
+    height: calc(100cqh / var(--preview-scale));
+    zoom: var(--preview-scale);
 }
 
 .cursor {

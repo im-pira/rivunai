@@ -6,7 +6,7 @@ import { InstallationSection } from "./installation-section";
 
 export async function InstallationContent() {
     const sourcePath =
-        "src/components/site/showcase/experiments/pixel-button/pixel-button.tsx";
+        "src/components/site/showcase/experiments/delete-button/delete-button.tsx";
     const source = await readFile(resolve(process.cwd(), sourcePath), "utf8");
     const filename = basename(sourcePath);
     const exportName = source.match(/^export default function (\w+)/m)?.[1];

@@ -8,7 +8,6 @@ import Knob from "./experiments/knob/knob";
 import LocationTracking from "./experiments/location-tracking/location-tracking";
 import NftCard from "./experiments/nft-card/nft-card";
 import RetroSkeuomo from "./experiments/retro-skeuomo/retro-skeuomo";
-import PixelButton from "./experiments/pixel-button/pixel-button";
 import ProfileCard from "./experiments/profile-card/profile-card";
 import SwitchButton from "./experiments/switch-button/switch-button";
 import WalletHolder from "./experiments/wallet-holder/wallet-holder";
@@ -26,7 +25,6 @@ const experiments = {
     switch: [SwitchButton, 386, 230],
     heatmap: [GithubHeatmap, 968, 420],
     keyboard: [Keyboard, 1220, 520],
-    pixel: [PixelButton, 464, 220],
     location: [LocationTracking, 610, 650],
     copy: [CopyComponent, 245, 140],
     "retro-skeuomo": [RetroSkeuomo, 474, 230],

@@ -1,34 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import PixelButton, {
-    pixelButtonDefaults,
-} from "../showcase/experiments/pixel-button/pixel-button";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import SwitchButton from "../showcase/experiments/switch-button/switch-button";
 import styles from "./customization.module.css";
 
-const tones = [
-    { name: "Blue", hue: 0, swatch: "#4c83e6" },
-    { name: "Violet", hue: 45, swatch: "#9c65e7" },
-    { name: "Teal", hue: -55, swatch: "#24a3a3" },
+const finishes = [
+    { name: "Ivory", swatch: "#ebe7e1", filter: undefined },
+    {
+        name: "Slate",
+        swatch: "#85878b",
+        filter: "grayscale(1) brightness(0.66)",
+    },
+    { name: "Sand", swatch: "#d3b79d", filter: "sepia(0.36) brightness(0.94)" },
 ] as const;
 
-const shapes = [
-    { name: "Square", radius: 8 },
-    { name: "Rounded", radius: pixelButtonDefaults.radius },
-    { name: "Pill", radius: 65 },
-] as const;
-
-const demoActions = ["Violet", "Pill", "Teal", "Square", "Blue", "Rounded"];
+const demoActions = ["Slate", "Power", "Sand", "Power", "Ivory"];
 
 type Cursor = { x: number; y: number; pressed: boolean };
 
 export function CustomizationSection() {
     const workbench = useRef<HTMLDivElement>(null);
-    const preview = useRef<HTMLDivElement>(null);
     const nextAction = useRef(0);
-    const [label, setLabel] = useState(pixelButtonDefaults.label);
-    const [hue, setHue] = useState(pixelButtonDefaults.hue);
-    const [radius, setRadius] = useState(pixelButtonDefaults.radius);
+    const [finish, setFinish] = useState<(typeof finishes)[number]>(
+        finishes[0],
+    );
+    const [size, setSize] = useState(88);
+    const [speed, setSpeed] = useState(650);
+    const [checked, setChecked] = useState(true);
     const [cursor, setCursor] = useState<Cursor>();
     const [visible, setVisible] = useState(false);
     const [motionAllowed, setMotionAllowed] = useState(false);
@@ -84,7 +82,6 @@ export function CustomizationSection() {
 
             timer = setTimeout(() => {
                 control.click();
-                preview.current?.querySelector("button")?.click();
                 setCursor({ x, y, pressed: true });
                 nextAction.current += 1;
                 timer = setTimeout(demonstrate, 2600);
@@ -126,72 +123,92 @@ export function CustomizationSection() {
                     if (event.nativeEvent.isTrusted) setCustomized(true);
                 }}
             >
-                <div className={styles.preview} ref={preview}>
-                    <div className={styles.stage}>
-                        <PixelButton
-                            label={label.trim() || pixelButtonDefaults.label}
-                            radius={
-                                radius === pixelButtonDefaults.radius
-                                    ? undefined
-                                    : radius
-                            }
-                            hue={hue}
+                <div className={styles.preview}>
+                    <div
+                        className={styles.stage}
+                        style={{ "--size": size / 100 } as CSSProperties}
+                    >
+                        <SwitchButton
+                            checked={checked}
+                            onCheckedChange={setChecked}
+                            travelMs={speed}
+                            finish={finish.filter}
                         />
                     </div>
                 </div>
 
                 <div className={styles.controls}>
-                    <h3>Pixel Button</h3>
-                    <label className={styles.label}>
-                        Button label
+                    <div className={styles.controlHeader}>
+                        <h3>Switch Button</h3>
+                        <button
+                            type="button"
+                            className={styles.power}
+                            role="switch"
+                            aria-label="Preview power"
+                            aria-checked={checked}
+                            data-demo-control="Power"
+                            onClick={() => setChecked((value) => !value)}
+                        >
+                            <span />
+                        </button>
+                    </div>
+
+                    <fieldset className={styles.finishRow}>
+                        <legend>Finish</legend>
+                        <div className={styles.options}>
+                            {finishes.map((option) => (
+                                <button
+                                    key={option.name}
+                                    type="button"
+                                    aria-label={option.name}
+                                    aria-pressed={finish === option}
+                                    data-demo-control={option.name}
+                                    onClick={() => setFinish(option)}
+                                >
+                                    <span
+                                        className={styles.swatch}
+                                        style={{
+                                            backgroundColor: option.swatch,
+                                        }}
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            ))}
+                        </div>
+                    </fieldset>
+
+                    <label className={styles.slider}>
+                        <span>
+                            Size <output>{size}%</output>
+                        </span>
                         <input
-                            value={label}
-                            maxLength={22}
+                            type="range"
+                            min={60}
+                            max={100}
+                            value={size}
                             onChange={(event) => {
-                                setLabel(event.target.value);
+                                setSize(event.target.valueAsNumber);
                                 setCustomized(true);
                             }}
                         />
                     </label>
 
-                    <fieldset>
-                        <legend>Color</legend>
-                        <div className={styles.options}>
-                            {tones.map((tone) => (
-                                <button
-                                    key={tone.name}
-                                    type="button"
-                                    aria-pressed={hue === tone.hue}
-                                    data-demo-control={tone.name}
-                                    onClick={() => setHue(tone.hue)}
-                                >
-                                    <span
-                                        className={styles.swatch}
-                                        style={{ backgroundColor: tone.swatch }}
-                                        aria-hidden="true"
-                                    />
-                                    {tone.name}
-                                </button>
-                            ))}
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>Corners</legend>
-                        <div className={styles.options}>
-                            {shapes.map((shape) => (
-                                <button
-                                    key={shape.name}
-                                    type="button"
-                                    aria-pressed={radius === shape.radius}
-                                    data-demo-control={shape.name}
-                                    onClick={() => setRadius(shape.radius)}
-                                >
-                                    {shape.name}
-                                </button>
-                            ))}
-                        </div>
-                    </fieldset>
+                    <label className={styles.slider}>
+                        <span>
+                            Travel time <output>{speed} ms</output>
+                        </span>
+                        <input
+                            type="range"
+                            min={200}
+                            max={950}
+                            step={50}
+                            value={speed}
+                            onChange={(event) => {
+                                setSpeed(event.target.valueAsNumber);
+                                setCustomized(true);
+                            }}
+                        />
+                    </label>
                 </div>
 
                 <span

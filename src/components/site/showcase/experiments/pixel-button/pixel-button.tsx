@@ -2,17 +2,7 @@
 
 import { useRef, useState } from "react";
 
-export const pixelButtonDefaults = { label: "Get started", radius: 30, hue: 0 };
-
-export default function PixelButton({
-    label = pixelButtonDefaults.label,
-    radius,
-    hue = pixelButtonDefaults.hue,
-}: {
-    label?: string;
-    radius?: number;
-    hue?: number;
-}) {
+export default function PixelButton() {
     const [wave, setWave] = useState<number | null>(null);
     const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -38,10 +28,6 @@ export default function PixelButton({
         <div className="flex min-h-full items-center justify-center bg-[#fcfdff]">
             <button
                 onClick={play}
-                style={{
-                    borderRadius: radius,
-                    filter: hue ? `hue-rotate(${hue}deg)` : undefined,
-                }}
                 className="
         relative h-[130px] w-[400px] overflow-hidden rounded-[30px]
         bg-[#4c83e6]
@@ -51,10 +37,7 @@ export default function PixelButton({
         active:scale-[.97]
       "
             >
-                <div
-                    className="pointer-events-none absolute inset-[1px] rounded-[39px] ring-1 ring-white/15"
-                    style={{ borderRadius: radius }}
-                />
+                <div className="pointer-events-none absolute inset-[1px] rounded-[39px] ring-1 ring-white/15" />
 
                 <div className="absolute inset-0 grid grid-cols-[repeat(40,1fr)] grid-rows-[repeat(13,1fr)]">
                     {Array.from({ length: 520 }).map((_, i) => {
@@ -124,8 +107,8 @@ export default function PixelButton({
 
                 <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-white/30" />
 
-                <span className="relative z-10 inline-block max-w-[90%] text-[34px] font-bold tracking-[-1.4px] text-white [overflow-wrap:anywhere] drop-shadow-[0_2px_2px_rgba(28,73,160,.5)]">
-                    {label}
+                <span className="relative z-10 text-[34px] font-bold tracking-[-1.4px] text-white drop-shadow-[0_2px_2px_rgba(28,73,160,.5)]">
+                    Get started
                 </span>
             </button>
         </div>

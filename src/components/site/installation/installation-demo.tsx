@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
-import PixelButton from "../showcase/experiments/pixel-button/pixel-button";
+import DeleteButton from "../showcase/experiments/delete-button/delete-button";
 import {
     installationStages,
     type InstallationContent,
@@ -175,7 +175,9 @@ function DemoScene({
         const panel = preview.current;
         function demonstrate() {
             if (panel?.matches(":hover, :focus-within")) return;
-            panel?.querySelector("button")?.click();
+            panel
+                ?.querySelector<HTMLButtonElement>("button:not(:disabled)")
+                ?.click();
         }
         let loop: number | undefined;
         const firstClick = window.setTimeout(() => {
@@ -244,8 +246,8 @@ function DemoScene({
                             {content.componentName} · Local preview
                         </span>
                         <div className={styles.previewViewport}>
-                            <div className={styles.pixelStage}>
-                                <PixelButton />
+                            <div className={styles.previewStage}>
+                                <DeleteButton />
                             </div>
                             <svg
                                 aria-hidden="true"
