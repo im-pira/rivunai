@@ -97,7 +97,7 @@ export function ComponentPreview({
     }
 
     return (
-        <article className="mb-5 break-inside-avoid sm:mb-7">
+        <article className={`${styles.card} mb-5 break-inside-avoid sm:mb-7`}>
             <div
                 ref={target}
                 id={id}
@@ -170,10 +170,13 @@ export function ComponentPreview({
                 <a
                     href={`#${id}`}
                     aria-label={`Jump to ${preview.name} preview`}
-                    className="flex min-h-11 items-center justify-between gap-3 rounded-control px-1 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-focus-ring"
+                    className="flex min-h-12 items-center justify-between gap-3 rounded-control px-3 text-foreground focus-visible:outline-2 focus-visible:outline-focus-ring"
                 >
                     {preview.name}
-                    <span aria-hidden="true" className="text-base">
+                    <span
+                        aria-hidden="true"
+                        className="text-base text-muted-foreground"
+                    >
                         ↗
                     </span>
                 </a>
