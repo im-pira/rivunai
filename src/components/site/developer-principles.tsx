@@ -1,3 +1,4 @@
+import Image from "next/image";
 import styles from "./developer-principles.module.css";
 
 export function DeveloperPrinciples() {
@@ -24,8 +25,14 @@ export function DeveloperPrinciples() {
                             href="https://github.com/im-pira/rivunai"
                             className={styles.source}
                         >
-                            <code>rivunai / src</code>
-                            <span>MIT · View source ↗</span>
+                            <code>
+                                <span className={styles.cyan}>rivunai</span> /{" "}
+                                <span className={styles.violet}>src</span>
+                            </code>
+                            <span>
+                                <strong className={styles.license}>MIT</strong>{" "}
+                                · View source ↗
+                            </span>
                         </a>
                     </dd>
                 </div>
@@ -38,8 +45,31 @@ export function DeveloperPrinciples() {
                     </dd>
                     <dd className={styles.visual}>
                         <div className={styles.frameworks}>
-                            <span>Next.js</span>
-                            <span>Vite + React</span>
+                            <span className={styles.framework}>
+                                <Image
+                                    src="/frameworks/next.png"
+                                    alt=""
+                                    width={15}
+                                    height={15}
+                                />
+                                Next.js
+                            </span>
+                            <span className={styles.framework}>
+                                <Image
+                                    src="/frameworks/vite.svg"
+                                    alt=""
+                                    width={15}
+                                    height={15}
+                                />
+                                <span className={styles.violet}>Vite</span> +{" "}
+                                <Image
+                                    src="/frameworks/react.svg"
+                                    alt=""
+                                    width={15}
+                                    height={15}
+                                />
+                                <span className={styles.cyan}>React</span>
+                            </span>
                         </div>
                     </dd>
                 </div>
@@ -56,11 +86,20 @@ export function DeveloperPrinciples() {
                         >
                             <span>
                                 <i aria-hidden="true" />
-                                <code>bg-[#202020]</code>
+                                <code>
+                                    <span className={styles.violet}>bg-</span>[
+                                    <span className={styles.cyan}>#202020</span>
+                                    ]
+                                </code>
                             </span>
                             <span>
                                 <i aria-hidden="true" />
-                                <code>rounded-[18px]</code>
+                                <code>
+                                    <span className={styles.cyan}>
+                                        rounded-
+                                    </span>
+                                    [<span className={styles.amber}>18px</span>]
+                                </code>
                             </span>
                         </div>
                     </dd>
@@ -73,8 +112,13 @@ export function DeveloperPrinciples() {
                     </dd>
                     <dd className={styles.visual}>
                         <code className={styles.command}>
-                            <span aria-hidden="true">$</span> pnpm
-                            registry:build
+                            <span className={styles.cyan} aria-hidden="true">
+                                $
+                            </span>{" "}
+                            <span className={styles.amber}>pnpm</span>{" "}
+                            <span className={styles.violet}>
+                                registry:build
+                            </span>
                         </code>
                     </dd>
                 </div>

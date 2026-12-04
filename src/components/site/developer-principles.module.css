@@ -85,13 +85,51 @@
     color: var(--foreground);
 }
 
-.command span {
-    color: var(--muted-foreground);
+.license {
+    color: #34f5a5;
+    font-weight: 600;
 }
 
-.frameworks span + span {
+.cyan {
+    color: #61dafb;
+}
+
+.violet {
+    color: #b584ff;
+}
+
+.amber {
+    color: #ffc14f;
+}
+
+.framework {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+    color: var(--foreground);
+}
+
+.framework img {
+    flex: none;
+    object-fit: contain;
+}
+
+.framework + .framework {
     padding-left: 0.75rem;
     border-left: 1px solid var(--border);
+}
+
+.command {
+    column-gap: 0;
+}
+
+.command span[aria-hidden="true"] {
+    margin-right: 0.625rem;
+}
+
+.command .amber {
+    margin-right: 1ch;
 }
 
 .tokens > span {
@@ -103,11 +141,12 @@
 .tokens i {
     width: 0.625rem;
     aspect-ratio: 1;
-    border: 1px solid var(--muted-foreground);
+    border: 1px solid #a66bff;
     background: #202020;
 }
 
 .tokens span + span i {
+    border-color: #54dcff;
     border-radius: 0.25rem;
     background: transparent;
 }
