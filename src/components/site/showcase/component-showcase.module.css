@@ -45,7 +45,7 @@
     border-radius: var(--card-radius);
     background:
         linear-gradient(var(--background), var(--background)) padding-box,
-        linear-gradient(145deg, #777b80, #3c3f43 35%, #25272a 72%, #55595e)
+        linear-gradient(145deg, #4b4e52, #303236 35%, #202225 72%, #37393d)
             border-box;
 }
 
@@ -87,12 +87,12 @@
     background:
         radial-gradient(
             ellipse at 30% 0%,
-            rgb(220 225 233 / 0.1),
+            rgb(220 225 233 / 0.035),
             transparent 72%
         ),
-        linear-gradient(180deg, #393b3e, #2c2e31 56%, #282a2d);
+        linear-gradient(180deg, #202020, #101010);
     box-shadow:
-        inset 0 1px rgb(230 235 242 / 0.24),
+        inset 0 1px rgb(230 235 242 / 0.09),
         inset 0 -1px rgb(0 0 0 / 0.32);
     color: var(--foreground);
 }
