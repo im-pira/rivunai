@@ -67,7 +67,7 @@
     overflow: hidden;
     border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px)
         0 0;
-    scroll-margin-top: 1rem;
+    scroll-margin-top: calc(var(--navbar-height) + var(--navbar-inset) + 1rem);
 }
 
 .preview:focus-visible {

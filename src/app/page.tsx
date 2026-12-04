@@ -5,6 +5,7 @@ import { HeroBackground } from "@/components/site/hero-background";
 import { HeroContent } from "@/components/site/hero-content";
 import { InstallationContent } from "@/components/site/installation/installation-content";
 import { ComponentShowcase } from "@/components/site/showcase/component-showcase";
+import { SiteClosing } from "@/components/site/site-closing";
 import { SiteFaq } from "@/components/site/site-faq";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import navbarStyles from "@/components/site/site-navbar.module.css";
@@ -36,6 +37,7 @@ export default function Home() {
             <InstallationContent />
             <DeveloperPrinciples />
             <SiteFaq />
+            <SiteClosing />
         </div>
     );
 }

@@ -39,7 +39,7 @@ export function ComponentShowcase() {
                     </p>
                     <h2
                         id="showcase-heading"
-                        className={`${styles.heading} max-w-2xl font-medium text-balance`}
+                        className={`${styles.heading} max-w-2xl scroll-mt-28 font-medium text-balance`}
                     >
                         Every interaction, thoughtfully crafted.
                     </h2>

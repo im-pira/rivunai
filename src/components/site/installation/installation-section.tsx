@@ -110,6 +110,7 @@ export function InstallationSection({
 
     return (
         <section
+            id="installation-guide"
             className={styles.section}
             aria-labelledby="installation-heading"
         >

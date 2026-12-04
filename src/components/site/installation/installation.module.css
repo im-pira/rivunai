@@ -6,6 +6,7 @@
     max-width: 86rem;
     margin-inline: auto;
     padding: 0 1.25rem 3rem;
+    scroll-margin-top: calc(var(--navbar-height) + var(--navbar-inset) + 1rem);
 }
 
 .intro {
