@@ -4,10 +4,11 @@ import { HeroBackground } from "@/components/site/hero-background";
 import { HeroContent } from "@/components/site/hero-content";
 import { ComponentShowcase } from "@/components/site/showcase/component-showcase";
 import { SiteNavbar } from "@/components/site/site-navbar";
+import navbarStyles from "@/components/site/site-navbar.module.css";
 
 export default function Home() {
     return (
-        <div className="flex min-h-svh flex-col">
+        <div className={`${navbarStyles.layout} flex min-h-svh flex-col`}>
             <AnnouncementBar>
                 Animated React components{" "}
                 <span className="text-muted-foreground">
@@ -15,12 +16,14 @@ export default function Home() {
                 </span>
             </AnnouncementBar>
 
-            <HeroBackground className="relative isolate mx-auto my-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-t-2xl sm:my-3 sm:w-[calc(100%-1.5rem)]">
+            <SiteNavbar />
+            <HeroBackground
+                className={`${navbarStyles.heroOffset} relative isolate mx-auto my-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-t-2xl sm:my-3 sm:w-[calc(100%-1.5rem)]`}
+            >
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 top-0 h-[30%] rounded-t-2xl border border-b-0 border-border [mask-image:linear-gradient(black,transparent)]"
                 />
-                <SiteNavbar />
                 <main className="relative isolate grid min-h-svh flex-1 content-center justify-items-center px-5 pt-13 pb-36 sm:grid-rows-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:px-8 sm:pt-10 sm:pb-48">
                     <HeroContent />
                     <HeroAgentStrip />
