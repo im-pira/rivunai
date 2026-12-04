@@ -4,42 +4,6 @@ import { useState } from "react";
 import { ComponentPreview, type Preview } from "./component-preview";
 
 const previews = [
-    {
-        scene: "layers",
-        name: "Cascade Stack",
-        options: ["Stow", "Fan", "Spread"],
-        height: "tall",
-    },
-    {
-        scene: "signal",
-        name: "Signal Fader",
-        options: ["Low", "Mid", "High"],
-        height: "short",
-    },
-    {
-        scene: "aperture",
-        name: "Aperture Switch",
-        options: ["Narrow", "Prime", "Wide"],
-        height: "medium",
-    },
-    {
-        scene: "shutter",
-        name: "Shutter Panel",
-        options: ["Close", "Tilt", "Open"],
-        height: "tall",
-    },
-    {
-        scene: "glide",
-        name: "Glide Rail",
-        options: ["Left", "Center", "Right"],
-        height: "short",
-    },
-    {
-        scene: "dial",
-        name: "Bearing Dial",
-        options: ["West", "North", "East"],
-        height: "medium",
-    },
     { scene: "knob", name: "Knob", height: "medium" },
     { scene: "wallet", name: "Wallet Holder", height: "tall" },
     { scene: "profile", name: "Profile Card", height: "medium" },

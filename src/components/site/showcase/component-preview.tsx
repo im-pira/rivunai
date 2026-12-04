@@ -2,17 +2,14 @@
 
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { PortfolioPreview, type PortfolioScene } from "./portfolio-scenes";
-import { PreviewScene, type Scene } from "./preview-scene";
 import { findPreviewAction } from "./preview-actions";
 import styles from "./component-showcase.module.css";
 
 export type Preview = {
     name: string;
+    scene: PortfolioScene;
     height: "short" | "medium" | "tall";
-} & (
-    | { scene: Scene; options: readonly [string, string, string] }
-    | { scene: PortfolioScene; options?: never }
-);
+};
 
 type Playback = { x: number; y: number; phase: "move" | "click" };
 
@@ -30,7 +27,6 @@ export function ComponentPreview({
     const interactionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined,
     );
-    const [value, setValue] = useState(0);
     const [playback, setPlayback] = useState<Playback>();
     const [visible, setVisible] = useState(false);
     const [motionAllowed, setMotionAllowed] = useState(false);
@@ -194,7 +190,6 @@ export function ComponentPreview({
                 data-scene={preview.scene}
                 data-height={preview.height}
                 data-running={running}
-                data-visible={visible}
                 onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setHovered(true);
                 }}
@@ -213,30 +208,7 @@ export function ComponentPreview({
                     );
                 }}
             >
-                {preview.options ? (
-                    <>
-                        <PreviewScene scene={preview.scene} value={value} />
-                        <div
-                            className={styles.controls}
-                            role="group"
-                            aria-label={`${preview.name} states`}
-                        >
-                            {preview.options.map((option, optionIndex) => (
-                                <button
-                                    key={option}
-                                    type="button"
-                                    data-demo-action
-                                    aria-pressed={optionIndex === value}
-                                    onClick={() => setValue(optionIndex)}
-                                >
-                                    {option}
-                                </button>
-                            ))}
-                        </div>
-                    </>
-                ) : (
-                    <PortfolioPreview scene={preview.scene} running={running} />
-                )}
+                <PortfolioPreview scene={preview.scene} running={running} />
                 <span
                     aria-hidden="true"
                     className={styles.cursor}

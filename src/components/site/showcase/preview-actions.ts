@@ -15,16 +15,14 @@ function isVisible(element: HTMLElement) {
 
 export function findPreviewAction(preview: HTMLElement, step: number) {
     const stage = preview.querySelector<HTMLElement>("[data-portfolio-scene]");
-    const scene = stage?.dataset.portfolioScene;
-    const hover = stage?.querySelector<HTMLElement>("[data-demo-hover]");
+    if (!stage) return;
+
+    const scene = stage.dataset.portfolioScene;
+    const hover = stage.querySelector<HTMLElement>("[data-demo-hover]");
     if (hover && isVisible(hover)) return hover;
 
     const actions = Array.from(
-        (stage ?? preview).querySelectorAll<HTMLElement>(
-            stage
-                ? "button:not(:disabled)"
-                : "button[data-demo-action]:not(:disabled)",
-        ),
+        stage.querySelectorAll<HTMLElement>("button:not(:disabled)"),
     ).filter(isVisible);
 
     if (scene === "location") {
