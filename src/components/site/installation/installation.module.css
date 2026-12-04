@@ -43,70 +43,38 @@
 }
 
 .steps {
-    --step-size: 2.75rem;
-    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
     background: var(--background);
 }
 
 .progressNav {
+    --step-size: 2rem;
     position: relative;
-    width: calc(var(--step-size) * var(--step-count));
 }
 
-.stepRail {
+.progressNav::before {
     position: absolute;
-    inset: 0.25rem 0;
-    border: 1px solid
-        color-mix(in srgb, var(--muted-foreground) 24%, var(--surface));
-    border-radius: 999px;
-    background: linear-gradient(165deg, var(--surface-raised), var(--surface));
-    pointer-events: none;
-}
-
-.stepRail::before,
-.stepRail::after {
-    position: absolute;
-    content: "";
-}
-
-.stepRail::before {
-    inset: 50% calc(var(--step-size) / 2) auto;
-    height: 1px;
+    inset: calc(var(--step-size) / 2) auto calc(var(--step-size) / 2) 50%;
+    width: 1px;
     background: var(--border);
-}
-
-.stepRail::after {
-    top: 50%;
-    left: calc(var(--step-size) / 2);
-    width: 0.625rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--foreground);
-    box-shadow:
-        0 0 0 3px rgb(255 255 255 / 0.085),
-        0 0 10px rgb(255 255 255 / 0.32);
-    transform: translate(
-        calc(var(--active-step) * var(--step-size) - 50%),
-        -50%
-    );
+    content: "";
+    pointer-events: none;
 }
 
 .stepList {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(var(--step-count), var(--step-size));
 }
 
 .step {
     display: grid;
-    width: 100%;
-    min-height: var(--step-size);
-    grid-template-columns: var(--step-size) minmax(0, 1fr) auto;
-    align-items: center;
+    width: 2.75rem;
+    height: var(--step-size);
+    place-items: center;
     border-radius: var(--radius-control);
-    color: var(--foreground);
     cursor: pointer;
-    text-align: left;
 }
 
 .step:focus-visible {
@@ -117,83 +85,52 @@
 .stepDot {
     width: 0.375rem;
     aspect-ratio: 1;
-    justify-self: center;
     border: 1px solid var(--muted-foreground);
     border-radius: 50%;
-    background: var(--surface);
+    background: var(--background);
 }
 
-.step[aria-current="step"] .stepDot {
-    opacity: 0;
-}
-
-.stepTitle,
-.planned {
+.airplane {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    top: calc(var(--step-size) / 2);
+    left: 50%;
+    color: #fff;
+    transform: translate(
+        -50%,
+        calc(var(--timeline-position, 0) * var(--step-size) - 50%)
+    );
+    pointer-events: none;
 }
 
-.planned,
-.mobileHeading span,
 .windowLabel,
 .resultLabel {
     font-family: var(--font-geist-mono), monospace;
     font-size: 0.625rem;
 }
 
-.planned,
-.mobileHeading span {
-    color: var(--muted-foreground);
-}
-
 .descriptions {
     display: grid;
-    margin-top: 0.625rem;
 }
 
 .descriptions > div {
     grid-area: 1 / 1;
     max-width: 32ch;
+    visibility: hidden;
     opacity: 0;
 }
 
 .descriptions [data-active="true"] {
+    visibility: visible;
     opacity: 1;
 }
 
-.mobileHeading {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin-bottom: 0.125rem;
+.descriptions h3 {
+    margin-bottom: 0.375rem;
     color: var(--foreground);
-    font-size: 1rem;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
     font-weight: 500;
-    letter-spacing: -0.025em;
-}
-
-.scrollCue {
-    position: absolute;
-    top: 0.625rem;
-    right: 0;
-    display: none;
-    align-items: center;
-    gap: 0.15rem;
-    color: var(--muted-foreground);
-    font-family: "Bradley Hand", "Segoe Print", cursive;
-    font-size: 1rem;
-    line-height: 1;
-    pointer-events: none;
-    rotate: -5deg;
-}
-
-.scrollCueDetail {
-    display: none;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
 }
 
 .demo {
@@ -406,88 +343,6 @@
         gap: 2.5rem;
     }
 
-    .progressNav {
-        width: 100%;
-    }
-
-    .stepRail {
-        inset: 0 auto 0 0.3125rem;
-        width: calc(var(--step-size) - 0.625rem);
-    }
-
-    .stepRail::before {
-        inset: calc(var(--step-size) / 2) auto calc(var(--step-size) / 2) 50%;
-        width: 1px;
-        height: auto;
-    }
-
-    .stepRail::after {
-        top: calc(var(--step-size) / 2);
-        left: 50%;
-        transform: translate(
-            -50%,
-            calc(var(--active-step) * var(--step-size) - 50%)
-        );
-    }
-
-    .stepList {
-        grid-template-columns: 1fr;
-    }
-
-    .step {
-        gap: 0.625rem;
-        padding-right: 0.5rem;
-    }
-
-    .stepTitle,
-    .planned {
-        position: static;
-        width: auto;
-        height: auto;
-        overflow: visible;
-        clip-path: none;
-    }
-
-    .stepTitle {
-        color: var(--muted-foreground);
-        font-size: 1.25rem;
-        font-weight: 500;
-        letter-spacing: -0.035em;
-        opacity: 0.68;
-        transform: scale(0.78);
-        transform-origin: left center;
-    }
-
-    .step[aria-current="step"] .stepTitle,
-    .step:focus-visible .stepTitle {
-        color: var(--foreground);
-        opacity: 1;
-        transform: none;
-    }
-
-    .step:not([aria-current="step"]) .planned {
-        opacity: 0.72;
-    }
-
-    .mobileHeading {
-        display: none;
-    }
-
-    .descriptions {
-        margin: 0.75rem 0.5rem 0 calc(var(--step-size) + 0.625rem);
-    }
-
-    .scrollCue {
-        position: static;
-        width: fit-content;
-        margin: 1.25rem 0 0 calc(var(--step-size) + 0.625rem);
-        font-size: 1.2rem;
-    }
-
-    .scrollCueDetail {
-        display: inline;
-    }
-
     .demo {
         height: var(--panel-height);
     }
@@ -509,10 +364,6 @@
 }
 
 @media (height >= 38rem) {
-    .scrollCue {
-        display: flex;
-    }
-
     .track {
         display: grid;
         grid-area: 1 / 1;
@@ -533,18 +384,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .stepRail::after {
-        transition: transform 250ms cubic-bezier(0.77, 0, 0.175, 1);
+    .scene {
+        transition: opacity 200ms var(--stage-ease);
     }
 
-    .stepTitle {
-        transition:
-            opacity 200ms var(--stage-ease),
-            transform 200ms var(--stage-ease);
-    }
-
-    .scene,
-    .descriptions > div {
+    .descriptions [data-active="true"] {
         transition: opacity 200ms var(--stage-ease);
     }
 

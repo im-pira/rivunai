@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { InstallationDemo } from "./installation-demo";
 import { installationStages } from "./installation-stages";
 import styles from "./installation.module.css";
 
 export function InstallationSection() {
     const track = useRef<HTMLDivElement>(null);
+    const timeline = useRef<HTMLDivElement>(null);
     const workspace = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(0);
     const [visible, setVisible] = useState(false);
@@ -25,6 +26,7 @@ export function InstallationSection() {
 
         function syncMotion() {
             setMotionAllowed(!reducedMotion.matches && !document.hidden);
+            scheduleUpdate();
         }
 
         function updateStage() {
@@ -39,12 +41,21 @@ export function InstallationSection() {
             const distance =
                 panel.getBoundingClientRect().top -
                 rail.getBoundingClientRect().top;
-            setActive(
-                Math.min(
-                    installationStages.length - 1,
-                    Math.max(0, Math.floor((distance + 1) / stepHeight)),
-                ),
+            const lastStep = installationStages.length - 1;
+            const progress = Math.min(
+                lastStep,
+                Math.max(0, distance / stepHeight),
             );
+            const index = Math.min(
+                lastStep,
+                Math.floor(progress + 1 / stepHeight),
+            );
+
+            timeline.current?.style.setProperty(
+                "--timeline-position",
+                String(reducedMotion.matches ? index : progress),
+            );
+            setActive(index);
         }
 
         function scheduleUpdate() {
@@ -90,6 +101,11 @@ export function InstallationSection() {
         const marker = track.current?.children[index];
         if (marker && track.current?.clientHeight) {
             marker.scrollIntoView({ block: "start", behavior: "instant" });
+        } else {
+            timeline.current?.style.setProperty(
+                "--timeline-position",
+                String(index),
+            );
         }
         setActive(index);
     }
@@ -117,19 +133,7 @@ export function InstallationSection() {
 
                 <div className={styles.workspace} ref={workspace}>
                     <div className={styles.steps}>
-                        <div
-                            className={styles.progressNav}
-                            style={
-                                {
-                                    "--active-step": active,
-                                    "--step-count": installationStages.length,
-                                } as CSSProperties
-                            }
-                        >
-                            <span
-                                className={styles.stepRail}
-                                aria-hidden="true"
-                            />
+                        <div className={styles.progressNav} ref={timeline}>
                             <ol
                                 className={styles.stepList}
                                 aria-label="Installation steps"
@@ -139,6 +143,7 @@ export function InstallationSection() {
                                         <button
                                             type="button"
                                             className={styles.step}
+                                            aria-label={stage.title}
                                             aria-current={
                                                 active === index
                                                     ? "step"
@@ -150,20 +155,22 @@ export function InstallationSection() {
                                                 className={styles.stepDot}
                                                 aria-hidden="true"
                                             />
-                                            <span className={styles.stepTitle}>
-                                                {stage.title}
-                                            </span>
-                                            {stage.planned && (
-                                                <span
-                                                    className={styles.planned}
-                                                >
-                                                    Planned
-                                                </span>
-                                            )}
                                         </button>
                                     </li>
                                 ))}
                             </ol>
+                            <svg
+                                className={styles.airplane}
+                                aria-hidden="true"
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                            >
+                                <path
+                                    fill="currentColor"
+                                    d="M12 22 9 16l-6-4v-2l7 2V5L8 3V2l4 1 4-1v1l-2 2v7l7-2v2l-6 4z"
+                                />
+                            </svg>
                         </div>
 
                         <div className={styles.descriptions}>
@@ -173,34 +180,10 @@ export function InstallationSection() {
                                     data-active={active === index}
                                     aria-hidden={active !== index}
                                 >
-                                    <h3 className={styles.mobileHeading}>
-                                        {stage.title}
-                                        {stage.planned && <span>Planned</span>}
-                                    </h3>
+                                    <h3>{stage.title}</h3>
                                     <p>{stage.description}</p>
                                 </div>
                             ))}
-                        </div>
-                        <div className={styles.scrollCue} aria-hidden="true">
-                            <span>
-                                Scroll
-                                <span className={styles.scrollCueDetail}>
-                                    {" "}
-                                    to explore
-                                </span>
-                            </span>
-                            <svg
-                                viewBox="0 0 28 24"
-                                width="24"
-                                height="22"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="1.25"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                <path d="M2 3c9-1 16 4 17 16m-6-5 6 6 5-7" />
-                            </svg>
                         </div>
                     </div>
 
