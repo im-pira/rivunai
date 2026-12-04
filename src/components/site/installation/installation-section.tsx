@@ -109,7 +109,7 @@ export function InstallationSection({
         >
             <header className={styles.intro}>
                 <h2 id="installation-heading" className="text-heading-compact">
-                    Install your way.
+                    From source to your interface.
                 </h2>
                 <p>
                     Explore four simulated workflows. The public component
@@ -154,13 +154,14 @@ export function InstallationSection({
 
                         <div className={styles.headings}>
                             {installationStages.map((stage, index) => (
-                                <h3
+                                <div
                                     key={stage.title}
                                     data-active={active === index}
                                     aria-hidden={active !== index}
                                 >
-                                    {stage.title}
-                                </h3>
+                                    <h3>{stage.headline}</h3>
+                                    <p>{stage.description}</p>
+                                </div>
                             ))}
                         </div>
                     </div>
