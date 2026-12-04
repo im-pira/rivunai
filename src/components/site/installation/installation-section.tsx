@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { InstallationDemo } from "./installation-demo";
 import { installationStages } from "./installation-stages";
 import styles from "./installation.module.css";
 
 export function InstallationSection() {
     const track = useRef<HTMLDivElement>(null);
-    const timeline = useRef<HTMLDivElement>(null);
     const workspace = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState(0);
     const [visible, setVisible] = useState(false);
@@ -26,7 +25,6 @@ export function InstallationSection() {
 
         function syncMotion() {
             setMotionAllowed(!reducedMotion.matches && !document.hidden);
-            scheduleUpdate();
         }
 
         function updateStage() {
@@ -41,21 +39,12 @@ export function InstallationSection() {
             const distance =
                 panel.getBoundingClientRect().top -
                 rail.getBoundingClientRect().top;
-            const lastStep = installationStages.length - 1;
-            const progress = Math.min(
-                lastStep,
-                Math.max(0, distance / stepHeight),
+            setActive(
+                Math.min(
+                    installationStages.length - 1,
+                    Math.max(0, Math.floor((distance + 1) / stepHeight)),
+                ),
             );
-            const index = Math.min(
-                lastStep,
-                Math.floor(progress + 1 / stepHeight),
-            );
-
-            timeline.current?.style.setProperty(
-                "--timeline-position",
-                String(reducedMotion.matches ? index : progress),
-            );
-            setActive(index);
         }
 
         function scheduleUpdate() {
@@ -101,11 +90,6 @@ export function InstallationSection() {
         const marker = track.current?.children[index];
         if (marker && track.current?.clientHeight) {
             marker.scrollIntoView({ block: "start", behavior: "instant" });
-        } else {
-            timeline.current?.style.setProperty(
-                "--timeline-position",
-                String(index),
-            );
         }
         setActive(index);
     }
@@ -133,56 +117,42 @@ export function InstallationSection() {
 
                 <div className={styles.workspace} ref={workspace}>
                     <div className={styles.steps}>
-                        <div className={styles.progressNav} ref={timeline}>
-                            <ol
-                                className={styles.stepList}
-                                aria-label="Installation steps"
-                            >
-                                {installationStages.map((stage, index) => (
-                                    <li key={stage.title}>
-                                        <button
-                                            type="button"
-                                            className={styles.step}
-                                            aria-label={stage.title}
-                                            aria-current={
-                                                active === index
-                                                    ? "step"
-                                                    : undefined
-                                            }
-                                            onClick={() => selectStage(index)}
-                                        >
-                                            <span
-                                                className={styles.stepDot}
-                                                aria-hidden="true"
-                                            />
-                                        </button>
-                                    </li>
-                                ))}
-                            </ol>
-                            <svg
-                                className={styles.airplane}
-                                aria-hidden="true"
-                                viewBox="0 0 24 24"
-                                width="18"
-                                height="18"
-                            >
-                                <path
-                                    fill="currentColor"
-                                    d="M12 22 9 16l-6-4v-2l7 2V5L8 3V2l4 1 4-1v1l-2 2v7l7-2v2l-6 4z"
-                                />
-                            </svg>
-                        </div>
-
-                        <div className={styles.descriptions}>
+                        <ol
+                            className={styles.stepList}
+                            aria-label="Installation steps"
+                            style={{ "--active-step": active } as CSSProperties}
+                        >
                             {installationStages.map((stage, index) => (
-                                <div
+                                <li key={stage.title}>
+                                    <button
+                                        type="button"
+                                        className={styles.step}
+                                        aria-label={stage.title}
+                                        aria-current={
+                                            active === index
+                                                ? "step"
+                                                : undefined
+                                        }
+                                        onClick={() => selectStage(index)}
+                                    >
+                                        <span
+                                            className={styles.stepDot}
+                                            aria-hidden="true"
+                                        />
+                                    </button>
+                                </li>
+                            ))}
+                        </ol>
+
+                        <div className={styles.headings}>
+                            {installationStages.map((stage, index) => (
+                                <h3
                                     key={stage.title}
                                     data-active={active === index}
                                     aria-hidden={active !== index}
                                 >
-                                    <h3>{stage.title}</h3>
-                                    <p>{stage.description}</p>
-                                </div>
+                                    {stage.title}
+                                </h3>
                             ))}
                         </div>
                     </div>
