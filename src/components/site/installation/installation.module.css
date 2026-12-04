@@ -1,0 +1,496 @@
+.section {
+    --sticky-top: calc(var(--navbar-height) + var(--navbar-inset) + 1rem);
+    --step-travel: clamp(16rem, 48svh, 30rem);
+    --stage-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding: 0 1.25rem 3rem;
+}
+
+.intro {
+    padding-top: 2rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+
+.intro p,
+.descriptions {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+.intro p {
+    margin-top: 0.625rem;
+}
+
+.story {
+    display: grid;
+    min-width: 0;
+}
+
+.track {
+    display: none;
+}
+
+.workspace {
+    display: grid;
+    grid-area: 1 / 1;
+    min-width: 0;
+    align-self: start;
+    gap: 0.75rem;
+}
+
+.steps {
+    background: var(--background);
+}
+
+.stepList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.625rem;
+}
+
+.step {
+    display: grid;
+    width: 100%;
+    min-height: 2.75rem;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    align-items: baseline;
+    column-gap: 0.375rem;
+    padding: 0.25rem 0.375rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-foreground);
+    cursor: pointer;
+    text-align: left;
+    font-size: 0.75rem;
+    line-height: 1.35;
+}
+
+.step[aria-current="step"] {
+    border-color: var(--muted-foreground);
+    background: linear-gradient(180deg, transparent, var(--surface));
+    color: var(--foreground);
+}
+
+.step:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+}
+
+.stepIndex,
+.planned,
+.windowLabel,
+.resultLabel {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.625rem;
+}
+
+.planned {
+    grid-column: 2;
+    color: var(--muted-foreground);
+}
+
+.descriptions {
+    display: grid;
+    margin-top: 0.625rem;
+}
+
+.descriptions p {
+    grid-area: 1 / 1;
+    max-width: 32ch;
+    opacity: 0;
+}
+
+.descriptions [data-active="true"] {
+    opacity: 1;
+}
+
+.demo {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    height: 18rem;
+    padding: 1px;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, #52555a, #282a2e 42%, #34363b);
+}
+
+.demo::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: url("../hero-grain.png") center / 13rem;
+    opacity: 0.11;
+    pointer-events: none;
+    content: "";
+}
+
+.scene {
+    display: grid;
+    min-width: 0;
+    grid-area: 1 / 1;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: calc(0.75rem - 1px);
+    background: var(--surface);
+    opacity: 0;
+}
+
+.scene[data-active="true"] {
+    z-index: 1;
+    opacity: 1;
+}
+
+.windowBar,
+.windowTitle {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+}
+
+.windowBar {
+    min-height: 2.25rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+    color: var(--foreground);
+    font-size: 0.75rem;
+}
+
+.windowTitle {
+    gap: 0.5rem;
+}
+
+.windowTitle svg,
+.windowLabel,
+.promptMark,
+.resultLabel {
+    color: var(--muted-foreground);
+}
+
+.windowBody {
+    display: grid;
+    min-width: 0;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    background: radial-gradient(
+        ellipse at 58% 122%,
+        var(--surface-raised),
+        var(--background) 74%
+    );
+}
+
+.prompt {
+    display: grid;
+    min-width: 0;
+    gap: 0.625rem;
+    padding: 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+}
+
+.input,
+.output {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: clamp(0.5625rem, 2.7vw, 0.75rem);
+    line-height: 1.55;
+}
+
+.input {
+    display: flex;
+    gap: 0.375rem;
+    color: var(--foreground);
+    white-space: nowrap;
+}
+
+.action {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    justify-self: end;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.4375rem;
+    border: 1px solid var(--border);
+    border-radius: 0.3125rem;
+    background: var(--surface-raised);
+    color: var(--foreground);
+    font-size: 0.625rem;
+    line-height: 1.25;
+}
+
+.action > span {
+    color: var(--muted-foreground);
+}
+
+.cursor {
+    position: absolute;
+    z-index: 2;
+    right: -0.625rem;
+    bottom: -0.75rem;
+    opacity: 0;
+}
+
+.output {
+    padding-inline: 0.625rem;
+    color: var(--muted-foreground);
+}
+
+.output p + p {
+    margin-top: 0.125rem;
+    color: var(--foreground);
+}
+
+.result {
+    display: grid;
+    min-height: 0;
+    align-content: center;
+    justify-items: center;
+    gap: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+
+.indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.055);
+    color: var(--foreground);
+    font-size: 0.75rem;
+}
+
+.indicatorLight {
+    position: relative;
+    width: 0.375rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.indicatorLight::after {
+    position: absolute;
+    inset: -2px;
+    border: 1px solid currentColor;
+    border-radius: inherit;
+    opacity: 0;
+    content: "";
+}
+
+@media (width >= 40rem) {
+    .section {
+        padding-inline: 2rem;
+    }
+
+    .demo {
+        height: 20rem;
+    }
+
+    .windowBody {
+        padding: 1rem;
+    }
+}
+
+@media (width >= 64rem) {
+    .section {
+        --panel-height: clamp(20rem, 54svh, 29rem);
+        --sticky-top: max(
+            calc(var(--navbar-height) + var(--navbar-inset) + 1rem),
+            calc((100svh - var(--panel-height)) / 2)
+        );
+        padding-inline: 3rem;
+    }
+
+    .workspace {
+        grid-template-columns: minmax(14rem, 0.68fr) minmax(0, 1.5fr);
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    .stepList {
+        grid-template-columns: 1fr;
+    }
+
+    .step {
+        min-height: 3.125rem;
+        grid-template-columns: auto 1fr auto;
+        column-gap: 0.75rem;
+        padding-inline: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .planned {
+        grid-column: auto;
+    }
+
+    .descriptions {
+        margin: 1rem 0.75rem 0;
+    }
+
+    .demo {
+        height: var(--panel-height);
+    }
+
+    .indicator {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.8125rem;
+    }
+
+    .windowBar,
+    .prompt {
+        padding-inline: 1rem;
+    }
+
+    .windowBody {
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+}
+
+@media (height >= 38rem) {
+    .track {
+        display: grid;
+        grid-area: 1 / 1;
+        grid-template-rows: repeat(3, var(--step-travel)) calc(
+                100svh - var(--sticky-top)
+            );
+        pointer-events: none;
+    }
+
+    .track > div {
+        scroll-margin-top: var(--sticky-top);
+    }
+
+    .workspace {
+        position: sticky;
+        top: var(--sticky-top);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .step {
+        transition:
+            color 160ms ease,
+            border-color 160ms ease;
+    }
+
+    .scene,
+    .descriptions p {
+        transition: opacity 200ms var(--stage-ease);
+    }
+
+    .scene[data-playing="true"] .typed {
+        animation: type 1.35s steps(var(--characters), end) 180ms both;
+    }
+
+    .scene[data-playing="true"] .cursor {
+        animation: cursor 1.3s var(--stage-ease) 720ms both;
+    }
+
+    .scene[data-playing="true"] .action {
+        animation: action 160ms ease 1.7s both;
+    }
+
+    .scene[data-playing="true"] .output {
+        animation: reveal 200ms var(--stage-ease) 1.85s both;
+    }
+
+    .scene[data-playing="true"] .result {
+        animation: reveal 240ms var(--stage-ease) 2.2s both;
+    }
+
+    .scene[data-playing="true"] .indicatorLight {
+        animation: reveal 220ms var(--stage-ease) 2.36s both;
+    }
+
+    .scene[data-playing="true"] .indicatorLight::after {
+        animation: signal 800ms var(--stage-ease) 2.45s 2;
+    }
+}
+
+@keyframes type {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes cursor {
+    0% {
+        opacity: 0;
+        transform: translate(1.125rem, 3rem);
+    }
+    30% {
+        opacity: 1;
+    }
+    72% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+    83% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.85);
+    }
+    93% {
+        opacity: 1;
+        transform: translate(0, 0);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes action {
+    50% {
+        transform: scale(0.96);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(0.25rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes signal {
+    from {
+        opacity: 0.55;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.65);
+    }
+}
+
+.scene[data-workflow="terminal"] .prompt {
+    background: var(--background);
+}
+
+.scene[data-workflow="editor"] .promptMark {
+    padding-right: 0.375rem;
+    border-right: 1px solid var(--border);
+}
+
+.scene[data-workflow="mcp"] .output {
+    border-left: 1px solid var(--border);
+}
