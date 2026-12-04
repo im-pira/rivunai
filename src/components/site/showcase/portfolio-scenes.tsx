@@ -18,8 +18,8 @@ import styles from "./component-showcase.module.css";
 // the original designs inside the existing cards without reflowing them.
 const experiments = {
     knob: [Knob, 300, 286],
-    wallet: [WalletHolder, 404, 365],
-    profile: [ProfileCard, 420, 440],
+    wallet: [WalletHolder, 404, 410],
+    profile: [ProfileCard, 420, 476],
     camera: [CameraControlPanel, 710, 405],
     delete: [DeleteButton, 225, 136],
     nft: [NftCard, 724, 418],

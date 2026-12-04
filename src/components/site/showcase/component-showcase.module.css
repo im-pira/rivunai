@@ -1,5 +1,46 @@
+.masonry {
+    --card-gap: 0.75rem;
+    column-count: 1;
+    column-gap: var(--card-gap);
+}
+
+.column {
+    display: contents;
+}
+
+@media (width >= 40rem) {
+    .masonry {
+        --card-gap: 1rem;
+        column-count: 2;
+    }
+}
+
+@media (width >= 64rem) {
+    .masonry {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--card-gap);
+    }
+
+    .column {
+        display: flex;
+        flex-direction: column;
+        gap: var(--card-gap);
+    }
+
+    .column .card {
+        flex: 1 0 auto;
+        margin-bottom: 0;
+    }
+}
+
 .card {
     --card-radius: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    break-inside: avoid;
+    margin-bottom: var(--card-gap);
     border: 1px solid transparent;
     border-radius: var(--card-radius);
     background:
@@ -17,7 +58,12 @@
 .preview {
     position: relative;
     isolation: isolate;
-    min-height: 14rem;
+    flex: 1 0 auto;
+    min-height: clamp(
+        calc(var(--preview-height) * 0.85),
+        calc(var(--preview-height) * 100cqw / 25rem),
+        var(--preview-height)
+    );
     overflow: hidden;
     border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px)
         0 0;
@@ -27,14 +73,6 @@
 .preview:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
-}
-
-.preview[data-height="medium"] {
-    min-height: 16.75rem;
-}
-
-.preview[data-height="tall"] {
-    min-height: 19.75rem;
 }
 
 .footer {
@@ -114,6 +152,11 @@
     );
     zoom: var(--scale);
     transform: translateZ(0);
+}
+
+/* The wallet cards slide upward before settling on the front of the holder. */
+.experimentStage[data-portfolio-scene="wallet"] > :first-child {
+    padding-top: 6rem;
 }
 
 .preview[data-running="false"] .experimentStage * {

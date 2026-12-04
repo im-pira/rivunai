@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type FocusEvent } from "react";
+import {
+    useEffect,
+    useRef,
+    useState,
+    type CSSProperties,
+    type FocusEvent,
+} from "react";
 import { PortfolioPreview, type PortfolioScene } from "./portfolio-scenes";
 import { findPreviewAction } from "./preview-actions";
 import styles from "./component-showcase.module.css";
@@ -8,7 +14,7 @@ import styles from "./component-showcase.module.css";
 export type Preview = {
     name: string;
     scene: PortfolioScene;
-    height: "short" | "medium" | "tall";
+    height: number;
 };
 
 type Playback = { x: number; y: number; phase: "move" | "click" };
@@ -172,7 +178,12 @@ export function ComponentPreview({
     }
 
     return (
-        <article className={`${styles.card} mb-3 break-inside-avoid sm:mb-4`}>
+        <article
+            className={styles.card}
+            style={
+                { "--preview-height": `${preview.height}px` } as CSSProperties
+            }
+        >
             <div
                 ref={target}
                 id={id}
@@ -181,7 +192,6 @@ export function ComponentPreview({
                 role="group"
                 className={styles.preview}
                 data-scene={preview.scene}
-                data-height={preview.height}
                 data-running={running}
                 onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") setHovered(true);
