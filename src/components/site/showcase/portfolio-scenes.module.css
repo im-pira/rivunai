@@ -36,15 +36,21 @@
     touch-action: manipulation;
 }
 
+.action {
+    border-color: color-mix(in srgb, var(--demo-accent) 30%, var(--surface));
+    background: color-mix(in srgb, var(--demo-accent) 12%, var(--surface));
+    color: var(--demo-accent);
+}
+
 .action[aria-pressed="true"],
 .action:active,
 .keyboard button:active {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--demo-accent);
+    color: var(--background);
 }
 
 .scene :is(button, input):focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline: 2px solid var(--demo-accent);
     outline-offset: 2px;
 }
 
@@ -62,23 +68,24 @@
 
 .range input {
     width: 100%;
-    accent-color: var(--foreground);
+    accent-color: var(--demo-accent);
 }
 
 .knob {
     width: 5rem;
     aspect-ratio: 1;
-    border: 1px solid var(--muted-foreground);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 57%, var(--surface));
     border-radius: 50%;
     background:
         radial-gradient(
             circle at 50% 16%,
-            var(--foreground) 2px,
+            var(--demo-accent) 2px,
             transparent 3px
         ),
         repeating-conic-gradient(
             from 15deg,
-            var(--surface-raised) 0 15deg,
+            color-mix(in srgb, var(--demo-secondary) 45%, var(--surface)) 0
+                15deg,
             var(--surface) 17deg 30deg
         );
     box-shadow:
@@ -99,16 +106,25 @@
     height: 4.3rem;
     justify-content: space-between;
     padding: 0.7rem;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 28%, var(--surface));
     border-radius: 0.7rem;
-    background: linear-gradient(135deg, var(--surface-active), var(--surface));
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--demo-secondary) 49%, var(--surface)),
+        color-mix(in srgb, var(--demo-accent) 13%, var(--surface))
+    );
     transform: translateY(calc(var(--index) * 0.8rem))
         rotate(calc((var(--index) - 1) * 5deg));
 }
 
 .wallet > span[data-active="true"] {
     z-index: 1;
-    border-color: var(--muted-foreground);
+    border-color: var(--demo-accent);
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--demo-secondary) 54%, var(--surface)),
+        color-mix(in srgb, var(--demo-accent) 42%, var(--surface))
+    );
     transform: translateY(-12%) rotate(-7deg);
 }
 
@@ -124,9 +140,14 @@
     width: 3rem;
     aspect-ratio: 1;
     place-items: center;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 45%, var(--surface));
     border-radius: 40% 55% 48% 54%;
-    background: var(--surface-raised);
+    background: linear-gradient(
+        140deg,
+        color-mix(in srgb, var(--demo-secondary) 75%, var(--surface)),
+        color-mix(in srgb, var(--demo-accent) 24%, var(--surface))
+    );
+    color: var(--demo-accent);
     font-family: var(--font-geist-mono), monospace;
 }
 
@@ -149,7 +170,11 @@
     background:
         radial-gradient(
             ellipse at 57% 35%,
-            rgb(255 255 255 / calc(0.14 + var(--exposure, 0) * 0.035)),
+            color-mix(
+                in srgb,
+                var(--demo-secondary) calc(35% + var(--exposure, 0) * 5%),
+                transparent
+            ),
             transparent 65%
         ),
         repeating-linear-gradient(
@@ -163,7 +188,7 @@
 }
 
 .viewfinder[data-recording="true"] span {
-    color: var(--foreground);
+    color: var(--demo-accent);
 }
 
 .file {
@@ -171,9 +196,10 @@
     width: 3.5rem;
     aspect-ratio: 1;
     place-items: center;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 38%, var(--surface));
     border-radius: var(--radius-control);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--demo-secondary) 20%, var(--surface));
+    color: var(--demo-accent);
     font-size: 1.65rem;
 }
 
@@ -206,7 +232,12 @@
             transparent 0 7px,
             rgb(255 255 255 / 0.17) 8px 9px
         ),
-        linear-gradient(145deg, var(--surface-active), var(--background));
+        linear-gradient(
+            145deg,
+            color-mix(in srgb, var(--demo-secondary) 80%, var(--surface)),
+            color-mix(in srgb, var(--demo-accent) 55%, var(--surface)),
+            color-mix(in srgb, var(--demo-secondary) 36%, var(--surface))
+        );
 }
 
 .collectible[data-flipped="true"] > span {
@@ -230,9 +261,14 @@
     background: var(--muted-foreground);
 }
 
+.switch[aria-checked="true"] {
+    border-color: color-mix(in srgb, var(--demo-accent) 56%, var(--surface));
+    background: color-mix(in srgb, var(--demo-secondary) 37%, var(--surface));
+}
+
 .switch[aria-checked="true"] span {
     transform: translateX(2.4rem);
-    background: var(--foreground);
+    background: var(--demo-accent);
 }
 
 .heatmap {
@@ -246,13 +282,13 @@
     border-radius: 2px;
     background: color-mix(
         in srgb,
-        var(--foreground) calc(7% + var(--activity) * 14%),
+        var(--demo-accent) calc(8% + var(--activity) * 21%),
         var(--background)
     );
 }
 
 .heatmap button[aria-pressed="true"] {
-    outline: 1px solid var(--foreground);
+    outline: 1px solid var(--demo-accent);
     outline-offset: 1px;
 }
 
@@ -274,6 +310,8 @@
     min-height: 1.45rem;
     padding: 0 0.12rem;
     border-radius: 0.24rem;
+    border-color: color-mix(in srgb, var(--demo-accent) 22%, var(--border));
+    background: color-mix(in srgb, var(--demo-secondary) 18%, var(--surface));
     font-family: var(--font-geist-mono), monospace;
     font-size: 0.6rem;
 }
@@ -282,8 +320,8 @@
     max-width: 100%;
     padding: 0.4rem 0.6rem;
     border-radius: 0.35rem;
-    background: var(--surface);
-    color: var(--muted-foreground);
+    background: color-mix(in srgb, var(--demo-accent) 9%, var(--surface));
+    color: var(--demo-accent);
     font-family: var(--font-geist-mono), monospace;
     font-size: 0.65rem;
 }
@@ -291,8 +329,8 @@
 .pixel button {
     border-radius: 0;
     box-shadow:
-        3px 3px var(--surface-active),
-        -3px -3px var(--surface-raised);
+        3px 3px var(--demo-secondary),
+        -3px -3px color-mix(in srgb, var(--demo-accent) 32%, var(--surface));
 }
 
 .pixel[data-active="true"] {
@@ -304,12 +342,12 @@
         repeating-linear-gradient(
             25deg,
             transparent 0 13px,
-            var(--border) 14px 15px
+            color-mix(in srgb, var(--demo-accent) 19%, var(--surface)) 14px 15px
         ),
         repeating-linear-gradient(
             115deg,
             var(--surface) 0 19px,
-            var(--border) 20px 21px
+            color-mix(in srgb, var(--demo-accent) 19%, var(--surface)) 20px 21px
         );
 }
 
@@ -319,10 +357,11 @@
     left: 18%;
     width: 0.6rem;
     aspect-ratio: 1;
-    border: 1px solid var(--foreground);
+    border: 1px solid var(--demo-accent);
     border-radius: 50%;
-    background: var(--foreground);
-    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.12);
+    background: var(--demo-accent);
+    box-shadow: 0 0 0 5px
+        color-mix(in srgb, var(--demo-accent) 22%, transparent);
 }
 
 .map[data-stop="1"] span {

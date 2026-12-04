@@ -28,6 +28,92 @@
     scroll-margin-top: 1rem;
 }
 
+.preview[data-scene="layers"] {
+    --demo-accent: #c4a2ff;
+    --demo-secondary: #8954db;
+}
+
+.preview[data-scene="signal"] {
+    --demo-accent: #61efdc;
+    --demo-secondary: #167d92;
+}
+
+.preview[data-scene="aperture"] {
+    --demo-accent: #85b9ff;
+}
+
+.preview[data-scene="shutter"] {
+    --demo-accent: #ffb27b;
+    --demo-secondary: #bd552f;
+}
+
+.preview[data-scene="glide"] {
+    --demo-accent: #c6ed80;
+    --demo-secondary: #689e35;
+}
+
+.preview[data-scene="dial"] {
+    --demo-accent: #aeb0ff;
+    --demo-secondary: #5458cc;
+}
+
+.preview[data-scene="knob"] {
+    --demo-accent: #ffd176;
+    --demo-secondary: #c88128;
+}
+
+.preview[data-scene="wallet"] {
+    --demo-accent: #67dbb0;
+    --demo-secondary: #286ab6;
+}
+
+.preview[data-scene="profile"] {
+    --demo-accent: #ff9cbd;
+    --demo-secondary: #bb477f;
+}
+
+.preview[data-scene="camera"] {
+    --demo-accent: #ff8b69;
+    --demo-secondary: #773e83;
+}
+
+.preview[data-scene="delete"] {
+    --demo-accent: #ff8690;
+    --demo-secondary: #b92f50;
+}
+
+.preview[data-scene="nft"] {
+    --demo-accent: #e5a1ff;
+    --demo-secondary: #5a58ca;
+}
+
+.preview[data-scene="switch"] {
+    --demo-accent: #75dbfb;
+    --demo-secondary: #3188ba;
+}
+
+.preview[data-scene="heatmap"] {
+    --demo-accent: #72dc8a;
+}
+
+.preview[data-scene="keyboard"] {
+    --demo-accent: #efa5dc;
+    --demo-secondary: #8d509e;
+}
+
+.preview[data-scene="pixel"] {
+    --demo-accent: #ffda69;
+    --demo-secondary: #ba751e;
+}
+
+.preview[data-scene="location"] {
+    --demo-accent: #7ae2ce;
+}
+
+.preview[data-scene="copy"] {
+    --demo-accent: #92a5ff;
+}
+
 .preview:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
@@ -76,9 +162,10 @@
 }
 
 .controls button[aria-pressed="true"] {
-    background: var(--surface-hover);
-    color: var(--foreground);
-    box-shadow: inset 0 1px rgb(255 255 255 / 0.08);
+    background: color-mix(in srgb, var(--demo-accent) 18%, var(--surface));
+    color: var(--demo-accent);
+    box-shadow: inset 0 0 0 1px
+        color-mix(in srgb, var(--demo-accent) 34%, var(--surface));
 }
 
 .controls button:focus-visible {
@@ -116,7 +203,7 @@
     position: absolute;
     width: 6.25rem;
     height: 4.5rem;
-    border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 48%, transparent);
     border-radius: 0.75rem;
     background:
         repeating-linear-gradient(
@@ -124,7 +211,11 @@
             transparent 0 8px,
             rgb(255 255 255 / 0.055) 8px 9px
         ),
-        linear-gradient(145deg, var(--surface-active), var(--surface));
+        linear-gradient(
+            145deg,
+            color-mix(in srgb, var(--demo-secondary) 68%, var(--surface)),
+            color-mix(in srgb, var(--demo-accent) 22%, var(--surface))
+        );
     box-shadow: 0 8px 18px rgb(0 0 0 / 0.28);
     transform: translate(
             calc((var(--index) - 1) * var(--step) * 30px),
@@ -144,9 +235,9 @@
     height: 6rem;
     border-radius: 3px;
     background: linear-gradient(
-        var(--muted-foreground),
-        var(--foreground),
-        var(--muted-foreground)
+        var(--demo-secondary),
+        var(--demo-accent),
+        var(--demo-secondary)
     );
 }
 
@@ -154,9 +245,9 @@
     position: absolute;
     width: 7rem;
     aspect-ratio: 1;
-    border: 1px solid color-mix(in srgb, var(--foreground) 48%, transparent);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 64%, transparent);
     border-radius: 35%;
-    background: rgb(255 255 255 / 0.035);
+    background: color-mix(in srgb, var(--demo-accent) 12%, transparent);
     transform: rotate(calc(var(--index) * 54deg + var(--step) * 18deg))
         scale(calc(0.5 + var(--step) * 0.18), 1);
 }
@@ -171,13 +262,13 @@
 .artwork[data-scene="shutter"] span {
     width: 1.55rem;
     height: 6.5rem;
-    border: 1px solid color-mix(in srgb, var(--foreground) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 40%, transparent);
     border-radius: 0.3rem;
     background: linear-gradient(
         100deg,
         var(--surface) 5%,
-        var(--muted-foreground) 49%,
-        var(--surface-raised)
+        var(--demo-accent) 49%,
+        color-mix(in srgb, var(--demo-secondary) 65%, var(--surface))
     );
     transform: translateY(calc((var(--index) - 2) * 5px * var(--step)))
         rotateY(calc(var(--step) * 29deg));
@@ -186,18 +277,22 @@
 .artwork[data-scene="glide"]::before {
     width: 85%;
     height: 2.4rem;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 27%, var(--surface));
     border-radius: 2rem;
     background:
         radial-gradient(
             circle at 20% 50%,
-            var(--muted-foreground) 2px,
+            color-mix(in srgb, var(--demo-accent) 60%, var(--surface)) 2px,
             transparent 3px
         ),
-        radial-gradient(circle, var(--muted-foreground) 2px, transparent 3px),
+        radial-gradient(
+            circle,
+            color-mix(in srgb, var(--demo-accent) 60%, var(--surface)) 2px,
+            transparent 3px
+        ),
         radial-gradient(
             circle at 80% 50%,
-            var(--muted-foreground) 2px,
+            color-mix(in srgb, var(--demo-accent) 60%, var(--surface)) 2px,
             transparent 3px
         ),
         var(--surface);
@@ -211,8 +306,8 @@
     border-radius: 50%;
     background: radial-gradient(
         circle at 37% 30%,
-        var(--foreground),
-        var(--muted-foreground)
+        var(--demo-accent),
+        var(--demo-secondary)
     );
     box-shadow: 0 2px 9px rgb(0 0 0 / 0.45);
     transform: translateX(calc((var(--step) - 1) * 1.85rem));
@@ -221,10 +316,10 @@
 .artwork[data-scene="dial"]::before {
     width: 7rem;
     aspect-ratio: 1;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 62%, var(--surface));
     border-radius: 50%;
     background: repeating-conic-gradient(
-        var(--border) 0 1deg,
+        color-mix(in srgb, var(--demo-accent) 62%, var(--surface)) 0 1deg,
         transparent 1deg 15deg
     );
     mask-image: radial-gradient(
@@ -239,15 +334,19 @@
     position: absolute;
     width: 5.25rem;
     aspect-ratio: 1;
-    border: 1px solid var(--border);
+    border: 1px solid color-mix(in srgb, var(--demo-accent) 34%, var(--surface));
     border-radius: 50%;
     background:
         radial-gradient(
             ellipse at 50% 25%,
-            var(--foreground) 2px,
+            var(--demo-accent) 2px,
             transparent 3px
         ),
-        linear-gradient(145deg, var(--surface-active), var(--background));
+        linear-gradient(
+            145deg,
+            color-mix(in srgb, var(--demo-secondary) 44%, var(--surface)),
+            var(--background)
+        );
     box-shadow: 0 7px 20px rgb(0 0 0 / 0.35);
     transform: rotate(calc((var(--step) - 1) * 68deg));
 }

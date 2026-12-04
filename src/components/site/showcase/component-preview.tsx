@@ -120,6 +120,7 @@ export function ComponentPreview({
                 aria-label={`${preview.name} interactive preview`}
                 role="group"
                 className={styles.preview}
+                data-scene={preview.scene}
                 data-height={preview.height}
                 data-running={running}
                 data-visible={visible}
