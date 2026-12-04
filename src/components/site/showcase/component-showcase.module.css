@@ -1,30 +1,9 @@
-.card {
-    padding: 0.5rem 0.5rem 0;
-    border: 1px solid var(--border);
-    border-radius: 1.25rem;
-    background: var(--surface-raised);
-    box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
-}
-
 .preview {
     position: relative;
     isolation: isolate;
-    display: grid;
     min-height: 15rem;
-    grid-template-rows: 1fr auto;
-    justify-items: center;
-    align-items: center;
-    padding: 1rem;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
-    border-radius: 0.8rem;
-    background:
-        radial-gradient(
-            ellipse at 50% 40%,
-            color-mix(in srgb, var(--surface-raised) 65%, var(--background)),
-            transparent 64%
-        ),
-        var(--background);
+    border-radius: 0.8rem 0.8rem 0 0;
     scroll-margin-top: 1rem;
 }
 
@@ -41,18 +20,30 @@
     min-height: 21rem;
 }
 
-.preview::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
+.footer {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 0.75rem;
+    border-radius: 0 0 0.8rem 0.8rem;
     background:
-        linear-gradient(to right, transparent 23px, var(--foreground) 24px),
-        linear-gradient(to bottom, transparent 23px, var(--foreground) 24px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse at 50% 45%, black, transparent 64%);
-    opacity: 0.055;
-    content: "";
-    pointer-events: none;
+        repeating-linear-gradient(
+            0deg,
+            rgb(255 255 255 / 0.025) 0 1px,
+            transparent 1px 3px
+        ),
+        linear-gradient(105deg, #292929, #333333 48%, #252525);
+    box-shadow:
+        inset 0 1px rgb(255 255 255 / 0.16),
+        inset 0 -1px rgb(0 0 0 / 0.45);
+    color: var(--foreground);
+}
+
+.footer:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
 }
 
 .cursor {
@@ -86,17 +77,14 @@
 
 .experimentViewport {
     position: absolute;
-    inset: 1rem;
-    display: grid;
-    place-items: center;
+    inset: 0;
     container-type: size;
 }
 
 .experimentStage {
-    width: calc(var(--experiment-width) * 1px);
-    height: calc(var(--experiment-height) * 1px);
+    width: calc(100cqw / var(--scale));
+    height: calc(100cqh / var(--scale));
     overflow: hidden;
-    border-radius: 0.65rem;
     color: black;
     font-family: ui-sans-serif, system-ui, sans-serif;
     font-size: 1rem;
