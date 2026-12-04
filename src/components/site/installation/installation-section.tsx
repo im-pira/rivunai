@@ -117,7 +117,10 @@ export function InstallationSection({
             <div className={styles.story}>
                 <div className={styles.track} ref={track} aria-hidden="true">
                     {installationStages.map((stage) => (
-                        <div key={stage.title} />
+                        <div
+                            key={stage.title}
+                            id={`installation-${stage.kind}`}
+                        />
                     ))}
                 </div>
 

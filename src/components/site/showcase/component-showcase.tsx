@@ -49,7 +49,10 @@ export function ComponentShowcase() {
                     interfaces feel alive.
                 </p>
             </div>
-            <div className={styles.masonry}>
+            <div
+                id="component-previews"
+                className={`${styles.masonry} scroll-mt-28`}
+            >
                 {columns.map((column, columnIndex) => (
                     <div className={styles.column} key={column[0].scene}>
                         {column.map((preview, index) => (
