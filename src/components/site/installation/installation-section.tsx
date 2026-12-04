@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { InstallationDemo } from "./installation-demo";
 import { installationStages } from "./installation-stages";
 import styles from "./installation.module.css";
@@ -117,46 +117,90 @@ export function InstallationSection() {
 
                 <div className={styles.workspace} ref={workspace}>
                     <div className={styles.steps}>
-                        <ol
-                            className={styles.stepList}
-                            aria-label="Installation steps"
+                        <div
+                            className={styles.progressNav}
+                            style={
+                                {
+                                    "--active-step": active,
+                                    "--step-count": installationStages.length,
+                                } as CSSProperties
+                            }
                         >
-                            {installationStages.map((stage, index) => (
-                                <li key={stage.title}>
-                                    <button
-                                        type="button"
-                                        className={styles.step}
-                                        aria-current={
-                                            active === index
-                                                ? "step"
-                                                : undefined
-                                        }
-                                        onClick={() => selectStage(index)}
-                                    >
-                                        <span className={styles.stepIndex}>
-                                            0{index + 1}
-                                        </span>
-                                        <span>{stage.title}</span>
-                                        {stage.planned && (
-                                            <span className={styles.planned}>
-                                                Planned
+                            <span
+                                className={styles.stepRail}
+                                aria-hidden="true"
+                            />
+                            <ol
+                                className={styles.stepList}
+                                aria-label="Installation steps"
+                            >
+                                {installationStages.map((stage, index) => (
+                                    <li key={stage.title}>
+                                        <button
+                                            type="button"
+                                            className={styles.step}
+                                            aria-current={
+                                                active === index
+                                                    ? "step"
+                                                    : undefined
+                                            }
+                                            onClick={() => selectStage(index)}
+                                        >
+                                            <span
+                                                className={styles.stepDot}
+                                                aria-hidden="true"
+                                            />
+                                            <span className={styles.stepTitle}>
+                                                {stage.title}
                                             </span>
-                                        )}
-                                    </button>
-                                </li>
-                            ))}
-                        </ol>
+                                            {stage.planned && (
+                                                <span
+                                                    className={styles.planned}
+                                                >
+                                                    Planned
+                                                </span>
+                                            )}
+                                        </button>
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
 
                         <div className={styles.descriptions}>
                             {installationStages.map((stage, index) => (
-                                <p
+                                <div
                                     key={stage.title}
                                     data-active={active === index}
                                     aria-hidden={active !== index}
                                 >
-                                    {stage.description}
-                                </p>
+                                    <h3 className={styles.mobileHeading}>
+                                        {stage.title}
+                                        {stage.planned && <span>Planned</span>}
+                                    </h3>
+                                    <p>{stage.description}</p>
+                                </div>
                             ))}
+                        </div>
+                        <div className={styles.scrollCue} aria-hidden="true">
+                            <span>
+                                Scroll
+                                <span className={styles.scrollCueDetail}>
+                                    {" "}
+                                    to explore
+                                </span>
+                            </span>
+                            <svg
+                                viewBox="0 0 28 24"
+                                width="24"
+                                height="22"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.25"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <path d="M2 3c9-1 16 4 17 16m-6-5 6 6 5-7" />
+                            </svg>
                         </div>
                     </div>
 
