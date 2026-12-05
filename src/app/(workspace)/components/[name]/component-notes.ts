@@ -1,3 +1,5 @@
+import { heatmapDefaultPalette } from "@/registry/github-heatmap/heatmap-palettes";
+import type { GithubHeatmapProps } from "@/registry/github-heatmap/github-heatmap";
 import { knobDefaults } from "@/registry/knob/knob-defaults";
 import type { KnobProps } from "@/registry/knob/knob";
 import { keyboardDefaults } from "@/registry/keyboard/keyboard-defaults";
@@ -110,6 +112,19 @@ const knobProps = {
     },
 } satisfies Record<keyof KnobProps, PropNote>;
 
+const heatmapProps = {
+    datasets: {
+        type: "readonly HeatmapDataset[]",
+        description:
+            "Activity sources with labels, links, units, and year-indexed counts by ISO date.",
+    },
+    defaultPalette: {
+        type: "Palette name",
+        defaultValue: heatmapDefaultPalette,
+        description: "Initial heatmap color palette.",
+    },
+} satisfies Record<keyof GithubHeatmapProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -148,5 +163,11 @@ export const componentNotes: Record<
             "Show a rotating dial in a hardware preview or a visual status display.",
         ],
         props: knobProps,
+    },
+    "github-heatmap": {
+        useCases: [
+            "Compare recorded repository commits or public GitHub contribution counts by date.",
+        ],
+        props: heatmapProps,
     },
 };

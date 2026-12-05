@@ -127,6 +127,27 @@
                     "target": "@components/rivunai/knob/manrope-ofl.txt"
                 }
             ]
+        },
+        {
+            "name": "github-heatmap",
+            "type": "registry:component",
+            "title": "GitHub Heatmap",
+            "description": "A calendar grid for recorded daily activity, with dataset tabs, year selection, and a color palette.",
+            "categories": ["interactive"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React and Tailwind CSS v4. Supply actual daily counts through datasets. The component does not fetch GitHub data.",
+            "files": [
+                {
+                    "path": "src/registry/github-heatmap/github-heatmap.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/github-heatmap/github-heatmap.tsx"
+                },
+                {
+                    "path": "src/registry/github-heatmap/heatmap-palettes.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/github-heatmap/heatmap-palettes.ts"
+                }
+            ]
         }
     ]
 }

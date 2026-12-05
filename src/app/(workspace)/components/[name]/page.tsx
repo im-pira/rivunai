@@ -16,6 +16,7 @@ import { componentNotes } from "./component-notes";
 import { DeleteButtonPreview } from "./delete-button-preview";
 import { DetailActions } from "./detail-actions";
 import { DetailTabs } from "./detail-tabs";
+import { GithubHeatmapPreview } from "./github-heatmap-preview";
 import { InstallationPanel } from "./installation-panel";
 import { KeyboardPreview } from "./keyboard-preview";
 import { KnobPreview } from "./knob-preview";
@@ -124,6 +125,8 @@ export default async function ComponentPage({ params }: Props) {
                     <KeyboardPreview name={name} code={sourceBlocks} />
                 ) : name === "knob" ? (
                     <KnobPreview name={name} code={sourceBlocks} />
+                ) : name === "github-heatmap" ? (
+                    <GithubHeatmapPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

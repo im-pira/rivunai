@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Palette } from "lucide-react";
+import {
+    heatmapDefaultPalette,
+    heatmapPaletteNames,
+    heatmapPalettes,
+} from "./heatmap-palettes";
 
-const tabs = ["Pira", "Me"];
 const months = [
     "Jan",
     "Feb",
@@ -19,36 +23,55 @@ const months = [
     "Dec",
 ];
 
-const palettes = {
-    red: ["#160b0b", "#3a1010", "#6b1717", "#a92323", "#ef4444"],
-    orange: ["#160f08", "#3a1d0b", "#6b2d0c", "#b45309", "#f97316"],
-    yellow: ["#171405", "#3f3505", "#6b5908", "#a88a0a", "#facc15"],
-    green: ["#0b140d", "#12351a", "#176b2c", "#16a34a", "#4ade80"],
-    blue: ["#08131a", "#0d293b", "#0c4569", "#0878b8", "#35b2ff"],
-    darkBlue: ["#070d18", "#0b1b38", "#102f63", "#1d4ed8", "#3b82f6"],
-    purple: ["#120b17", "#2d123b", "#511a6b", "#7e22ce", "#c084fc"],
-    pink: ["#170b12", "#3b1029", "#6b1748", "#be185d", "#f472b6"],
-    brown: ["#140e0a", "#352116", "#5c3825", "#8b5e3c", "#c08457"],
-    white: ["#111111", "#2a2a2a", "#555555", "#9ca3af", "#f4f4f5"],
-    turquoise: ["#071514", "#0b3633", "#0f5f59", "#0d9488", "#2dd4bf"],
+export type HeatmapDataset = {
+    label: string;
+    href: string;
+    unit: "contributions" | "commits";
+    years: Readonly<Record<number, Readonly<Record<string, number>>>>;
 };
 
-const colorOptions = Object.keys(palettes) as (keyof typeof palettes)[];
+export type GithubHeatmapProps = {
+    datasets: readonly HeatmapDataset[];
+    defaultPalette?: keyof typeof heatmapPalettes;
+};
 
-function rng(seed: number) {
-    return () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+function calendar(year: number, counts: Readonly<Record<string, number>>) {
+    const start = new Date(Date.UTC(year, 0, 1));
+    const day = 86_400_000;
+    const length = (Date.UTC(year + 1, 0, 1) - start.getTime()) / day;
+    const leading = start.getUTCDay();
+
+    return Array.from(
+        { length: Math.ceil((leading + length) / 7) * 7 },
+        (_, index) => {
+            const ordinal = index - leading;
+            if (ordinal < 0 || ordinal >= length) return null;
+            const date = new Date(start.getTime() + ordinal * day)
+                .toISOString()
+                .slice(0, 10);
+            return { date, count: counts[date] ?? 0 };
+        },
+    );
 }
 
-export default function GithubHeatmap() {
-    const [tab, setTab] = useState("Pira");
-    const [year, setYear] = useState(2026);
-    const [color, setColor] = useState<keyof typeof palettes>("blue");
+export default function GithubHeatmap({
+    datasets,
+    defaultPalette = heatmapDefaultPalette,
+}: GithubHeatmapProps) {
+    const [tab, setTab] = useState(0);
+    const [year, setYear] = useState<number>();
+    const [color, setColor] = useState(defaultPalette);
     const [showPalette, setShowPalette] = useState(false);
 
-    const years = tab === "Pira" ? [2026, 2025, 2024, 2023] : [2026, 2025];
-    const colors = palettes[color];
+    const dataset = datasets[tab] ?? datasets[0];
+    const years = Object.keys(dataset?.years ?? {})
+        .map(Number)
+        .sort((a, b) => b - a);
+    const selectedYear =
+        year !== undefined && years.includes(year) ? year : years[0];
+    const counts = dataset?.years[selectedYear];
+    const colors = heatmapPalettes[color];
     const paletteRef = useRef<HTMLDivElement>(null);
-
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
             if (
@@ -63,29 +86,16 @@ export default function GithubHeatmap() {
         return () =>
             document.removeEventListener("mousedown", handleClickOutside);
     }, []);
-    const changeTab = (next: string) => {
-        setTab(next);
-        setYear(2026);
-    };
+    const data = counts ? calendar(selectedYear, counts) : [];
+    const total = data.reduce((sum, entry) => sum + (entry?.count ?? 0), 0);
 
-    const data = useMemo(() => {
-        const r = rng(year + (tab === "Pira" ? 1200 : 9000));
-        return Array.from({ length: 371 }, () => {
-            const x = r();
-            return x < 0.42
-                ? 0
-                : x < 0.62
-                  ? 1
-                  : x < 0.79
-                    ? 2
-                    : x < 0.93
-                      ? 3
-                      : 4;
-        });
-    }, [year, tab]);
-
-    const weights = [0, 1, 3, 6, 10];
-    const total = data.reduce((sum: number, level) => sum + weights[level], 0);
+    if (!dataset || !counts) {
+        return (
+            <p className="p-6 text-sm text-zinc-400">
+                No activity data available.
+            </p>
+        );
+    }
 
     return (
         <section className="flex min-h-full w-full items-center justify-center bg-[#050505] px-6 py-16 text-white">
@@ -93,32 +103,38 @@ export default function GithubHeatmap() {
                 <div className="mb-5 flex items-end justify-between">
                     <div>
                         <p className="text-[11px] font-medium tracking-[.3em] text-zinc-600">
-                            GITHUB CONTRIBUTIONS
+                            GITHUB {dataset.unit.toUpperCase()}
                         </p>
 
                         <p className="mt-2 text-xs text-zinc-700">
-                            {tab === "Pira"
-                                ? "github.com/im_pira"
-                                : "github.com/user"}
+                            {dataset.href.replace(/^https:\/\//, "")}
                         </p>
 
                         <div className="relative mt-4 inline-flex rounded-lg border border-white/[.06] bg-white/[.02] p-0.5">
                             <div
-                                className={`absolute inset-y-0.5 w-[calc(50%-2px)] rounded-md bg-white/[.08] transition-transform duration-300 ${
-                                    tab === "Me" ? "translate-x-full" : ""
-                                }`}
+                                aria-hidden="true"
+                                className="absolute inset-y-0.5 left-0.5 rounded-md bg-white/[.08] transition-transform duration-300"
+                                style={{
+                                    width: `calc((100% - 4px) / ${datasets.length})`,
+                                    transform: `translateX(${tab * 100}%)`,
+                                }}
                             />
-                            {tabs.map((x) => (
+                            {datasets.map(({ label, href }, index) => (
                                 <button
-                                    key={x}
-                                    onClick={() => changeTab(x)}
-                                    className={`relative z-10 px-3 py-1 text-[11px] font-medium transition-colors ${
-                                        tab === x
+                                    type="button"
+                                    key={href}
+                                    aria-pressed={tab === index}
+                                    onClick={() => {
+                                        setTab(index);
+                                        setYear(undefined);
+                                    }}
+                                    className={`relative z-10 min-w-16 px-3 py-1 text-[11px] font-medium transition-colors ${
+                                        tab === index
                                             ? "text-zinc-200"
                                             : "text-zinc-600"
                                     }`}
                                 >
-                                    {x}
+                                    {label}
                                 </button>
                             ))}
                         </div>
@@ -143,7 +159,7 @@ export default function GithubHeatmap() {
 
                             {showPalette && (
                                 <div className="absolute right-9 flex items-center gap-1.5 rounded-lg border border-white/[.08] bg-[#0b0b0b] px-2 py-1.5 shadow-xl">
-                                    {colorOptions.map((option) => (
+                                    {heatmapPaletteNames.map((option) => (
                                         <button
                                             key={option}
                                             onClick={() => setColor(option)}
@@ -155,7 +171,7 @@ export default function GithubHeatmap() {
                                             }`}
                                             style={{
                                                 backgroundColor:
-                                                    palettes[option][4],
+                                                    heatmapPalettes[option][4],
                                             }}
                                         />
                                     ))}
@@ -163,9 +179,12 @@ export default function GithubHeatmap() {
                             )}
                         </div>
 
-                        <span className="text-[10px] tracking-[.25em] text-zinc-700">
+                        <a
+                            href={dataset.href}
+                            className="text-[10px] tracking-[.25em] text-zinc-500"
+                        >
                             VIEW GITHUB ↗
-                        </span>
+                        </a>
                     </div>
                 </div>
 
@@ -179,24 +198,46 @@ export default function GithubHeatmap() {
                             </div>
 
                             <div className="grid grid-flow-col grid-rows-7 gap-[3px]">
-                                {data.map((level, i) => (
-                                    <div key={i} className="group relative">
-                                        <div
-                                            className="aspect-square cursor-pointer rounded-[2px] transition-colors duration-300"
-                                            style={{
-                                                backgroundColor: colors[level],
-                                            }}
-                                        />
-                                        <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-800 px-2 py-1 text-[10px] opacity-0 shadow-lg transition group-hover:opacity-100">
-                                            {weights[level]} commits
-                                        </span>
-                                    </div>
-                                ))}
+                                {data.map((entry, i) => {
+                                    if (!entry)
+                                        return (
+                                            <div
+                                                key={i}
+                                                className="aspect-square"
+                                                aria-hidden="true"
+                                            />
+                                        );
+                                    const { count, date } = entry;
+                                    const level =
+                                        count === 0
+                                            ? 0
+                                            : count < 3
+                                              ? 1
+                                              : count < 6
+                                                ? 2
+                                                : count < 10
+                                                  ? 3
+                                                  : 4;
+                                    return (
+                                        <div key={i} className="group relative">
+                                            <div
+                                                className="aspect-square cursor-pointer rounded-[2px] transition-colors duration-300"
+                                                style={{
+                                                    backgroundColor:
+                                                        colors[level],
+                                                }}
+                                            />
+                                            <span className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-800 px-2 py-1 text-[10px] opacity-0 shadow-lg transition group-hover:opacity-100">
+                                                {date} · {count} {dataset.unit}
+                                            </span>
+                                        </div>
+                                    );
+                                })}
                             </div>
 
                             <div className="mt-3 flex items-center justify-between text-[10px] text-zinc-400">
                                 <span>
-                                    {total} contributions in {year}
+                                    {total} {dataset.unit} in {selectedYear}
                                 </span>
 
                                 <div className="flex items-center gap-1">
@@ -220,9 +261,10 @@ export default function GithubHeatmap() {
                         {years.map((x) => (
                             <button
                                 key={x}
+                                aria-pressed={selectedYear === x}
                                 onClick={() => setYear(x)}
                                 className={`h-9 rounded-lg border text-[11px] transition ${
-                                    year === x
+                                    selectedYear === x
                                         ? "border-zinc-600 bg-zinc-800/80 text-zinc-200"
                                         : "border-white/[.05] bg-[#080808] text-zinc-700 hover:text-zinc-500"
                                 }`}
