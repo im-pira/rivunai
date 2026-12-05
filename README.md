@@ -88,6 +88,13 @@ payloads before replacing the existing output.
 
 ### Distribution verification
 
+Switch Button's two source files were installed from the local
+`/r/switch-button.json` endpoint with `pnpm dlx shadcn@4.23.1 add` in fresh
+Next.js 16.4.6 and Vite 8.4.1 React projects using Tailwind CSS v4. Both
+production builds passed, and Chrome verified the original dimensions,
+material styling, and 650 ms thumb transition. The switch adds no npm
+dependencies to the consumer project.
+
 Delete Button is the first published registry item. shadcn CLI 4.23.1 installed
 it and its Lucide dependency from the local `/r/delete-button.json` endpoint into
 fresh Next.js 16.4.6 and Vite 8.4.1 React projects configured with Tailwind CSS

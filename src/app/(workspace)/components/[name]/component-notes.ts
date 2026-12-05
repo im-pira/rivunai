@@ -1,5 +1,13 @@
 import { deleteButtonDefaults } from "@/registry/delete-button/delete-button-defaults";
 import type { DeleteButtonProps } from "@/registry/delete-button/delete-button";
+import { switchButtonDefaults } from "@/registry/switch-button/switch-button-defaults";
+import type { SwitchButtonProps } from "@/registry/switch-button/switch-button";
+
+type PropNote = {
+    type: string;
+    defaultValue?: string | number | boolean;
+    description: string;
+};
 
 const deleteButtonProps = {
     accentColor: {
@@ -23,27 +31,30 @@ const deleteButtonProps = {
         description:
             "Called when the user confirms. Provide your own deletion logic.",
     },
-} satisfies Record<
-    keyof DeleteButtonProps,
-    {
-        type: string;
-        defaultValue?: string | number;
-        description: string;
-    }
->;
+} satisfies Record<keyof DeleteButtonProps, PropNote>;
+
+const switchButtonProps = {
+    defaultChecked: {
+        type: "boolean",
+        defaultValue: switchButtonDefaults.defaultChecked,
+        description: "Initial checked state when the switch mounts.",
+    },
+    transitionDuration: {
+        type: "number",
+        defaultValue: switchButtonDefaults.transitionDuration,
+        description: "Thumb travel duration in milliseconds.",
+    },
+    onCheckedChange: {
+        type: "(checked: boolean) => void",
+        description: "Called with the new checked state after toggling.",
+    },
+} satisfies Record<keyof SwitchButtonProps, PropNote>;
 
 export const componentNotes: Record<
     string,
     {
         useCases: string[];
-        props: Record<
-            string,
-            {
-                type: string;
-                defaultValue?: string | number;
-                description: string;
-            }
-        >;
+        props: Record<string, PropNote>;
     }
 > = {
     "delete-button": {
@@ -52,5 +63,12 @@ export const componentNotes: Record<
             "Offer an explicit cancel action beside a compact destructive control.",
         ],
         props: deleteButtonProps,
+    },
+    "switch-button": {
+        useCases: [
+            "Toggle a preference with a clear on/off state.",
+            "Use a tactile control in a hardware-inspired interface.",
+        ],
+        props: switchButtonProps,
     },
 };

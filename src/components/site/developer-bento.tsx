@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HighlightedSource } from "./highlighted-source";
 import demoStyles from "./installation/installation.module.css";
-import SwitchButton from "./showcase/experiments/switch-button/switch-button";
+import SwitchButton from "@/registry/switch-button/switch-button";
 import styles from "./developer-principles.module.css";
 
 const finishes = [

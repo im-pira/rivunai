@@ -9,7 +9,7 @@ import LocationTracking from "./experiments/location-tracking/location-tracking"
 import NftCard from "./experiments/nft-card/nft-card";
 import RetroSkeuomo from "./experiments/retro-skeuomo/retro-skeuomo";
 import ProfileCard from "./experiments/profile-card/profile-card";
-import SwitchButton from "./experiments/switch-button/switch-button";
+import SwitchButton from "@/registry/switch-button/switch-button";
 import WalletHolder from "./experiments/wallet-holder/wallet-holder";
 import styles from "./component-showcase.module.css";
 

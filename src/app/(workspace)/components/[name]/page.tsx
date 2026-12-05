@@ -16,6 +16,7 @@ import { DeleteButtonPreview } from "./delete-button-preview";
 import { DetailActions } from "./detail-actions";
 import { DetailTabs } from "./detail-tabs";
 import { InstallationPanel } from "./installation-panel";
+import { SwitchButtonPreview } from "./switch-button-preview";
 import detail from "./detail.module.css";
 
 type Props = { params: Promise<{ name: string }> };
@@ -125,6 +126,8 @@ export default async function ComponentPage({ params }: Props) {
                 <h2 className="sr-only">Example</h2>
                 {name === "delete-button" ? (
                     <DeleteButtonPreview name={name} code={sourceBlocks} />
+                ) : name === "switch-button" ? (
+                    <SwitchButtonPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"
@@ -219,7 +222,9 @@ export default async function ComponentPage({ params }: Props) {
                                                             detail.propDefault
                                                         }
                                                     >
-                                                        {defaultValue ?? "—"}
+                                                        {String(
+                                                            defaultValue ?? "—",
+                                                        )}
                                                     </code>
                                                 </td>
                                                 <td>{description}</td>

@@ -23,6 +23,27 @@
                     "target": "@components/rivunai/delete-button/delete-button-defaults.ts"
                 }
             ]
+        },
+        {
+            "name": "switch-button",
+            "type": "registry:component",
+            "title": "Switch Button",
+            "description": "A tactile on/off switch with a sliding thumb and soft, layered finishes.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/switch-button/switch-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/switch-button/switch-button.tsx"
+                },
+                {
+                    "path": "src/registry/switch-button/switch-button-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/switch-button/switch-button-defaults.ts"
+                }
+            ]
         }
     ]
 }
