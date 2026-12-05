@@ -100,20 +100,23 @@
 }
 
 .searchDialog {
+    --search-top: max(1rem, calc(44dvh - 3.5rem));
     position: fixed;
-    inset: min(15dvh, 7rem) 0 auto;
+    inset: var(--search-top) 0 auto;
     width: min(33rem, calc(100% - 2rem));
-    max-height: 72dvh;
+    max-height: calc(100dvh - var(--search-top) - 1rem);
     margin-inline: auto;
     overflow: auto;
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     background: var(--background);
     color: var(--foreground);
+    transform-origin: top center;
 }
 
 .searchDialog::backdrop {
-    background: rgb(0 0 0 / 68%);
+    background: rgb(0 0 0 / 52%);
+    backdrop-filter: blur(12px);
 }
 
 .dialogField {
