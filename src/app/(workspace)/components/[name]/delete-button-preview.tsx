@@ -10,7 +10,6 @@ import {
     RotateCcw,
     Share2,
     Smartphone,
-    Tablet,
 } from "lucide-react";
 import {
     useEffect,
@@ -28,7 +27,6 @@ import styles from "./detail.module.css";
 
 const devices = [
     { name: "Desktop", width: "100%", Icon: Monitor },
-    { name: "Tablet", width: "768px", Icon: Tablet },
     { name: "Mobile", width: "375px", Icon: Smartphone },
 ] as const;
 
