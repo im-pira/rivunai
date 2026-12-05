@@ -26,6 +26,13 @@ and demo code.
 - Use `@/` for imports across source areas and relative imports within a module.
 - Keep modules focused and readable. Reuse existing logic and extract shared code when it has a concrete purpose. Remove unused code and avoid speculative abstractions.
 
+## Registry and component documentation
+
+- Use `registry.json` for component metadata, file lists, install targets, and dependency requirements. Display canonical source and preserve declared version ranges. If reporting a resolved version, verify it against the lockfile or the consumer project used for testing.
+- Keep previews and customization controls connected to the shipped component. Document only supported props, using the implementation's TypeScript types and defaults. Use tested React examples that import the real component. Avoid placeholder code and fabricated metadata, versions, or outputs.
+- Build installation commands from the actual registry endpoint and supported package managers. Run the documented commands in fresh consumer projects and check that the installed examples build and work before marking an installation milestone complete.
+- State which frameworks, package managers, and endpoints were tested. Distinguish local verification from publicly available functionality and label planned integrations explicitly.
+
 ## Git
 
 - Verify each logical change before committing. Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` for code or configuration changes.
