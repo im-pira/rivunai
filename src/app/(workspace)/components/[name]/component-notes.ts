@@ -1,3 +1,5 @@
+import { keyboardDefaults } from "@/registry/keyboard/keyboard-defaults";
+import type { KeyboardProps } from "@/registry/keyboard/keyboard";
 import { copyComponentDefaults } from "@/registry/copy-component/copy-component-defaults";
 import type { CopyComponentProps } from "@/registry/copy-component/copy-component";
 import { deleteButtonDefaults } from "@/registry/delete-button/delete-button-defaults";
@@ -80,6 +82,19 @@ const copyComponentProps = {
     },
 } satisfies Record<keyof CopyComponentProps, PropNote>;
 
+const keyboardProps = {
+    soundEnabled: {
+        type: "boolean",
+        defaultValue: keyboardDefaults.soundEnabled,
+        description: "Play a synthesized sound when a key is pressed.",
+    },
+    volume: {
+        type: "number",
+        defaultValue: keyboardDefaults.volume,
+        description: "Web Audio gain on a scale from 0 to 1.",
+    },
+} satisfies Record<keyof KeyboardProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -106,5 +121,11 @@ export const componentNotes: Record<
             "Copy a share link, setup command, or other short text with visible confirmation.",
         ],
         props: copyComponentProps,
+    },
+    keyboard: {
+        useCases: [
+            "Show a tactile, interactive keyboard in a product or hardware demonstration.",
+        ],
+        props: keyboardProps,
     },
 };

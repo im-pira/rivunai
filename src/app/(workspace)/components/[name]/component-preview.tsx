@@ -30,7 +30,7 @@ export function ComponentPreview({
 }: {
     name: string;
     code: ReactNode;
-    replaySteps: { selector: string; delay: number }[];
+    replaySteps: { selector: string; delay: number; pressDuration?: number }[];
     customization: ReactNode;
     onReset: () => void;
     children: ReactNode;
@@ -67,17 +67,33 @@ export function ComponentPreview({
 
     useEffect(() => {
         if (!replay) return;
-        const timers = replaySteps.map(({ selector, delay }) =>
+        const released: { control: HTMLButtonElement; timer: number }[] = [];
+        const timers = replaySteps.map(({ selector, delay, pressDuration }) =>
             window.setTimeout(() => {
                 const control =
                     canvas.current?.querySelector<HTMLButtonElement>(selector);
                 if (!control) return;
+                if (pressDuration) {
+                    control.setAttribute("data-demo-pressed", "");
+                    const timer = window.setTimeout(
+                        () => control.removeAttribute("data-demo-pressed"),
+                        pressDuration,
+                    );
+                    released.push({ control, timer });
+                    return;
+                }
                 control.setAttribute("data-demo-active", "");
                 control.click();
                 control.removeAttribute("data-demo-active");
             }, delay),
         );
-        return () => timers.forEach((timer) => window.clearTimeout(timer));
+        return () => {
+            timers.forEach((timer) => window.clearTimeout(timer));
+            released.forEach(({ control, timer }) => {
+                window.clearTimeout(timer);
+                control.removeAttribute("data-demo-pressed");
+            });
+        };
     }, [replay, replaySteps]);
 
     function closePreview() {

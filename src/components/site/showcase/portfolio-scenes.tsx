@@ -3,7 +3,7 @@ import CameraControlPanel from "./experiments/camera-control-panel/camera-contro
 import CopyComponent from "@/registry/copy-component/copy-component";
 import DeleteButton from "@/registry/delete-button/delete-button";
 import GithubHeatmap from "./experiments/github-heatmap/github-heatmap";
-import Keyboard from "./experiments/keyboard/keyboard";
+import Keyboard from "@/registry/keyboard/keyboard";
 import Knob from "./experiments/knob/knob";
 import LocationTracking from "./experiments/location-tracking/location-tracking";
 import NftCard from "./experiments/nft-card/nft-card";

@@ -17,6 +17,7 @@ import { DeleteButtonPreview } from "./delete-button-preview";
 import { DetailActions } from "./detail-actions";
 import { DetailTabs } from "./detail-tabs";
 import { InstallationPanel } from "./installation-panel";
+import { KeyboardPreview } from "./keyboard-preview";
 import { SwitchButtonPreview } from "./switch-button-preview";
 import detail from "./detail.module.css";
 
@@ -118,6 +119,8 @@ export default async function ComponentPage({ params }: Props) {
                     <SwitchButtonPreview name={name} code={sourceBlocks} />
                 ) : name === "copy-component" ? (
                     <CopyComponentPreview name={name} code={sourceBlocks} />
+                ) : name === "keyboard" ? (
+                    <KeyboardPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

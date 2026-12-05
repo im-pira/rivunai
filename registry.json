@@ -65,6 +65,32 @@
                     "target": "@components/rivunai/copy-component/copy-component-defaults.ts"
                 }
             ]
+        },
+        {
+            "name": "keyboard",
+            "type": "registry:component",
+            "title": "Keyboard",
+            "description": "A tactile keyboard surface with physical key presses and synthesized sound.",
+            "categories": ["interactive"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React and Tailwind CSS v4. Key sounds use Web Audio after user interaction.",
+            "files": [
+                {
+                    "path": "src/registry/keyboard/keyboard.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/keyboard/keyboard.tsx"
+                },
+                {
+                    "path": "src/registry/keyboard/keyboard-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/keyboard/keyboard-defaults.ts"
+                },
+                {
+                    "path": "src/registry/keyboard/keyboard-sound.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/keyboard/keyboard-sound.ts"
+                }
+            ]
         }
     ]
 }
