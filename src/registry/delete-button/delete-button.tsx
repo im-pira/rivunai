@@ -115,7 +115,7 @@ export default function DeleteButton({
                 }}
                 className={`relative flex h-[56px] items-center overflow-hidden bg-[#202020]
             shadow-[0_14px_32px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.03)]
-            transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)]
+            transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)]
             ${open ? "w-[164px]" : "w-[56px]"}`}
             >
                 <button
@@ -123,8 +123,9 @@ export default function DeleteButton({
                     aria-label="Open delete confirmation"
                     disabled={state !== "idle"}
                     onClick={() => setState("open")}
-                    className={`absolute left-0 grid size-[56px] place-items-center text-[#9e9da8]
-                transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)]
+                    className={`absolute left-0 grid size-[56px] place-items-center rounded-[inherit] text-[#9e9da8]
+                focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-[#9e9da8]
+                transition-[scale,opacity] duration-700 ease-[cubic-bezier(.22,1,.36,1)]
                 ${success ? "scale-90 opacity-0" : "scale-100 opacity-100"}`}
                 >
                     <Bin open={open} />
@@ -142,6 +143,7 @@ export default function DeleteButton({
                         disabled={!open}
                         onClick={confirm}
                         className="grid h-9 w-10 place-items-center rounded-[11px]
+                    focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#9e9da8]
                     bg-[#2a2a2a]
                     shadow-[0_6px_14px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.04)]
                     transition-all duration-300
@@ -160,6 +162,7 @@ export default function DeleteButton({
                         disabled={!open}
                         onClick={() => setState("idle")}
                         className="grid h-9 w-10 place-items-center rounded-[11px]
+                    focus:not-focus-visible:outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#9e9da8]
                     bg-[#2a2a2a] text-[#9e9da8]
                     shadow-[0_6px_14px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.04)]
                     transition-all duration-300
