@@ -1,0 +1,78 @@
+import { ChevronRight, Folder, LayoutGrid } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
+import styles from "./workspace.module.css";
+
+export function Workspace({
+    items,
+    current,
+    sections,
+    children,
+}: {
+    items: CatalogItem[];
+    current?: string;
+    sections: { id: string; title: string }[];
+    children: ReactNode;
+}) {
+    return (
+        <div className={styles.columns}>
+            <aside className={styles.sidebar}>
+                <nav aria-label="Component library">
+                    <Link
+                        href="/components"
+                        aria-current={current ? undefined : "page"}
+                        className={styles.sideLink}
+                    >
+                        <LayoutGrid size={15} aria-hidden="true" />
+                        <span>All Components</span>
+                        <span className={styles.count}>{items.length}</span>
+                    </Link>
+                    {groupComponents(items).map(([category, entries]) => (
+                        <details key={category} open>
+                            <summary className={styles.category}>
+                                <ChevronRight size={13} aria-hidden="true" />
+                                <Folder size={15} aria-hidden="true" />
+                                <span>{categoryTitle(category)}</span>
+                                <span className={styles.count}>
+                                    {entries.length}
+                                </span>
+                            </summary>
+                            <ul className={styles.tree}>
+                                {entries.map((item) => (
+                                    <li key={item.name}>
+                                        <Link
+                                            href={`/components/${item.name}`}
+                                            aria-current={
+                                                current === item.name
+                                                    ? "page"
+                                                    : undefined
+                                            }
+                                        >
+                                            {item.title}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    ))}
+                </nav>
+            </aside>
+            <main className={styles.main}>{children}</main>
+            {sections.length > 0 && (
+                <aside className={styles.contents}>
+                    <nav aria-label="On this page">
+                        <p>On this page</p>
+                        <ul>
+                            {sections.map(({ id, title }) => (
+                                <li key={id}>
+                                    <a href={`#${id}`}>{title}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </aside>
+            )}
+        </div>
+    );
+}

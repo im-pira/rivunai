@@ -53,12 +53,12 @@ export function SiteNavbar() {
                             className={`${styles.leading} col-span-2 row-start-2 flex items-center gap-4 text-sm text-muted-foreground sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-7`}
                         >
                             <li>
-                                <span
-                                    aria-disabled="true"
+                                <Link
+                                    href="/components"
                                     className="inline-flex min-h-10 items-center"
                                 >
                                     Components
-                                </span>
+                                </Link>
                             </li>
                             <li>
                                 <span
