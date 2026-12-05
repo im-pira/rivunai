@@ -27,33 +27,25 @@
 .accordion {
     display: grid;
     min-width: 0;
-    gap: 0.4375rem;
+    gap: 0.3125rem;
 }
 
 .item {
     position: relative;
     isolation: isolate;
-    border: 1px solid transparent;
-    border-radius: 0.625rem;
-    background:
-        linear-gradient(155deg, #222325, #171719 66%, #151517) padding-box,
-        linear-gradient(155deg, #45474a, #242527 67%, #303133) border-box;
-    box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
+    border: 1px solid #242424;
+    border-radius: 0.5rem;
+    background: #101010;
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.025);
 }
 
 .item::before {
     position: absolute;
     z-index: -1;
     inset: -1px;
-    border: 1px solid color-mix(in srgb, var(--topic) 25%, #343537);
+    border: 1px solid color-mix(in srgb, var(--topic) 23%, #242424);
     border-radius: inherit;
-    background:
-        linear-gradient(
-            124deg,
-            color-mix(in srgb, var(--topic) 15%, #252629),
-            transparent 64%
-        ),
-        linear-gradient(180deg, #222326, #191a1c);
+    background: color-mix(in srgb, var(--topic) 4%, #111);
     opacity: 0;
     pointer-events: none;
     content: "";
@@ -66,19 +58,19 @@
 .item h3 button {
     display: grid;
     width: 100%;
-    min-height: 3rem;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 2.75rem;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
-    gap: 0.625rem;
-    padding: 0.5rem 0.625rem;
-    border-radius: 0.5625rem;
+    gap: 0.5625rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.4375rem;
     color: var(--foreground);
     cursor: pointer;
     text-align: left;
     font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.017em;
 }
 
 .item h3 button:focus-visible {
@@ -86,59 +78,56 @@
     outline-offset: -2px;
 }
 
-.topicIcon,
-.disclosure {
-    display: grid;
-    flex: none;
-    place-items: center;
-    border: 1px solid;
-}
-
-.topicIcon {
-    width: 1.625rem;
+.indicator {
+    width: 0.25rem;
     aspect-ratio: 1;
-    border-color: color-mix(in srgb, var(--topic) 14%, var(--border));
-    border-radius: 0.375rem;
-    background: linear-gradient(
-        150deg,
-        color-mix(in srgb, var(--topic) 16%, #222327),
-        color-mix(in srgb, var(--topic) 6%, #18181a)
-    );
-    color: var(--topic);
-}
-
-.disclosure {
-    width: 1.625rem;
-    aspect-ratio: 1;
-    border-color: #424448;
     border-radius: 50%;
-    background: linear-gradient(165deg, #2f3033, #1c1d1f);
-    box-shadow: inset 0 1px rgb(255 255 255 / 0.07);
+    background: var(--topic);
+    opacity: 0.52;
+}
+
+.disclosure {
+    position: relative;
+    width: 0.875rem;
+    aspect-ratio: 1;
     color: var(--muted-foreground);
 }
 
-button[aria-expanded="true"] .topicIcon {
-    border-color: color-mix(in srgb, var(--topic) 33%, #303134);
-    color: color-mix(in srgb, var(--topic) 81%, white);
+.disclosure::before,
+.disclosure::after {
+    position: absolute;
+    top: calc(50% - 0.5px);
+    left: calc(50% - 5px);
+    width: 10px;
+    height: 1px;
+    background: currentColor;
+    content: "";
+}
+
+.disclosure::after {
+    transform: rotate(90deg);
+}
+
+button[aria-expanded="true"] .indicator {
+    opacity: 1;
+    transform: scale(1.18);
 }
 
 button[aria-expanded="true"] .disclosure {
-    border-color: color-mix(in srgb, var(--topic) 33%, #37383a);
     color: var(--topic);
 }
 
-button[aria-expanded="true"] .disclosure svg {
-    transform: rotate(180deg);
+button[aria-expanded="true"] .disclosure::after {
+    transform: rotate(90deg) scaleX(0);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .item:not([data-expanded="true"]):hover::before {
-        opacity: 0.4;
+        opacity: 0.55;
     }
 
-    .item h3 button:hover .disclosure {
-        border-color: color-mix(in srgb, var(--topic) 38%, #37383a);
-        color: var(--foreground);
+    .item h3 button:hover .indicator {
+        opacity: 1;
     }
 }
 
@@ -160,7 +149,7 @@ button[aria-expanded="true"] .disclosure svg {
 
 .answer p {
     max-width: 68ch;
-    padding: 0.125rem 1.125rem 0.875rem 2.875rem;
+    padding: 0 2rem 0.75rem 0.75rem;
 }
 
 @media (width >= 40rem) {
@@ -187,12 +176,11 @@ button[aria-expanded="true"] .disclosure svg {
     }
 
     .item h3 button {
-        gap: 0.75rem;
         padding-inline: 0.875rem;
     }
 
     .answer p {
-        padding-left: 3.25rem;
+        padding-left: 0.875rem;
     }
 }
 
@@ -207,14 +195,17 @@ button[aria-expanded="true"] .disclosure svg {
         transition: opacity 180ms ease;
     }
 
-    .topicIcon,
-    .disclosure {
+    .indicator {
         transition:
-            border-color 160ms ease,
-            color 160ms ease;
+            opacity 160ms ease,
+            transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    .disclosure svg {
+    .disclosure {
+        transition: color 160ms ease;
+    }
+
+    .disclosure::after {
         transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
 }
