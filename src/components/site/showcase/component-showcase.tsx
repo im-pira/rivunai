@@ -30,7 +30,7 @@ export function ComponentShowcase() {
     return (
         <section
             aria-labelledby="showcase-heading"
-            className="mx-auto w-full max-w-[86rem] px-5 pt-10 pb-16 sm:px-8 sm:pt-12 lg:px-12"
+            className="mx-auto w-full max-w-[86rem] px-5 py-[var(--landing-section-gap)] sm:px-8 lg:px-12"
         >
             <div className="mb-6 grid gap-4 sm:mb-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,19rem)] lg:items-end lg:gap-8">
                 <div>

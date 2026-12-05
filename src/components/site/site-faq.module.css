@@ -4,7 +4,7 @@
     max-width: 86rem;
     gap: 1.375rem;
     margin-inline: auto;
-    padding: 0 1.25rem 4rem;
+    padding: 0 1.25rem var(--landing-section-gap);
 }
 
 .intro h2 {

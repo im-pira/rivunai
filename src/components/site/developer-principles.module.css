@@ -2,7 +2,7 @@
     width: 100%;
     max-width: 86rem;
     margin-inline: auto;
-    padding: 0 1.25rem 4rem;
+    padding: 0 1.25rem var(--landing-section-gap);
 }
 
 .section h2 {

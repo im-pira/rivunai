@@ -5,12 +5,12 @@
     width: 100%;
     max-width: 86rem;
     margin-inline: auto;
-    padding: 0 1.25rem 3rem;
+    padding: 0 1.25rem var(--landing-section-gap);
     scroll-margin-top: calc(var(--navbar-height) + var(--navbar-inset) + 1rem);
 }
 
 .intro {
-    padding-top: 2rem;
+    padding-top: 1.25rem;
     margin-bottom: 1.5rem;
     border-top: 1px solid var(--border);
 }
@@ -26,16 +26,22 @@
 }
 
 .story {
-    display: grid;
+    position: relative;
     min-width: 0;
 }
 
+/* Leave four scroll intervals after the workspace's natural height. */
+.story::after {
+    display: block;
+    height: calc(4 * var(--step-travel));
+    content: "";
+}
+
 .track {
+    position: absolute;
+    inset: 0 0 auto;
     display: grid;
-    grid-area: 1 / 1;
-    grid-template-rows: repeat(3, var(--step-travel)) calc(
-            100svh - var(--sticky-top) + var(--step-travel)
-        );
+    grid-template-rows: repeat(4, var(--step-travel));
     pointer-events: none;
 }
 
@@ -46,10 +52,7 @@
 .workspace {
     position: sticky;
     top: var(--sticky-top);
-    grid-area: 1 / 1;
     min-width: 0;
-    min-block-size: calc(100svh - var(--sticky-top));
-    align-self: start;
 }
 
 .stageLayout {

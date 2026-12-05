@@ -12,7 +12,9 @@ import navbarStyles from "@/components/site/site-navbar.module.css";
 
 export default function Home() {
     return (
-        <div className={`${navbarStyles.layout} flex min-h-svh flex-col`}>
+        <div
+            className={`${navbarStyles.layout} flex min-h-svh flex-col [--landing-section-gap:clamp(2.5rem,5vw,4rem)]`}
+        >
             <AnnouncementBar>
                 Animated React components{" "}
                 <span className="text-muted-foreground">
@@ -22,7 +24,7 @@ export default function Home() {
 
             <SiteNavbar />
             <HeroBackground
-                className={`${navbarStyles.heroOffset} relative isolate mx-auto my-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-t-2xl sm:my-3 sm:w-[calc(100%-1.5rem)]`}
+                className={`${navbarStyles.heroOffset} relative isolate mx-auto mt-2 flex w-[calc(100%-1rem)] max-w-[90rem] flex-1 flex-col overflow-hidden rounded-t-2xl sm:mt-3 sm:w-[calc(100%-1.5rem)]`}
             >
                 <div
                     aria-hidden="true"
