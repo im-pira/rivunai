@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ClosingSilk } from "./closing-silk";
 import { FooterWordmark } from "./footer-wordmark";
 import { Logo } from "./logo";
 import styles from "./site-closing.module.css";
@@ -53,9 +54,7 @@ export function SiteClosing() {
     return (
         <div className={styles.closing}>
             <section className={styles.cta} aria-labelledby="closing-heading">
-                <div className={styles.material} aria-hidden="true">
-                    <div className={styles.aperture} />
-                </div>
+                <ClosingSilk />
                 <div className={styles.ctaContent}>
                     <h2 id="closing-heading">
                         Build something worth interacting with.

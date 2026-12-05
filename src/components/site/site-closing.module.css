@@ -10,7 +10,7 @@
     isolation: isolate;
     display: grid;
     min-height: 15rem;
-    align-items: center;
+    place-items: center;
     overflow: hidden;
     padding: 1.5rem;
     border: 1px solid #2d2d2a;
@@ -38,32 +38,15 @@
     content: "";
 }
 
-.aperture {
-    position: absolute;
-    top: 50%;
-    right: -5rem;
-    width: clamp(16rem, 52vw, 46rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-        repeating-radial-gradient(
-            circle,
-            transparent 0 10px,
-            rgb(223 211 181 / 0.16) 10.5px 11px
-        ),
-        radial-gradient(circle, #171410 10%, #0c0c0b 54%, transparent 72%);
-    mask-image: radial-gradient(
-        ellipse at 73% 48%,
-        black,
-        rgb(0 0 0 / 0.75) 30%,
-        transparent 68%
-    );
-    opacity: 0.46;
-    transform: translateY(-50%);
+.silk {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .ctaContent {
     max-width: 37rem;
+    text-align: center;
 }
 
 .cta h2 {
@@ -79,6 +62,7 @@
     --button-size: 2.125rem;
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
     margin-top: 1.125rem;
 }
@@ -220,11 +204,6 @@
     .links {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-
-    .aperture {
-        right: 0;
-        opacity: 0.72;
-    }
 }
 
 @media (width >= 64rem) {
@@ -244,10 +223,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .aperture {
-        animation: aperture-drift 18s ease-in-out infinite alternate;
-    }
-
     .actions a,
     .links a {
         transition:
@@ -257,15 +232,5 @@
 
     .actions a {
         transition-property: color, background-color, border-color;
-    }
-}
-
-@keyframes aperture-drift {
-    from {
-        transform: translate(0, -50%) scale(1);
-    }
-
-    to {
-        transform: translate(-3%, -48%) scale(1.07);
     }
 }
