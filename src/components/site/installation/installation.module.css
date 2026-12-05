@@ -180,7 +180,7 @@
     padding: 1px;
     overflow: hidden;
     border-radius: 0.75rem;
-    background: linear-gradient(145deg, #52555a, #282a2e 42%, #34363b);
+    background: var(--demo-frame);
 }
 
 .demo::after {
@@ -222,7 +222,7 @@
     gap: 0.5rem;
     padding-inline: 0.75rem;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+    background: var(--demo-header);
     color: var(--foreground);
     font-size: 0.75rem;
 }
@@ -340,7 +340,7 @@
     border-radius: 0.3rem;
     background: var(--surface);
     padding: 0.4rem 0.5rem;
-    color: #d7dce3;
+    color: var(--demo-code-text);
     font-size: inherit;
     line-height: inherit;
 }
@@ -351,16 +351,16 @@
 }
 
 .source [data-token="keyword"] {
-    color: #c8a6ed;
+    color: var(--demo-code-keyword);
 }
 .source [data-token="string"] {
-    color: #aadc9b;
+    color: var(--demo-code-string);
 }
 .source [data-token="number"] {
-    color: #f2ba88;
+    color: var(--demo-code-number);
 }
 .source [data-token="symbol"] {
-    color: #92caff;
+    color: var(--demo-code-symbol);
 }
 
 .result {

@@ -39,6 +39,20 @@
     --destructive: #b91c1c;
 }
 
+:root {
+    --demo-frame: linear-gradient(145deg, #52555a, #282a2e 42%, #34363b);
+    --demo-header: linear-gradient(
+        180deg,
+        var(--surface-raised),
+        var(--surface)
+    );
+    --demo-code-text: #d7dce3;
+    --demo-code-keyword: #c8a6ed;
+    --demo-code-string: #aadc9b;
+    --demo-code-number: #f2ba88;
+    --demo-code-symbol: #92caff;
+}
+
 @theme inline {
     --font-sans: var(--font-geist), sans-serif;
     --font-mono: var(--font-geist-mono), monospace;
