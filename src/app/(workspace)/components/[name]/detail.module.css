@@ -177,6 +177,52 @@
     color: var(--foreground);
 }
 
+.favouriteButton {
+    --favourite-pink: #f43f5e;
+    position: relative;
+}
+
+.favouriteHeart {
+    display: grid;
+    place-items: center;
+}
+
+.favouriteHeart svg {
+    fill: transparent;
+}
+
+.favouriteButton[aria-pressed="true"] .favouriteHeart svg {
+    fill: var(--favourite-pink);
+    stroke: var(--favourite-pink);
+}
+
+.favouriteSparkles {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    pointer-events: none;
+}
+
+.favouriteSparkles > span {
+    position: absolute;
+    inset: -1px auto auto -1px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--favourite-pink);
+}
+
+.favouriteSparkles > span:nth-child(even) {
+    background: #fda4af;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .favouriteHeart svg {
+        transition:
+            fill 150ms cubic-bezier(0.23, 1, 0.32, 1),
+            stroke 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+}
+
 .iconButton:disabled {
     opacity: 0.4;
     cursor: default;

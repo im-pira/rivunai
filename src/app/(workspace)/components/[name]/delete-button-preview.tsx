@@ -3,7 +3,6 @@
 import {
     Check,
     CircleAlert,
-    Heart,
     Maximize,
     Minimize,
     Monitor,
@@ -20,9 +19,9 @@ import {
 } from "react";
 import DeleteButtonExample from "@/examples/delete-button";
 import { deleteButtonDefaults } from "@/registry/delete-button/delete-button-defaults";
-import { setFavourite, useFavourites } from "../favourites";
 import { AccentPicker } from "./accent-picker";
 import { DetailTabs } from "./detail-tabs";
+import { FavouriteButton } from "./favourite-button";
 import styles from "./detail.module.css";
 
 const devices = [
@@ -43,7 +42,6 @@ export function DeleteButtonPreview({
     const [settings, setSettings] = useState(deleteButtonDefaults);
     const [replay, setReplay] = useState(0);
     const [expanded, setExpanded] = useState(false);
-    const favourite = useFavourites().includes(name);
     const [shareStatus, setShareStatus] = useState<"copied" | "failed" | null>(
         null,
     );
@@ -151,24 +149,7 @@ export function DeleteButtonPreview({
                                 </button>
                             ))}
                         </div>
-                        <button
-                            type="button"
-                            className={styles.iconButton}
-                            aria-label="Favourite component"
-                            aria-pressed={favourite}
-                            title={
-                                favourite
-                                    ? "Remove from favourites"
-                                    : "Add to favourites"
-                            }
-                            onClick={() => setFavourite(name, !favourite)}
-                        >
-                            <Heart
-                                size={15}
-                                fill={favourite ? "currentColor" : "none"}
-                                aria-hidden="true"
-                            />
-                        </button>
+                        <FavouriteButton name={name} />
                         <button
                             type="button"
                             className={styles.iconButton}
