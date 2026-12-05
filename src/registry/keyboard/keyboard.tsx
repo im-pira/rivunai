@@ -18,6 +18,7 @@ import {
     VolumeX,
 } from "lucide-react";
 import { playKeySound } from "./keyboard-sound";
+import "./keyboard-layout.css";
 import { keyboardDefaults } from "./keyboard-defaults";
 
 export type KeyboardProps = {
@@ -85,12 +86,12 @@ export default function Keyboard({
 
     return (
         <PlayKeySound.Provider value={play}>
-            <div className="grid min-h-full w-full min-w-0 place-items-center overflow-hidden bg-white [container-type:inline-size]">
+            <div className="grid min-h-full w-full min-w-0 place-items-center bg-white [container:keyboard/inline-size]">
                 <div
-                    style={{ zoom: "min(1, calc(100cqw / 1220px))" }}
+                    data-keyboard-deck
                     className="w-max scale-[0.85] origin-center space-y-2 rounded-[30px] bg-[#e7e7e7] p-[17px] shadow-[0_10px_18px_#0002]"
                 >
-                    <div className="flex gap-2">
+                    <div data-keyboard-row className="flex gap-2">
                         <Key
                             w="w-[120px]"
                             left
@@ -159,7 +160,7 @@ export default function Keyboard({
                         </Key>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div data-keyboard-row className="flex gap-2">
                         {[
                             ["~", "`"],
                             ["!", "1"],
@@ -185,7 +186,7 @@ export default function Keyboard({
                         </Key>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div data-keyboard-row className="flex gap-2">
                         <Key w="w-[120px]" left>
                             tab
                         </Key>
@@ -205,7 +206,7 @@ export default function Keyboard({
                         </Key>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div data-keyboard-row className="flex gap-2">
                         <Key w="w-[136px]" left>
                             caps lock
                         </Key>
@@ -226,7 +227,7 @@ export default function Keyboard({
                         </Key>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div data-keyboard-row className="flex gap-2">
                         <Key w="w-[176px]" left>
                             shift
                         </Key>
@@ -250,7 +251,7 @@ export default function Keyboard({
                         </Key>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div data-keyboard-row className="flex gap-2">
                         <Key rounded="rounded-tl-[11px] rounded-tr-[11px] rounded-bl-[22px] rounded-br-[11px]">
                             <div className="relative h-full w-full">
                                 <span className="absolute left-[11px] top-[10px] text-[15px] leading-none">
@@ -296,7 +297,10 @@ export default function Keyboard({
                             <ChevronLeft size={18} strokeWidth={2.2} />
                         </Key>
 
-                        <div className="flex w-[72px] flex-col gap-1">
+                        <div
+                            data-keyboard-arrows
+                            className="flex w-[72px] flex-col gap-1"
+                        >
                             <button
                                 type="button"
                                 aria-label="Up arrow"

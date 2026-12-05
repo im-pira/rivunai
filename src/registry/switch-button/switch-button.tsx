@@ -18,10 +18,9 @@ export default function SwitchButton({
     const [pressed, setPressed] = useState(false);
 
     return (
-        <div className="grid min-h-full w-full min-w-0 place-items-center bg-[#dedede] [container-type:inline-size]">
+        <div className="grid min-h-full w-full min-w-0 place-items-center bg-[#dedede]">
             <div
-                style={{ zoom: "min(1, calc(100cqw / 320px))" }}
-                className="relative h-[160px] w-[320px] rounded-[73px]
+                className="relative h-[160px] w-full max-w-[320px] rounded-[73px]
                    bg-gradient-to-br from-[#f0ede8] to-[#d8d4ce]
                    shadow-[0_2px_3px_rgba(255,255,255,.9),0_5px_7px_rgba(62,56,50,.18),0_14px_24px_-12px_rgba(43,38,33,.38)]"
             >
@@ -39,11 +38,11 @@ export default function SwitchButton({
 
                 <span
                     style={{ transitionDuration: `${transitionDuration}ms` }}
-                    className={`absolute left-[7px] top-[7px] h-[146px] w-[146px]
+                    className={`absolute left-[7px] top-1/2 aspect-square w-[calc(50%_-_14px)] -translate-y-1/2
                       will-change-transform
                       transition-transform
                       ease-[cubic-bezier(.45,0,.2,1)]
-                      ${on ? "translate-x-[160px]" : "translate-x-0"}`}
+                      ${on ? "translate-x-[calc(100%_+_14px)]" : "translate-x-0"}`}
                 >
                     <button
                         type="button"

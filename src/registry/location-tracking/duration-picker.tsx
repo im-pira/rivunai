@@ -113,7 +113,7 @@ export default function DurationPicker({
                 <div className="pointer-events-none absolute bottom-4 left-1/2 h-8 w-[2px] rounded-full bg-neutral-900" />
             </div>
 
-            <div className="mt-3 flex items-center justify-between">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs text-neutral-500">
                     For {Math.floor(minutes / 60)} hr {minutes % 60} min
                 </span>

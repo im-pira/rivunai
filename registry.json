@@ -89,6 +89,11 @@
                     "path": "src/registry/keyboard/keyboard-sound.ts",
                     "type": "registry:file",
                     "target": "@components/rivunai/keyboard/keyboard-sound.ts"
+                },
+                {
+                    "path": "src/registry/keyboard/keyboard-layout.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/keyboard/keyboard-layout.css"
                 }
             ]
         },

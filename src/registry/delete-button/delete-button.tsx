@@ -107,7 +107,7 @@ export default function DeleteButton({
     };
 
     return (
-        <div className="grid min-h-full place-items-center bg-[#111]">
+        <div className="grid min-h-full w-full min-w-0 place-items-center bg-[#111]">
             <div
                 style={{ borderRadius }}
                 className={`relative flex h-[56px] items-center overflow-hidden bg-[#202020]

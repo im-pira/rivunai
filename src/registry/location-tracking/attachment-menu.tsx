@@ -19,7 +19,7 @@ export default function AttachmentMenu({
                     disabled={item.icon !== "pin"}
                     data-demo-location={item.icon === "pin" ? "" : undefined}
                     onClick={onLocation}
-                    className="flex items-center justify-center gap-2 rounded-lg border border-neutral-200/70 bg-[#f7f7f6] px-2 py-2.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100 disabled:opacity-50"
+                    className="flex min-w-0 items-center justify-center gap-2 rounded-lg @max-[360px]/tracking:flex-col @max-[360px]/tracking:gap-1 @max-[360px]/tracking:px-1 border border-neutral-200/70 bg-[#f7f7f6] px-2 py-2.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100 disabled:opacity-50"
                 >
                     <Icon name={item.icon} size={15} />
                     {item.name}

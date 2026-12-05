@@ -45,10 +45,10 @@ export default function Knob({
     return (
         <div
             data-rivunai-knob
-            className="flex min-h-full items-center justify-center bg-[#c8c8c8]"
+            className="flex min-h-full w-full min-w-0 items-center justify-center bg-[#c8c8c8] p-[26px]"
         >
-            <div className="relative">
-                <div className="dial relative size-[220px] select-none rounded-full">
+            <div className="relative w-full max-w-[220px]">
+                <div className="dial relative aspect-square w-full select-none rounded-full">
                     <div
                         className="dial-halo pointer-events-none absolute -inset-[26px] rounded-full"
                         style={{ transform: `rotate(${angle}deg)` }}

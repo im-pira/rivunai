@@ -243,6 +243,44 @@
     overflow: hidden;
 }
 
+.mobileWidth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.375rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.mobileWidth select {
+    padding: 0.25rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.mobilePreview {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.mobileFrame {
+    display: block;
+    flex: none;
+    max-width: none;
+    height: clamp(24rem, 65dvh, 45rem);
+    margin-inline: auto;
+    border: 0;
+}
+
+.mobileCanvas {
+    min-height: 100dvh;
+}
+
 .stage {
     position: static;
     width: 100%;

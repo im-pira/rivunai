@@ -13,12 +13,10 @@ import {
 import { useEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { DetailTabs } from "./detail-tabs";
 import { FavouriteButton } from "./favourite-button";
+import { MobileViewport } from "./mobile-viewport";
 import styles from "./detail.module.css";
 
-const devices = [
-    { name: "Desktop", width: "100%", Icon: Monitor },
-    { name: "Mobile", width: "375px", Icon: Smartphone },
-] as const;
+const mobileWidths = [320, 375, 390, 430];
 
 export function ComponentPreview({
     name,
@@ -35,9 +33,8 @@ export function ComponentPreview({
     onReset: () => void;
     children: ReactNode;
 }) {
-    const [device, setDevice] = useState<{ name: string; width: string }>(
-        devices[0],
-    );
+    const [mobile, setMobile] = useState(false);
+    const [mobileWidth, setMobileWidth] = useState(375);
     const [replay, setReplay] = useState(0);
     const [expanded, setExpanded] = useState(false);
     const [shareStatus, setShareStatus] = useState<"copied" | "failed" | null>(
@@ -123,6 +120,18 @@ export function ComponentPreview({
             className={styles.stage}
             role={expanded ? "dialog" : "presentation"}
             aria-label={expanded ? "Expanded component preview" : undefined}
+            onKeyDown={(event) => {
+                if (
+                    expanded &&
+                    event.key === "Escape" &&
+                    canvas.current?.ownerDocument ===
+                        (event.target as Node).ownerDocument &&
+                    canvas.current?.ownerDocument !== document
+                ) {
+                    event.preventDefault();
+                    closePreview();
+                }
+            }}
             onCancel={(event) => {
                 event.preventDefault();
                 closePreview();
@@ -137,20 +146,28 @@ export function ComponentPreview({
                             aria-label="Preview width"
                             role="group"
                         >
-                            {devices.map(({ name, width, Icon }) => (
-                                <button
-                                    key={name}
-                                    type="button"
-                                    className={styles.iconButton}
-                                    aria-label={`${name} preview`}
-                                    title={`${name} preview (${width})`}
-                                    aria-pressed={device.name === name}
-                                    disabled={active !== 0}
-                                    onClick={() => setDevice({ name, width })}
-                                >
-                                    <Icon size={15} aria-hidden="true" />
-                                </button>
-                            ))}
+                            <button
+                                type="button"
+                                className={styles.iconButton}
+                                aria-label="Desktop preview"
+                                title="Desktop preview"
+                                aria-pressed={!mobile}
+                                disabled={active !== 0}
+                                onClick={() => setMobile(false)}
+                            >
+                                <Monitor size={15} aria-hidden="true" />
+                            </button>
+                            <button
+                                type="button"
+                                className={styles.iconButton}
+                                aria-label="Mobile preview"
+                                title="Mobile preview"
+                                aria-pressed={mobile}
+                                disabled={active !== 0}
+                                onClick={() => setMobile(true)}
+                            >
+                                <Smartphone size={15} aria-hidden="true" />
+                            </button>
                         </div>
                         <FavouriteButton name={name} />
                         <button
@@ -213,13 +230,46 @@ export function ComponentPreview({
                         title: "Preview",
                         content: (
                             <>
-                                <div
-                                    ref={canvas}
-                                    className={styles.canvas}
-                                    style={{ width: device.width }}
-                                >
-                                    <Fragment key={replay}>{children}</Fragment>
-                                </div>
+                                {mobile ? (
+                                    <>
+                                        <label className={styles.mobileWidth}>
+                                            Viewport
+                                            <select
+                                                value={mobileWidth}
+                                                onChange={(event) =>
+                                                    setMobileWidth(
+                                                        Number(
+                                                            event.target.value,
+                                                        ),
+                                                    )
+                                                }
+                                            >
+                                                {mobileWidths.map((width) => (
+                                                    <option
+                                                        key={width}
+                                                        value={width}
+                                                    >
+                                                        {width} px
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </label>
+                                        <MobileViewport
+                                            width={mobileWidth}
+                                            canvas={canvas}
+                                        >
+                                            <Fragment key={replay}>
+                                                {children}
+                                            </Fragment>
+                                        </MobileViewport>
+                                    </>
+                                ) : (
+                                    <div className={styles.canvas} ref={canvas}>
+                                        <Fragment key={replay}>
+                                            {children}
+                                        </Fragment>
+                                    </div>
+                                )}
                                 <fieldset className={styles.customize}>
                                     <legend className="sr-only">
                                         Customize preview

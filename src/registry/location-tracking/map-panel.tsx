@@ -63,19 +63,21 @@ export default function MapPanel({
             <motion.div
                 layout
                 layoutDependency={picker}
-                className={`relative select-none overflow-hidden rounded-t-[11px] ${picker ? "h-[330px]" : "h-[235px]"}`}
+                className={`relative select-none overflow-hidden rounded-t-[11px] ${picker ? "h-[330px] @max-[420px]/tracking:h-auto @max-[420px]/tracking:aspect-[720/440]" : "h-[235px] @max-[420px]/tracking:h-[190px]"}`}
             >
-                <CityMap
-                    point={point}
-                    scanning={!picker && !located}
-                    picker={picker}
-                    zoom={picker ? zoom : 1}
-                    onChange={onChange}
-                    onAddressChange={setAddress}
-                    onClick={onExpand}
-                />
+                <div className="absolute inset-0">
+                    <CityMap
+                        point={point}
+                        scanning={!picker && !located}
+                        picker={picker}
+                        zoom={picker ? zoom : 1}
+                        onChange={onChange}
+                        onAddressChange={setAddress}
+                        onClick={onExpand}
+                    />
+                </div>
 
-                <div className="pointer-events-none absolute left-3 top-3 rounded-lg bg-white/95 px-3 py-2 shadow-sm backdrop-blur-md">
+                <div className="pointer-events-none absolute left-3 top-3 max-w-[calc(100%_-_4rem)] rounded-lg bg-white/95 px-3 py-2 shadow-sm backdrop-blur-md">
                     <p className="text-xs font-semibold text-neutral-800">
                         {picker
                             ? "Choose a location"
@@ -92,7 +94,7 @@ export default function MapPanel({
 
                 <div className="absolute right-2.5 top-2.5 flex flex-col gap-1.5">
                     <button
-                        className={`${iconButton} bg-white/95 shadow-sm`}
+                        className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                         onClick={close}
                         aria-label="Close map"
                     >
@@ -102,7 +104,7 @@ export default function MapPanel({
                     {picker ? (
                         <>
                             <button
-                                className={`${iconButton} bg-white/95 shadow-sm`}
+                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                                 onClick={() =>
                                     setZoom((z) => Math.min(2.5, z + 0.25))
                                 }
@@ -111,7 +113,7 @@ export default function MapPanel({
                                 <Plus size={16} />
                             </button>
                             <button
-                                className={`${iconButton} bg-white/95 shadow-sm`}
+                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                                 onClick={() =>
                                     setZoom((z) => Math.max(1, z - 0.25))
                                 }
@@ -120,7 +122,7 @@ export default function MapPanel({
                                 <Minus size={16} />
                             </button>
                             <button
-                                className={`${iconButton} bg-white/95 shadow-sm`}
+                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                                 onClick={recenter}
                                 aria-label="Recenter"
                             >
@@ -129,7 +131,7 @@ export default function MapPanel({
                         </>
                     ) : (
                         <button
-                            className={`${iconButton} bg-white/95 shadow-sm`}
+                            className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                             onClick={onExpand}
                             aria-label="Expand map"
                         >
@@ -159,7 +161,7 @@ export default function MapPanel({
 
             <motion.div layout="position" layoutDependency={picker}>
                 {picker ? (
-                    <div className="flex items-center gap-3 p-3">
+                    <div className="flex items-center gap-3 p-3 @max-[360px]/tracking:flex-wrap">
                         <div className="text-neutral-500">
                             <Icon name="pin" size={20} />
                         </div>
@@ -171,7 +173,10 @@ export default function MapPanel({
                                 Selected location
                             </p>
                         </div>
-                        <button className={primaryButton} onClick={onConfirm}>
+                        <button
+                            className={`${primaryButton} @max-[360px]/tracking:w-full`}
+                            onClick={onConfirm}
+                        >
                             Confirm location
                         </button>
                     </div>

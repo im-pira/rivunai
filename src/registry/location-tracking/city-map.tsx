@@ -96,7 +96,7 @@ export default memo(function CityMap({
         <div
             onClick={!picker ? onClick : undefined}
             onDragStart={(e) => e.preventDefault()}
-            className={`relative h-full w-full select-none touch-none overflow-hidden bg-[#e6e9eb] ${
+            className={`relative h-full w-full select-none overflow-hidden bg-[#e6e9eb] ${
                 picker
                     ? grabbed
                         ? "cursor-grabbing"
@@ -109,7 +109,7 @@ export default memo(function CityMap({
             <svg
                 viewBox="0 0 720 440"
                 preserveAspectRatio="xMidYMid slice"
-                className="block h-full w-full select-none touch-none"
+                className={`block h-full w-full select-none ${picker ? "touch-none" : "touch-pan-y"}`}
                 onPointerDown={startDrag}
                 onPointerMove={(e) => {
                     if (activePointer.current !== e.pointerId) return;

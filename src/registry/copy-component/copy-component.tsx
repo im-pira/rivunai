@@ -96,7 +96,7 @@ export default function CopyComponent({
     const tint = phase === "linked" ? successColor : undefined;
 
     return (
-        <div className="flex min-h-full w-full items-center justify-center bg-[#0a0a0a]">
+        <div className="flex min-h-full w-full items-center justify-center bg-[#0a0a0a] px-2 [container-type:inline-size]">
             <motion.button
                 type="button"
                 onClick={handleClick}
@@ -104,15 +104,15 @@ export default function CopyComponent({
                 animate={{ width: width ?? "auto" }}
                 transition={{ duration: 0.3, ease: EASE_OUT }}
                 style={{ color: tint }}
-                className="relative h-11 cursor-pointer overflow-hidden rounded-xl bg-[#1c1c1c] text-[15px] font-medium tracking-tight text-neutral-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.6),0_6px_16px_-4px_rgba(0,0,0,0.5)] outline-none transition-[background-color,color] duration-200 [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.05] before:to-transparent hover:bg-[#262626] focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
+                className="relative inline-flex min-h-11 max-w-full items-center cursor-pointer overflow-hidden rounded-xl bg-[#1c1c1c] text-[15px] font-medium tracking-tight text-neutral-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.6),0_6px_16px_-4px_rgba(0,0,0,0.5)] outline-none transition-[background-color,color] duration-200 [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.05] before:to-transparent hover:bg-[#262626] focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
             >
                 <span
                     ref={measureRef}
-                    className="relative flex h-full w-max items-center gap-2 pl-3.5 pr-4"
+                    className="relative flex w-max max-w-[100cqw] items-center gap-2 py-2 pl-3.5 pr-4"
                 >
                     <ChainIcon broken={phase === "broken"} />
 
-                    <span className="relative overflow-hidden">
+                    <span className="relative min-w-0 overflow-hidden">
                         <AnimatePresence mode="popLayout" initial={false}>
                             <motion.span
                                 key={current}
@@ -135,7 +135,7 @@ export default function CopyComponent({
                                     duration: reduce ? 0 : 0.3,
                                     ease: EASE_OUT,
                                 }}
-                                className="block whitespace-nowrap"
+                                className="block wrap-anywhere"
                             >
                                 {current}
                             </motion.span>

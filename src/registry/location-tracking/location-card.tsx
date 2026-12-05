@@ -56,7 +56,7 @@ export default memo(function LocationCard({
                 )}
             </div>
 
-            <div className="flex items-center gap-3 px-3.5 py-3">
+            <div className="flex items-center gap-3 px-3.5 py-3 @max-[360px]/tracking:gap-2 @max-[360px]/tracking:px-2">
                 <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-500">
                     {mode === "live" ? (
                         <Radio size={18} />

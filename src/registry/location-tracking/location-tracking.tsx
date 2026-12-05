@@ -75,11 +75,11 @@ export default function LocationTracking({
     return (
         <MotionConfig reducedMotion="user" transition={{ layout: spring }}>
             <LayoutGroup>
-                <div className="flex min-h-full w-full items-center justify-center bg-[#f5f5f4] px-5 py-12 text-neutral-900">
+                <div className="flex min-h-full w-full items-center justify-center bg-[#f5f5f4] px-[clamp(0.625rem,4vi,1.25rem)] py-6 text-neutral-900 sm:py-12 @container/tracking">
                     <motion.div
                         layout
                         layoutDependency={stage}
-                        className={`max-w-full ${picker ? "w-[560px]" : "w-[390px]"}`}
+                        className={`min-w-0 max-w-full ${picker ? "w-[560px]" : "w-[390px]"}`}
                     >
                         {showSent && (
                             <div className="mb-3 flex flex-col items-end gap-2">
@@ -208,7 +208,7 @@ export default function LocationTracking({
                                         e.key === "Enter" && send()
                                     }
                                     placeholder="Write a message..."
-                                    className="block w-full bg-transparent px-1.5 pb-1.5 pt-2 text-[13px]/5 text-neutral-800 outline-none placeholder:text-neutral-400"
+                                    className="block w-full bg-transparent px-1.5 pb-1.5 pt-2 text-[13px]/5 @max-[420px]/tracking:text-base text-neutral-800 outline-none placeholder:text-neutral-400"
                                 />
                                 <div className="flex items-center gap-1.5">
                                     <button
@@ -252,7 +252,7 @@ export default function LocationTracking({
                                         onClick={send}
                                         disabled={!canSend}
                                         aria-label="Send message"
-                                        className="ml-auto flex size-7 cursor-pointer items-center justify-center rounded-md bg-gradient-to-b from-neutral-700 to-neutral-900 text-white shadow-[inset_0_1px_1px_#ffffff40,0_1px_2px_#00000020] transition-colors disabled:cursor-default disabled:bg-none disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none"
+                                        className="ml-auto flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md bg-gradient-to-b from-neutral-700 to-neutral-900 text-white shadow-[inset_0_1px_1px_#ffffff40,0_1px_2px_#00000020] transition-colors disabled:cursor-default disabled:bg-none disabled:bg-neutral-100 disabled:text-neutral-400 disabled:shadow-none"
                                     >
                                         <Icon name="send" size={16} />
                                     </motion.button>

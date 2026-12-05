@@ -1,0 +1,44 @@
+@container keyboard (width < 1220px) {
+    [data-keyboard-deck] {
+        width: 100%;
+        scale: none;
+    }
+
+    [data-keyboard-row] > button {
+        min-width: 2.25rem;
+        flex-shrink: 1;
+    }
+}
+
+@container keyboard (width <= 760px) {
+    [data-keyboard-row] {
+        flex-wrap: wrap;
+    }
+}
+
+@container keyboard (width <= 480px) {
+    [data-keyboard-deck] {
+        padding: 0.5rem;
+        border-radius: 1rem;
+    }
+
+    [data-keyboard-row] {
+        gap: 0.25rem;
+    }
+
+    [data-keyboard-row] button {
+        width: auto;
+        min-width: 2.25rem;
+        height: 2.75rem;
+        padding: 0.25rem 0.375rem;
+        font-size: 0.75rem;
+    }
+
+    [data-keyboard-arrows] button {
+        height: 1.25rem;
+    }
+
+    [data-keyboard-row] button:empty {
+        flex: 1 1 4rem;
+    }
+}
