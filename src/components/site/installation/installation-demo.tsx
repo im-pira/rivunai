@@ -9,7 +9,7 @@ import styles from "./installation.module.css";
 type Stage = (typeof installationStages)[number];
 const cycleMs = 7600;
 
-function HighlightedSource({ source }: { source: string }) {
+export function HighlightedSource({ source }: { source: string }) {
     const tokens = source.split(
         /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:import|from|export|default|function|const|return|null)\b|\b\d+\b|\b[A-Za-z_$][\w$]*(?=\s*[(<]))/g,
     );
