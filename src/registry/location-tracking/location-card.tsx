@@ -41,7 +41,11 @@ export default memo(function LocationCard({
             }`}
         >
             <div
-                className={`relative w-full overflow-hidden ${sent ? "h-36" : "h-44"}`}
+                className={`relative w-full overflow-hidden ${
+                    sent
+                        ? "h-[min(9rem,var(--location-card-max-height,9rem))]"
+                        : "h-[min(11rem,var(--location-card-max-height,11rem))]"
+                }`}
             >
                 <CityMap
                     point={point}

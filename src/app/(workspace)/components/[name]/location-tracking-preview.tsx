@@ -8,11 +8,14 @@ import {
 } from "@/registry/location-tracking/location";
 import { ComponentPreview } from "./component-preview";
 import { AccentPicker } from "./accent-picker";
+import styles from "./detail.module.css";
 
 const replaySteps = [
     { selector: 'button[aria-label="Toggle attachments"]', delay: 100 },
     { selector: "button[data-demo-location]", delay: 350 },
-    { selector: 'button[aria-label="Expand map"]', delay: 750 },
+    { selector: 'button[aria-label="Expand map"]', delay: 1250 },
+    { selector: "button[data-confirm-location]", delay: 2400 },
+    { selector: 'button[aria-label="Send message"]', delay: 3250 },
 ];
 
 export function LocationTrackingPreview({
@@ -62,11 +65,13 @@ export function LocationTrackingPreview({
                 </>
             }
         >
-            <LocationTrackingExample
-                zoom={zoom}
-                onZoomChange={setZoom}
-                pinColor={pinColor}
-            />
+            <div className={styles.locationPreview}>
+                <LocationTrackingExample
+                    zoom={zoom}
+                    onZoomChange={setZoom}
+                    pinColor={pinColor}
+                />
+            </div>
         </ComponentPreview>
     );
 }

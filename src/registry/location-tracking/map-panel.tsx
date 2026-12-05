@@ -81,7 +81,7 @@ export default function MapPanel({
             <motion.div
                 layout
                 layoutDependency={picker}
-                className={`relative select-none overflow-hidden rounded-t-[11px] ${picker ? "h-[clamp(150px,calc(84cqw_-_129px),330px)]" : "h-[clamp(190px,calc(30cqw_+_75px),235px)]"}`}
+                className={`relative select-none overflow-hidden rounded-t-[11px] ${picker ? "h-[min(clamp(150px,calc(84cqw_-_129px),330px),var(--location-picker-max-height,330px))]" : "h-[min(clamp(190px,calc(30cqw_+_75px),235px),var(--location-map-max-height,235px))]"}`}
             >
                 <div className="absolute inset-0">
                     <CityMap
@@ -113,7 +113,7 @@ export default function MapPanel({
 
                 <div className="absolute right-2.5 top-2.5 flex flex-col gap-1.5">
                     <button
-                        className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
+                        className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-[var(--location-map-control-size,1.75rem)]`}
                         onClick={close}
                         aria-label="Close map"
                     >
@@ -123,7 +123,7 @@ export default function MapPanel({
                     {picker ? (
                         <>
                             <button
-                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
+                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-[var(--location-map-control-size,1.75rem)]`}
                                 onClick={() =>
                                     changeZoom(
                                         Math.min(
@@ -137,7 +137,7 @@ export default function MapPanel({
                                 <Plus size={16} />
                             </button>
                             <button
-                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
+                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-[var(--location-map-control-size,1.75rem)]`}
                                 onClick={() =>
                                     changeZoom(
                                         Math.max(
@@ -151,7 +151,7 @@ export default function MapPanel({
                                 <Minus size={16} />
                             </button>
                             <button
-                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
+                                className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-[var(--location-map-control-size,1.75rem)]`}
                                 onClick={recenter}
                                 aria-label="Recenter"
                             >
@@ -160,7 +160,7 @@ export default function MapPanel({
                         </>
                     ) : (
                         <button
-                            className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
+                            className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-[var(--location-map-control-size,1.75rem)]`}
                             onClick={onExpand}
                             aria-label="Expand map"
                         >
@@ -204,6 +204,7 @@ export default function MapPanel({
                         </div>
                         <button
                             className={`${primaryButton} @max-[360px]/tracking:w-full`}
+                            data-confirm-location
                             onClick={onConfirm}
                         >
                             Confirm location

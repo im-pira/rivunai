@@ -290,6 +290,24 @@
     overflow: clip;
 }
 
+.locationPreview {
+    --location-composer-padding: 0.75rem;
+    --location-picker-max-height: max(8.75rem, calc(100dvh - 11rem));
+    --location-map-max-height: min(12.25rem, calc(100dvh - 9rem));
+    display: grid;
+    min-height: 100%;
+}
+
+@media (max-height: 360px) {
+    .locationPreview {
+        --location-composer-padding: 0.375rem;
+        --location-map-max-height: calc(100dvh - 9.5rem);
+        --location-picker-max-height: max(8rem, calc(100dvh - 12rem));
+        --location-map-control-size: 1.5rem;
+        --location-card-max-height: calc(100dvh - 11.5rem);
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .previewFrame {
         transition: --rivunai-preview-compact 250ms

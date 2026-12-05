@@ -60,29 +60,49 @@ export function ComponentPreview({
     }, [shareStatus]);
 
     useEffect(() => {
-        if (!replay) return;
+        const preview = canvas.current;
+        if (!replay || !preview || !replaySteps.length) return;
+
+        let timer: number;
         const released: { control: HTMLButtonElement; timer: number }[] = [];
-        const timers = replaySteps.map(({ selector, delay, pressDuration }) =>
-            window.setTimeout(() => {
-                const control =
-                    canvas.current?.querySelector<HTMLButtonElement>(selector);
-                if (!control) return;
-                if (pressDuration) {
-                    control.setAttribute("data-demo-pressed", "");
-                    const timer = window.setTimeout(
-                        () => control.removeAttribute("data-demo-pressed"),
-                        pressDuration,
-                    );
-                    released.push({ control, timer });
+
+        function queueStep(index: number) {
+            const step = replaySteps[index];
+            if (!step) return;
+
+            const delay = step.delay - (replaySteps[index - 1]?.delay ?? 0);
+            let retries = 0;
+            function playStep() {
+                if (canvas.current !== preview) return;
+                const control = preview?.querySelector<HTMLButtonElement>(
+                    step.selector,
+                );
+                if (!control || control.disabled) {
+                    if (retries++ < 20) timer = window.setTimeout(playStep, 50);
                     return;
                 }
-                control.setAttribute("data-demo-active", "");
-                control.click();
-                control.removeAttribute("data-demo-active");
-            }, delay),
-        );
+
+                if (step.pressDuration) {
+                    control.setAttribute("data-demo-pressed", "");
+                    const releaseTimer = window.setTimeout(
+                        () => control.removeAttribute("data-demo-pressed"),
+                        step.pressDuration,
+                    );
+                    released.push({ control, timer: releaseTimer });
+                } else {
+                    control.setAttribute("data-demo-active", "");
+                    control.click();
+                    control.removeAttribute("data-demo-active");
+                }
+                queueStep(index + 1);
+            }
+
+            timer = window.setTimeout(playStep, delay);
+        }
+
+        queueStep(0);
         return () => {
-            timers.forEach((timer) => window.clearTimeout(timer));
+            window.clearTimeout(timer);
             released.forEach(({ control, timer }) => {
                 window.clearTimeout(timer);
                 control.removeAttribute("data-demo-pressed");

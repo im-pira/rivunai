@@ -93,7 +93,7 @@ export default function LocationTracking({
     return (
         <MotionConfig reducedMotion="user" transition={{ layout: spring }}>
             <LayoutGroup>
-                <div className="flex min-h-full w-full items-center justify-center bg-[#f5f5f4] px-[clamp(0.625rem,4vi,1.25rem)] py-6 text-neutral-900 sm:py-12 @container/tracking">
+                <div className="flex min-h-full w-full items-center justify-center bg-[#f5f5f4] px-[clamp(0.625rem,4vi,1.25rem)] py-[var(--location-composer-padding,1.5rem)] text-neutral-900 sm:py-[var(--location-composer-padding,3rem)] @container/tracking">
                     <motion.div
                         layout
                         layoutDependency={stage}
