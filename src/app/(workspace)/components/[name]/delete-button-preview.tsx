@@ -42,13 +42,13 @@ export function DeleteButtonPreview({
     );
     const [settings, setSettings] = useState(deleteButtonDefaults);
     const [replay, setReplay] = useState(0);
-    const [fullscreen, setFullscreen] = useState(false);
-    const [fullscreenError, setFullscreenError] = useState(false);
+    const [expanded, setExpanded] = useState(false);
     const favourite = useFavourites().includes(name);
     const [shareStatus, setShareStatus] = useState<"copied" | "failed" | null>(
         null,
     );
-    const stage = useRef<HTMLDivElement>(null);
+    const stage = useRef<HTMLDialogElement>(null);
+    const expandButton = useRef<HTMLButtonElement>(null);
 
     async function share() {
         try {
@@ -67,13 +67,6 @@ export function DeleteButtonPreview({
         const timeout = window.setTimeout(() => setShareStatus(null), 2000);
         return () => window.clearTimeout(timeout);
     }, [shareStatus]);
-
-    useEffect(() => {
-        const update = () =>
-            setFullscreen(document.fullscreenElement === stage.current);
-        document.addEventListener("fullscreenchange", update);
-        return () => document.removeEventListener("fullscreenchange", update);
-    }, []);
 
     useEffect(() => {
         if (!replay) return;
@@ -102,21 +95,38 @@ export function DeleteButtonPreview({
         };
     }, [replay]);
 
-    async function toggleFullscreen() {
-        try {
-            if (document.fullscreenElement === stage.current)
-                await document.exitFullscreen();
-            else if (stage.current?.requestFullscreen)
-                await stage.current.requestFullscreen();
-            else throw new Error("Fullscreen unavailable");
-            setFullscreenError(false);
-        } catch {
-            setFullscreenError(true);
-        }
+    function closePreview() {
+        const dialog = stage.current;
+        if (!dialog) return;
+
+        dialog.close();
+        dialog.open = true;
+        setExpanded(false);
+        expandButton.current?.focus({ preventScroll: true });
+    }
+
+    function expandPreview() {
+        const dialog = stage.current;
+        if (!dialog) return;
+
+        dialog.open = false;
+        dialog.showModal();
+        setExpanded(true);
+        expandButton.current?.focus({ preventScroll: true });
     }
 
     return (
-        <div ref={stage} className={styles.stage}>
+        <dialog
+            ref={stage}
+            open
+            className={styles.stage}
+            role={expanded ? "dialog" : "presentation"}
+            aria-label={expanded ? "Expanded component preview" : undefined}
+            onCancel={(event) => {
+                event.preventDefault();
+                closePreview();
+            }}
+        >
             <DetailTabs
                 label="Component example"
                 actions={(active) => (
@@ -192,16 +202,21 @@ export function DeleteButtonPreview({
                         </button>
                         <button
                             type="button"
+                            ref={expandButton}
                             className={styles.iconButton}
                             aria-label={
-                                fullscreen ? "Exit fullscreen" : "Fullscreen"
+                                expanded
+                                    ? "Close expanded preview"
+                                    : "Expand preview"
                             }
                             title={
-                                fullscreen ? "Exit fullscreen" : "Fullscreen"
+                                expanded
+                                    ? "Close expanded preview"
+                                    : "Expand preview"
                             }
-                            onClick={toggleFullscreen}
+                            onClick={expanded ? closePreview : expandPreview}
                         >
-                            {fullscreen ? (
+                            {expanded ? (
                                 <Minimize size={15} aria-hidden="true" />
                             ) : (
                                 <Maximize size={15} aria-hidden="true" />
@@ -313,11 +328,6 @@ export function DeleteButtonPreview({
                     },
                 ]}
             />
-            {fullscreenError && (
-                <p role="status" className={styles.notice}>
-                    Fullscreen is unavailable in this browser.
-                </p>
-            )}
-        </div>
+        </dialog>
     );
 }

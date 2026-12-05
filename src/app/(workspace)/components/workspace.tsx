@@ -65,7 +65,12 @@ export function Workspace({
                     ))}
                 </nav>
             </aside>
-            <main className={styles.main}>{children}</main>
+            <main
+                className={styles.main}
+                data-component-detail={trackSections || undefined}
+            >
+                {children}
+            </main>
             {sections.length > 0 && (
                 <aside className={styles.contents}>
                     {trackSections ? (

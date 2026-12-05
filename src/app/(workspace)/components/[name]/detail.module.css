@@ -57,6 +57,40 @@
     border-bottom: 1px solid var(--border);
 }
 
+.copyIcon {
+    display: grid;
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+}
+
+.copyIcon svg {
+    grid-area: 1 / 1;
+}
+
+.copyIcon svg:last-child {
+    opacity: 0;
+    transform: scale(0.9);
+    color: #4ade80;
+}
+
+.copyIcon[data-copied="true"] svg:first-child {
+    opacity: 0;
+}
+
+.copyIcon[data-copied="true"] svg:last-child {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .copyIcon svg {
+        transition:
+            opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+            transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+}
+
 .tabs button {
     border-color: transparent;
     color: var(--muted-foreground);
@@ -92,7 +126,7 @@
     justify-content: space-between;
     gap: 0.375rem;
     overflow: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     padding: 0.375rem 0.5rem;
     border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
 }
@@ -163,24 +197,43 @@
     overflow: hidden;
 }
 
-.stage:fullscreen {
-    overflow: auto;
+.stage {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    color: inherit;
 }
 
-.stage:fullscreen .previewPanel {
+.stage:modal {
+    position: fixed;
+    inset: 0;
+    width: min(72rem, calc(100% - 1.5rem));
+    height: min(46rem, calc(100% - 1.5rem));
+    max-height: none;
+    margin: auto;
+    overflow: auto;
+    border-radius: var(--radius-panel);
+    scrollbar-width: none;
+}
+
+.stage::backdrop {
+    background: rgb(0 0 0 / 76%);
+}
+
+.stage:modal .previewPanel {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
     min-height: 100%;
-    border: 0;
-    border-radius: 0;
 }
 
-.stage:fullscreen [role="tabpanel"]:not([hidden]) {
+.stage:modal [role="tabpanel"]:not([hidden]) {
     display: flex;
     flex-direction: column;
 }
 
-.stage:fullscreen .canvas {
+.stage:modal .canvas {
     flex: 1;
 }
 
@@ -200,6 +253,7 @@
 }
 
 .reset {
+    border: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
     padding: 0.25rem 0.5rem;
     border-radius: 0.375rem;
     color: var(--muted-foreground);
@@ -220,8 +274,7 @@
 }
 
 .properties label,
-.accentField,
-.notice {
+.accentField {
     color: var(--muted-foreground);
     font-size: 0.75rem;
 }
@@ -495,6 +548,22 @@
 .table code {
     white-space: nowrap;
     font-size: 0.75rem;
+}
+
+.propName {
+    color: var(--demo-code-symbol);
+}
+
+.propType {
+    color: var(--demo-code-keyword);
+}
+
+.propDefault[data-kind="number"] {
+    color: var(--demo-code-number);
+}
+
+.propDefault[data-kind="string"] {
+    color: var(--demo-code-string);
 }
 
 .related a,

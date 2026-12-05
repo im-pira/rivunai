@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import styles from "./detail.module.css";
 
@@ -31,7 +31,14 @@ export function CopyButton({
             onClick={copy}
             onBlur={() => setStatus("")}
         >
-            <Copy size={14} aria-hidden="true" />
+            <span
+                className={styles.copyIcon}
+                data-copied={status === "Copied"}
+                aria-hidden="true"
+            >
+                <Copy size={14} />
+                <Check size={14} />
+            </span>
             <span aria-live="polite">{status || label}</span>
         </button>
     );

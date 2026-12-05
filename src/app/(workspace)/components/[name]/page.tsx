@@ -193,13 +193,32 @@ export default async function ComponentPage({ params }: Props) {
                                         ]) => (
                                             <tr key={prop}>
                                                 <th scope="row">
-                                                    <code>{prop}</code>
+                                                    <code
+                                                        className={
+                                                            detail.propName
+                                                        }
+                                                    >
+                                                        {prop}
+                                                    </code>
                                                 </th>
                                                 <td>
-                                                    <code>{type}</code>
+                                                    <code
+                                                        className={
+                                                            detail.propType
+                                                        }
+                                                    >
+                                                        {type}
+                                                    </code>
                                                 </td>
                                                 <td>
-                                                    <code>
+                                                    <code
+                                                        data-kind={
+                                                            typeof defaultValue
+                                                        }
+                                                        className={
+                                                            detail.propDefault
+                                                        }
+                                                    >
                                                         {defaultValue ?? "—"}
                                                     </code>
                                                 </td>
@@ -242,29 +261,27 @@ export default async function ComponentPage({ params }: Props) {
                     </ul>
                 </section>
             )}
-            <nav
-                aria-label="Component pagination"
-                className={detail.pagination}
-            >
-                <Link
-                    href={
-                        previous
-                            ? `/components/${previous.name}`
-                            : "/components"
-                    }
+            {(previous || next) && (
+                <nav
+                    aria-label="Component pagination"
+                    className={detail.pagination}
                 >
-                    <ArrowLeft size={15} aria-hidden="true" />
-                    {previous && <span>Previous</span>}
-                    {previous?.title ?? "All Components"}
-                </Link>
-                {next && (
-                    <Link href={`/components/${next.name}`}>
-                        <span>Next</span>
-                        {next.title}
-                        <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                )}
-            </nav>
+                    {previous && (
+                        <Link href={`/components/${previous.name}`}>
+                            <ArrowLeft size={15} aria-hidden="true" />
+                            <span>Previous</span>
+                            {previous.title}
+                        </Link>
+                    )}
+                    {next && (
+                        <Link href={`/components/${next.name}`}>
+                            <span>Next</span>
+                            {next.title}
+                            <ArrowRight size={15} aria-hidden="true" />
+                        </Link>
+                    )}
+                </nav>
+            )}
         </Workspace>
     );
 }
