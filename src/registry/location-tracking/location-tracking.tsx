@@ -79,7 +79,7 @@ export default function LocationTracking({
                     <motion.div
                         layout
                         layoutDependency={stage}
-                        className={`min-w-0 max-w-full ${picker ? "w-[560px]" : "w-[390px]"}`}
+                        className={`min-w-0 max-w-full @max-[400px]/tracking:max-w-[94cqw] ${picker ? "w-[560px]" : "w-[390px]"}`}
                     >
                         {showSent && (
                             <div className="mb-3 flex flex-col items-end gap-2">

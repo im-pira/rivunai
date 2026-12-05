@@ -107,9 +107,12 @@ export default function DeleteButton({
     };
 
     return (
-        <div className="grid min-h-full w-full min-w-0 place-items-center bg-[#111]">
+        <div className="grid min-h-full w-full min-w-0 place-items-center bg-[#111] [container-type:inline-size]">
             <div
-                style={{ borderRadius }}
+                style={{
+                    borderRadius,
+                    zoom: "clamp(0.8, calc(100cqw / 450px), 1)",
+                }}
                 className={`relative flex h-[56px] items-center overflow-hidden bg-[#202020]
             shadow-[0_14px_32px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.03)]
             transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)]

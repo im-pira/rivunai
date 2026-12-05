@@ -45,9 +45,12 @@ export default function Knob({
     return (
         <div
             data-rivunai-knob
-            className="flex min-h-full w-full min-w-0 items-center justify-center bg-[#c8c8c8] p-[26px]"
+            className="flex min-h-full w-full min-w-0 items-center justify-center bg-[#c8c8c8] p-[26px] [container-type:inline-size]"
         >
-            <div className="relative w-full max-w-[220px]">
+            <div
+                className="relative w-full max-w-[220px]"
+                style={{ zoom: "clamp(0.8, calc(100cqw / 380px), 1)" }}
+            >
                 <div className="dial relative aspect-square w-full select-none rounded-full">
                     <div
                         className="dial-halo pointer-events-none absolute -inset-[26px] rounded-full"
