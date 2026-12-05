@@ -662,35 +662,6 @@
     color: var(--demo-code-string);
 }
 
-.related a,
-.pagination a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.625rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--surface);
-    font-size: 0.8125rem;
-}
-
-.pagination {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-block-start: 2rem;
-}
-
-.pagination span {
-    color: var(--muted-foreground);
-}
-
-.related a:hover,
-.pagination a:hover {
-    background: var(--surface-hover);
-}
-
 @media (max-width: 35rem) {
     .previewToolbar {
         padding-inline: 0.375rem;

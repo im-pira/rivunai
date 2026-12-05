@@ -413,7 +413,7 @@
 }
 
 .main[data-component-detail] {
-    padding-block-end: clamp(4rem, 9dvh, 6rem);
+    padding-block-end: clamp(2rem, 5dvh, 3rem);
     scrollbar-width: none;
 }
 

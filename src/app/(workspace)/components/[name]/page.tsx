@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
-import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,16 +41,6 @@ export default async function ComponentPage({ params }: Props) {
     if (!item) notFound();
 
     const notes = componentNotes[name];
-    const index = registry.items.indexOf(item);
-    const previous = registry.items[index - 1];
-    const next = registry.items[index + 1];
-    const related = registry.items.filter(
-        (other) =>
-            other.name !== name &&
-            other.categories.some((category) =>
-                item.categories.includes(category),
-            ),
-    );
     const sections = [
         { id: "example", title: "Example" },
         { id: "installation", title: "Installation" },
@@ -62,9 +52,6 @@ export default async function ComponentPage({ params }: Props) {
               ]
             : []),
         { id: "dependencies", title: "Dependencies" },
-        ...(related.length
-            ? [{ id: "related", title: "Related components" }]
-            : []),
     ];
 
     const files = await Promise.all(
@@ -251,42 +238,6 @@ export default async function ComponentPage({ params }: Props) {
                     <p>No additional dependencies.</p>
                 )}
             </section>
-            {related.length > 0 && (
-                <section id="related" className={styles.section}>
-                    <h2>Related components</h2>
-                    <ul className={detail.related}>
-                        {related.map((entry) => (
-                            <li key={entry.name}>
-                                <Link href={`/components/${entry.name}`}>
-                                    {entry.title}
-                                    <ArrowRight size={15} aria-hidden="true" />
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            )}
-            {(previous || next) && (
-                <nav
-                    aria-label="Component pagination"
-                    className={detail.pagination}
-                >
-                    {previous && (
-                        <Link href={`/components/${previous.name}`}>
-                            <ArrowLeft size={15} aria-hidden="true" />
-                            <span>Previous</span>
-                            {previous.title}
-                        </Link>
-                    )}
-                    {next && (
-                        <Link href={`/components/${next.name}`}>
-                            <span>Next</span>
-                            {next.title}
-                            <ArrowRight size={15} aria-hidden="true" />
-                        </Link>
-                    )}
-                </nav>
-            )}
         </Workspace>
     );
 }
