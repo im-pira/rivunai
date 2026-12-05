@@ -15,6 +15,7 @@ export default function SwitchButton({
     onCheckedChange,
 }: SwitchButtonProps) {
     const [on, setOn] = useState(defaultChecked);
+    const [hasToggled, setHasToggled] = useState(false);
     const [pressed, setPressed] = useState(false);
 
     return (
@@ -41,7 +42,7 @@ export default function SwitchButton({
                     style={{ transitionDuration: `${transitionDuration}ms` }}
                     className={`absolute left-[7px] top-1/2 aspect-square w-[calc(50%_-_14px)] -translate-y-1/2
                       will-change-transform
-                      transition-transform
+                      ${hasToggled ? "motion-safe:transition-transform motion-reduce:transition-none" : "transition-none"}
                       ease-[cubic-bezier(.45,0,.2,1)]
                       ${on ? "translate-x-[calc(100%_+_14px)]" : "translate-x-0"}`}
                 >
@@ -56,6 +57,7 @@ export default function SwitchButton({
                         onPointerLeave={() => setPressed(false)}
                         onClick={() => {
                             const checked = !on;
+                            setHasToggled(true);
                             setOn(checked);
                             onCheckedChange?.(checked);
                         }}
