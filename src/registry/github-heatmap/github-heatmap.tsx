@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { heatmapDefaultRadius } from "./heatmap-defaults";
 
 const colors = ["#1c222b", "#154133", "#236a45", "#328953", "#5abd73"];
@@ -52,6 +52,68 @@ export default function GithubHeatmap({
     const selectedYear =
         year !== undefined && years.includes(year) ? year : years[0];
     const counts = dataset?.years[selectedYear];
+
+    const layoutRef = useRef<HTMLDivElement>(null);
+    const hasActivity = Boolean(dataset && counts);
+
+    useEffect(() => {
+        const layout = layoutRef.current;
+        const view = layout?.ownerDocument.defaultView;
+        if (!layout || !view) return;
+
+        const reducedMotion = view.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+        const animations = new Map<Element, Animation>();
+        let previousDirection = view.getComputedStyle(layout).flexDirection;
+        let previousBounds = new Map<Element, DOMRect>();
+
+        const observer = new ResizeObserver(() => {
+            const direction = view.getComputedStyle(layout).flexDirection;
+            const elements = layout.querySelectorAll(
+                "figure, [data-heatmap-year]",
+            );
+            const bounds = new Map<Element, DOMRect>();
+
+            for (const element of elements) {
+                const previous = previousBounds.get(element);
+                if (direction !== previousDirection) {
+                    animations.get(element)?.cancel();
+                    animations.delete(element);
+                }
+                const current = element.getBoundingClientRect();
+                bounds.set(element, current);
+                if (
+                    !previous ||
+                    direction === previousDirection ||
+                    reducedMotion.matches
+                )
+                    continue;
+
+                // Follow the responsive reflow without remounting the graph or year controls.
+                const animation = element.animate(
+                    [
+                        {
+                            transformOrigin: "top left",
+                            transform: `translate(${previous.left - current.left}px, ${previous.top - current.top}px) scale(${previous.width / current.width}, ${previous.height / current.height})`,
+                        },
+                        { transformOrigin: "top left", transform: "none" },
+                    ],
+                    { duration: 150, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
+                );
+                animations.set(element, animation);
+            }
+
+            previousDirection = direction;
+            previousBounds = bounds;
+        });
+
+        observer.observe(layout);
+        return () => {
+            observer.disconnect();
+            for (const animation of animations.values()) animation.cancel();
+        };
+    }, [hasActivity]);
 
     if (!dataset || !counts) {
         return (
@@ -107,7 +169,10 @@ export default function GithubHeatmap({
                         ))}
                     </div>
                 )}
-                <div className="flex min-w-0 gap-3 @max-[560px]/heatmap:flex-col-reverse @max-[560px]/heatmap:gap-2">
+                <div
+                    ref={layoutRef}
+                    className="flex min-w-0 gap-3 @max-[560px]/heatmap:flex-col-reverse @max-[560px]/heatmap:gap-2"
+                >
                     <figure className="min-w-0 flex-1 rounded-lg border border-[#29323d] px-3 py-2 @max-[560px]/heatmap:px-2">
                         <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 @max-[560px]/heatmap:gap-x-1.5">
                             <div />

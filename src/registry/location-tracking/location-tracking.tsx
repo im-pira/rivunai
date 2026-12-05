@@ -79,7 +79,7 @@ export default function LocationTracking({
                     <motion.div
                         layout
                         layoutDependency={stage}
-                        className={`min-w-0 max-w-full @max-[400px]/tracking:max-w-[94cqw] ${picker ? "w-[560px]" : "w-[390px]"}`}
+                        className={`min-w-0 max-w-[calc(100%_-_clamp(0px,calc(120px_-_25cqw),24px))] ${picker ? "w-[560px]" : "w-[390px]"}`}
                     >
                         {showSent && (
                             <div className="mb-3 flex flex-col items-end gap-2">
@@ -208,7 +208,7 @@ export default function LocationTracking({
                                         e.key === "Enter" && send()
                                     }
                                     placeholder="Write a message..."
-                                    className="block w-full bg-transparent px-1.5 pb-1.5 pt-2 text-[13px]/5 @max-[420px]/tracking:text-base text-neutral-800 outline-none placeholder:text-neutral-400"
+                                    className="block w-full bg-transparent px-1.5 pb-1.5 pt-2 text-[clamp(13px,calc(24px_-_2cqw),16px)]/5 text-neutral-800 outline-none placeholder:text-neutral-400"
                                 />
                                 <div className="flex items-center gap-1.5">
                                     <button

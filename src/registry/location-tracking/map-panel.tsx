@@ -63,7 +63,7 @@ export default function MapPanel({
             <motion.div
                 layout
                 layoutDependency={picker}
-                className={`relative select-none overflow-hidden rounded-t-[11px] ${picker ? "h-[330px] @max-[420px]/tracking:h-auto @max-[420px]/tracking:aspect-[720/440]" : "h-[235px] @max-[420px]/tracking:h-[190px]"}`}
+                className={`relative select-none overflow-hidden rounded-t-[11px] ${picker ? "h-[clamp(150px,calc(84cqw_-_129px),330px)]" : "h-[clamp(190px,calc(30cqw_+_75px),235px)]"}`}
             >
                 <div className="absolute inset-0">
                     <CityMap

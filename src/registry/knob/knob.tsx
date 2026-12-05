@@ -49,7 +49,9 @@ export default function Knob({
         >
             <div
                 className="relative w-full max-w-[220px]"
-                style={{ zoom: "clamp(0.8, calc(100cqw / 380px), 1)" }}
+                style={{
+                    zoom: "clamp(0.8, calc(0.85 + (100cqw - 323px) / 1580px), 1)",
+                }}
             >
                 <div className="dial relative aspect-square w-full select-none rounded-full">
                     <div
