@@ -7,9 +7,7 @@
 }
 
 .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.375rem;
+    margin-inline-start: auto;
 }
 
 .control,
@@ -416,7 +414,6 @@
 }
 
 .panelBody > p,
-.dialog p,
 .useCases {
     color: var(--muted-foreground);
     font-size: 0.875rem;
@@ -540,25 +537,6 @@
 .related a:hover,
 .pagination a:hover {
     background: var(--surface-hover);
-}
-
-.dialog {
-    inset: 0;
-    width: min(27rem, calc(100% - 2rem));
-    margin: auto;
-    padding: 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
-    background: var(--surface);
-    color: var(--foreground);
-}
-
-.dialog::backdrop {
-    background: rgb(0 0 0 / 64%);
-}
-
-.dialog p {
-    margin-block: 0.5rem 1rem;
 }
 
 @media (max-width: 35rem) {
