@@ -94,6 +94,10 @@ export default async function ComponentPage({ params }: Props) {
                 .replace(/\.tsx$/, ""),
         );
 
+    const sourceBlocks = files.map(({ filename, source }) => (
+        <CodeBlock key={filename} label={filename} source={source} />
+    ));
+
     return (
         <Workspace
             items={registry.items}
@@ -119,36 +123,31 @@ export default async function ComponentPage({ params }: Props) {
             </div>
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
-                <DetailTabs
-                    label="Component example"
-                    tabs={[
-                        {
-                            title: "Preview",
-                            content:
-                                name === "delete-button" ? (
-                                    <DeleteButtonPreview />
-                                ) : (
+                {name === "delete-button" ? (
+                    <DeleteButtonPreview code={sourceBlocks} />
+                ) : (
+                    <DetailTabs
+                        label="Component example"
+                        tabs={[
+                            {
+                                title: "Preview",
+                                content: (
                                     <div className={detail.canvas}>
                                         <ComponentExample name={name} />
                                     </div>
                                 ),
-                        },
-                        {
-                            title: "Code",
-                            content: (
-                                <div className={detail.panelBody}>
-                                    {files.map(({ filename, source }) => (
-                                        <CodeBlock
-                                            key={filename}
-                                            label={filename}
-                                            source={source}
-                                        />
-                                    ))}
-                                </div>
-                            ),
-                        },
-                    ]}
-                />
+                            },
+                            {
+                                title: "Code",
+                                content: (
+                                    <div className={detail.panelBody}>
+                                        {sourceBlocks}
+                                    </div>
+                                ),
+                            },
+                        ]}
+                    />
+                )}
             </section>
             <section id="installation" className={styles.section}>
                 <h2>Installation</h2>

@@ -1,16 +1,26 @@
 "use client";
 
 import {
+    Check,
+    Heart,
     Maximize,
     Minimize,
     Monitor,
     RotateCcw,
+    Share2,
     Smartphone,
     Tablet,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import {
+    useEffect,
+    useRef,
+    useState,
+    type CSSProperties,
+    type ReactNode,
+} from "react";
 import DeleteButtonExample from "@/examples/delete-button";
 import { deleteButtonDefaults } from "@/registry/delete-button/delete-button-defaults";
+import { DetailTabs } from "./detail-tabs";
 import styles from "./detail.module.css";
 
 const devices = [
@@ -19,7 +29,7 @@ const devices = [
     { name: "Mobile", width: "375px", Icon: Smartphone },
 ] as const;
 
-export function DeleteButtonPreview() {
+export function DeleteButtonPreview({ code }: { code: ReactNode }) {
     const [device, setDevice] = useState<{ name: string; width: string }>(
         devices[0],
     );
@@ -27,7 +37,20 @@ export function DeleteButtonPreview() {
     const [replay, setReplay] = useState(0);
     const [fullscreen, setFullscreen] = useState(false);
     const [fullscreenError, setFullscreenError] = useState(false);
+    const [liked, setLiked] = useState(false);
+    const [shareStatus, setShareStatus] = useState("");
     const stage = useRef<HTMLDivElement>(null);
+
+    async function share() {
+        try {
+            await navigator.clipboard.writeText(
+                window.location.origin + window.location.pathname,
+            );
+            setShareStatus("Component link copied");
+        } catch {
+            setShareStatus("Could not copy the component link");
+        }
+    }
 
     useEffect(() => {
         const update = () =>
@@ -77,39 +100,83 @@ export function DeleteButtonPreview() {
     }
 
     return (
-        <>
-            <div ref={stage} className={styles.stage}>
-                <div className={styles.toolbar}>
-                    <div
-                        className={styles.actions}
-                        aria-label="Preview width"
-                        role="group"
-                    >
-                        {devices.map(({ name, width, Icon }) => (
-                            <button
-                                key={name}
-                                type="button"
-                                className={styles.control}
-                                aria-label={`${name} preview`}
-                                title={`${name} preview (${width})`}
-                                aria-pressed={device.name === name}
-                                onClick={() => setDevice({ name, width })}
-                            >
-                                <Icon size={16} aria-hidden="true" />
-                            </button>
-                        ))}
-                    </div>
-                    <div className={styles.actions}>
+        <div ref={stage} className={styles.stage}>
+            <DetailTabs
+                label="Component example"
+                actions={(active) => (
+                    <div className={styles.previewActions}>
+                        <div
+                            className={styles.devices}
+                            aria-label="Preview width"
+                            role="group"
+                        >
+                            {devices.map(({ name, width, Icon }) => (
+                                <button
+                                    key={name}
+                                    type="button"
+                                    className={styles.iconButton}
+                                    aria-label={`${name} preview`}
+                                    title={`${name} preview (${width})`}
+                                    aria-pressed={device.name === name}
+                                    disabled={active !== 0}
+                                    onClick={() => setDevice({ name, width })}
+                                >
+                                    <Icon size={15} aria-hidden="true" />
+                                </button>
+                            ))}
+                        </div>
                         <button
                             type="button"
-                            className={styles.control}
-                            onClick={() => setReplay((value) => value + 1)}
+                            className={styles.iconButton}
+                            aria-label="Like component"
+                            aria-pressed={liked}
+                            title={
+                                liked ? "Remove local like" : "Like component"
+                            }
+                            onClick={() => setLiked((value) => !value)}
                         >
-                            <RotateCcw size={15} aria-hidden="true" /> Replay
+                            <Heart
+                                size={15}
+                                fill={liked ? "currentColor" : "none"}
+                                aria-hidden="true"
+                            />
                         </button>
                         <button
                             type="button"
-                            className={styles.control}
+                            className={styles.iconButton}
+                            aria-label="Share component"
+                            title={shareStatus || "Copy component link"}
+                            onClick={share}
+                            onBlur={() => setShareStatus("")}
+                        >
+                            {shareStatus === "Component link copied" ? (
+                                <Check size={15} aria-hidden="true" />
+                            ) : (
+                                <Share2 size={15} aria-hidden="true" />
+                            )}
+                        </button>
+                        <span className="sr-only" role="status">
+                            {shareStatus}
+                        </span>
+                        <button
+                            type="button"
+                            className={styles.iconButton}
+                            aria-label="Replay"
+                            title="Replay"
+                            disabled={active !== 0}
+                            onClick={() => setReplay((value) => value + 1)}
+                        >
+                            <RotateCcw size={15} aria-hidden="true" />
+                        </button>
+                        <button
+                            type="button"
+                            className={styles.iconButton}
+                            aria-label={
+                                fullscreen ? "Exit fullscreen" : "Fullscreen"
+                            }
+                            title={
+                                fullscreen ? "Exit fullscreen" : "Fullscreen"
+                            }
                             onClick={toggleFullscreen}
                         >
                             {fullscreen ? (
@@ -117,79 +184,139 @@ export function DeleteButtonPreview() {
                             ) : (
                                 <Maximize size={15} aria-hidden="true" />
                             )}
-                            {fullscreen ? "Exit fullscreen" : "Fullscreen"}
                         </button>
                     </div>
-                </div>
-                {fullscreenError && (
-                    <p role="status" className={styles.notice}>
-                        Fullscreen is unavailable in this browser.
-                    </p>
                 )}
-                <div className={styles.canvas} style={{ width: device.width }}>
-                    <DeleteButtonExample key={replay} {...settings} />
-                </div>
-            </div>
-            <fieldset className={styles.customize}>
-                <legend className="sr-only">Customize preview</legend>
-                <div className={styles.toolbar}>
-                    <span>Customize</span>
-                    <button
-                        type="button"
-                        className={styles.control}
-                        onClick={() => setSettings(deleteButtonDefaults)}
-                    >
-                        Reset
-                    </button>
-                </div>
-                <div className={styles.properties}>
-                    <label>
-                        Accent color
-                        <input
-                            type="color"
-                            value={settings.accentColor}
-                            onChange={(event) =>
-                                setSettings({
-                                    ...settings,
-                                    accentColor: event.target.value,
-                                })
-                            }
-                        />
-                    </label>
-                    <label>
-                        Corner radius <output>{settings.borderRadius}px</output>
-                        <input
-                            type="range"
-                            min={0}
-                            max={28}
-                            value={settings.borderRadius}
-                            onChange={(event) =>
-                                setSettings({
-                                    ...settings,
-                                    borderRadius: event.target.valueAsNumber,
-                                })
-                            }
-                        />
-                    </label>
-                    <label>
-                        Success duration{" "}
-                        <output>{settings.successDuration}ms</output>
-                        <input
-                            type="range"
-                            min={500}
-                            max={3000}
-                            step={100}
-                            value={settings.successDuration}
-                            onChange={(event) =>
-                                setSettings({
-                                    ...settings,
-                                    successDuration: event.target.valueAsNumber,
-                                })
-                            }
-                        />
-                    </label>
-                </div>
-            </fieldset>
-        </>
+                tabs={[
+                    {
+                        title: "Preview",
+                        content: (
+                            <>
+                                <div
+                                    className={styles.canvas}
+                                    style={{ width: device.width }}
+                                >
+                                    <DeleteButtonExample
+                                        key={replay}
+                                        {...settings}
+                                    />
+                                </div>
+                                <fieldset className={styles.customize}>
+                                    <legend className="sr-only">
+                                        Customize preview
+                                    </legend>
+                                    <div className={styles.customizeHeader}>
+                                        <span>Customize</span>
+                                        <button
+                                            type="button"
+                                            className={styles.reset}
+                                            onClick={() =>
+                                                setSettings(
+                                                    deleteButtonDefaults,
+                                                )
+                                            }
+                                        >
+                                            Reset
+                                        </button>
+                                    </div>
+                                    <div className={styles.properties}>
+                                        <label>
+                                            Accent color
+                                            <span
+                                                className={styles.colorControl}
+                                            >
+                                                <span
+                                                    className={styles.swatch}
+                                                    style={{
+                                                        backgroundColor:
+                                                            settings.accentColor,
+                                                    }}
+                                                    aria-hidden="true"
+                                                />
+                                                <output>
+                                                    {settings.accentColor.toUpperCase()}
+                                                </output>
+                                                <input
+                                                    type="color"
+                                                    value={settings.accentColor}
+                                                    onChange={(event) =>
+                                                        setSettings({
+                                                            ...settings,
+                                                            accentColor:
+                                                                event.target
+                                                                    .value,
+                                                        })
+                                                    }
+                                                />
+                                            </span>
+                                        </label>
+                                        <label>
+                                            Corner radius{" "}
+                                            <output>
+                                                {settings.borderRadius}px
+                                            </output>
+                                            <input
+                                                type="range"
+                                                min={0}
+                                                max={28}
+                                                value={settings.borderRadius}
+                                                style={
+                                                    {
+                                                        "--range-fill": `${(settings.borderRadius / 28) * 100}%`,
+                                                    } as CSSProperties
+                                                }
+                                                onChange={(event) =>
+                                                    setSettings({
+                                                        ...settings,
+                                                        borderRadius:
+                                                            event.target
+                                                                .valueAsNumber,
+                                                    })
+                                                }
+                                            />
+                                        </label>
+                                        <label>
+                                            Success duration{" "}
+                                            <output>
+                                                {settings.successDuration}ms
+                                            </output>
+                                            <input
+                                                type="range"
+                                                min={500}
+                                                max={3000}
+                                                step={100}
+                                                value={settings.successDuration}
+                                                style={
+                                                    {
+                                                        "--range-fill": `${(settings.successDuration - 500) / 25}%`,
+                                                    } as CSSProperties
+                                                }
+                                                onChange={(event) =>
+                                                    setSettings({
+                                                        ...settings,
+                                                        successDuration:
+                                                            event.target
+                                                                .valueAsNumber,
+                                                    })
+                                                }
+                                            />
+                                        </label>
+                                    </div>
+                                </fieldset>
+                            </>
+                        ),
+                    },
+                    {
+                        title: "Code",
+                        content: <div className={styles.panelBody}>{code}</div>,
+                    },
+                ]}
+            />
+            {fullscreenError && (
+                <p role="status" className={styles.notice}>
+                    Fullscreen is unavailable in this browser.
+                </p>
+            )}
+        </div>
     );
 }
