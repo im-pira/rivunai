@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HighlightedSource } from "./installation/installation-demo";
@@ -93,7 +94,12 @@ export function DeveloperBento({
                         <span className={styles.fileType}>TSX</span>
                         <code>{filename}</code>
                         <a href="https://github.com/im-pira/rivunai">
-                            MIT · View source ↗
+                            MIT · View source
+                            <ArrowUpRight
+                                size={14}
+                                strokeWidth={1.75}
+                                aria-hidden="true"
+                            />
                         </a>
                     </div>
                     <div className={styles.editorCode}>

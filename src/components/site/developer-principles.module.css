@@ -85,6 +85,26 @@
     white-space: nowrap;
 }
 
+.bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.1875rem;
+}
+
+.bar a svg {
+    flex: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .bar a svg {
+        transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .bar a:hover svg {
+        transform: translate(1px, -1px);
+    }
+}
+
 .fileType {
     color: var(--demo-code-symbol);
     font-family: var(--font-geist-mono), monospace;
