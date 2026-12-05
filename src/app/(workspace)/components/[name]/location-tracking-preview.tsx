@@ -2,9 +2,12 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import LocationTrackingExample from "@/examples/location-tracking";
-import { CENTER } from "@/registry/location-tracking/location";
+import {
+    defaultPinColor,
+    mapZoom,
+} from "@/registry/location-tracking/location";
 import { ComponentPreview } from "./component-preview";
-import styles from "./detail.module.css";
+import { AccentPicker } from "./accent-picker";
 
 const replaySteps = [
     { selector: 'button[aria-label="Toggle attachments"]', delay: 100 },
@@ -19,9 +22,8 @@ export function LocationTrackingPreview({
     name: string;
     code: ReactNode;
 }) {
-    const [message, setMessage] = useState("");
-    const [x, setX] = useState(CENTER.x);
-    const [reset, setReset] = useState(0);
+    const [zoom, setZoom] = useState(mapZoom.min);
+    const [pinColor, setPinColor] = useState(defaultPinColor);
 
     return (
         <ComponentPreview
@@ -29,47 +31,41 @@ export function LocationTrackingPreview({
             code={code}
             replaySteps={replaySteps}
             onReset={() => {
-                setMessage("");
-                setX(CENTER.x);
-                setReset((count) => count + 1);
+                setZoom(mapZoom.min);
+                setPinColor(defaultPinColor);
             }}
             customization={
                 <>
                     <label>
-                        Initial message
-                        <input
-                            type="text"
-                            className={styles.customizeInput}
-                            value={message}
-                            maxLength={100}
-                            onChange={(event) => setMessage(event.target.value)}
-                        />
-                    </label>
-                    <label>
-                        Initial map X <output>{x}</output>
+                        Map zoom <output>{zoom}×</output>
                         <input
                             type="range"
-                            min={0}
-                            max={720}
-                            step={10}
-                            value={x}
+                            min={mapZoom.min}
+                            max={mapZoom.max}
+                            step={mapZoom.step}
+                            value={zoom}
                             style={
                                 {
-                                    "--range-fill": `${(x * 100) / 720}%`,
+                                    "--range-fill": `${((zoom - mapZoom.min) / (mapZoom.max - mapZoom.min)) * 100}%`,
                                 } as CSSProperties
                             }
                             onChange={(event) =>
-                                setX(event.target.valueAsNumber)
+                                setZoom(event.target.valueAsNumber)
                             }
                         />
                     </label>
+                    <AccentPicker
+                        label="Location pin color"
+                        value={pinColor}
+                        onChange={setPinColor}
+                    />
                 </>
             }
         >
             <LocationTrackingExample
-                key={`${reset}-${message}-${x}`}
-                initialMessage={message}
-                initialPoint={{ x, y: CENTER.y }}
+                zoom={zoom}
+                onZoomChange={setZoom}
+                pinColor={pinColor}
             />
         </ComponentPreview>
     );

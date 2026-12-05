@@ -14,7 +14,14 @@ import AttachmentMenu from "./attachment-menu";
 import DurationPicker from "./duration-picker";
 import LocationCard from "./location-card";
 import MapPanel from "./map-panel";
-import { CENTER, easeOut, formatTime, spring } from "./location";
+import {
+    CENTER,
+    defaultPinColor,
+    easeOut,
+    formatTime,
+    mapZoom,
+    spring,
+} from "./location";
 import type { Mode, Point, Stage } from "./location";
 
 export type LocationDraft = {
@@ -27,12 +34,18 @@ export type LocationDraft = {
 export type LocationTrackingProps = {
     initialPoint?: Point;
     initialMessage?: string;
+    zoom?: number;
+    pinColor?: string;
+    onZoomChange?: (zoom: number) => void;
     onSend?: (draft: LocationDraft) => void;
 };
 
 export default function LocationTracking({
     initialPoint = CENTER,
     initialMessage = "",
+    zoom,
+    pinColor = defaultPinColor,
+    onZoomChange,
     onSend,
 }: LocationTrackingProps) {
     const [stage, setStage] = useState<Stage>("idle");
@@ -42,6 +55,11 @@ export default function LocationTracking({
     const [expiresAt, setExpiresAt] = useState<number | null>(null);
     const [sent, setSent] = useState<LocationDraft | null>(null);
     const until = expiresAt === null ? "" : formatTime(expiresAt);
+
+    const boundedZoom =
+        zoom === undefined
+            ? undefined
+            : Math.min(mapZoom.max, Math.max(mapZoom.min, zoom));
 
     const reduced = useReducedMotion();
     const picker = stage === "picker";
@@ -87,6 +105,8 @@ export default function LocationTracking({
                                     <LocationCard
                                         mode={sent.mode}
                                         point={sent.point}
+                                        zoom={boundedZoom}
+                                        pinColor={pinColor}
                                         until={
                                             sent.expiresAt === null
                                                 ? ""
@@ -148,6 +168,9 @@ export default function LocationTracking({
                                             <MapPanel
                                                 picker={picker}
                                                 point={point}
+                                                zoom={boundedZoom}
+                                                pinColor={pinColor}
+                                                onZoomChange={onZoomChange}
                                                 onChange={setPoint}
                                                 onExpand={openPicker}
                                                 onClose={
@@ -189,6 +212,8 @@ export default function LocationTracking({
                                 <LocationCard
                                     mode={mode}
                                     point={point}
+                                    zoom={boundedZoom}
+                                    pinColor={pinColor}
                                     until={until}
                                     onRemove={close}
                                     onEdit={

@@ -15,9 +15,11 @@ const swatches = [
 
 export function AccentPicker({
     value,
+    label = "Accent color",
     onChange,
 }: {
     value: string;
+    label?: string;
     onChange: (color: string) => void;
 }) {
     const id = useId();
@@ -32,12 +34,12 @@ export function AccentPicker({
 
     return (
         <div className={styles.accentField}>
-            <span>Accent color</span>
+            <span>{label}</span>
             <button
                 type="button"
                 className={styles.colorControl}
                 popoverTarget={id}
-                aria-label={`Accent color ${value.toUpperCase()}`}
+                aria-label={`${label} ${value.toUpperCase()}`}
                 onClick={() => setError(false)}
             >
                 <span
@@ -54,7 +56,7 @@ export function AccentPicker({
                 popover="auto"
                 className={styles.colorPicker}
                 role="group"
-                aria-label="Accent color picker"
+                aria-label={`${label} picker`}
             >
                 <div className={styles.swatches}>
                     {swatches.map((color) => (

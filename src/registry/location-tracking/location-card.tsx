@@ -9,6 +9,8 @@ import type { Mode, Point } from "./location";
 export default memo(function LocationCard({
     mode,
     point,
+    zoom,
+    pinColor,
     until,
     sent = false,
     onRemove,
@@ -16,6 +18,8 @@ export default memo(function LocationCard({
 }: {
     mode: Mode;
     point: Point;
+    zoom?: number;
+    pinColor: string;
     until: string;
     sent?: boolean;
     onRemove?: () => void;
@@ -41,6 +45,8 @@ export default memo(function LocationCard({
             >
                 <CityMap
                     point={point}
+                    zoom={zoom}
+                    pinColor={pinColor}
                     request={mode === "request"}
                     onClick={onEdit}
                 />

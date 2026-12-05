@@ -4,6 +4,9 @@ export type Mode = "pin" | "request" | "live";
 export type Point = { x: number; y: number };
 
 export const CENTER = { x: 360, y: 220 };
+export const mapZoom = { min: 1, max: 2.5, step: 0.25 };
+export const defaultPinColor = "#3479ed";
+
 export const spring = {
     type: "spring" as const,
     stiffness: 380,

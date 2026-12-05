@@ -3,12 +3,21 @@ import { motion } from "framer-motion";
 import { LocateFixed, Maximize, Minus, Plus, X } from "lucide-react";
 import CityMap from "./city-map";
 import Icon from "./attachment-icon";
-import { CENTER, formatAddress, iconButton, primaryButton } from "./location";
+import {
+    CENTER,
+    formatAddress,
+    iconButton,
+    mapZoom,
+    primaryButton,
+} from "./location";
 import type { Point } from "./location";
 
 export default function MapPanel({
     picker,
     point,
+    zoom: controlledZoom,
+    pinColor,
+    onZoomChange,
     onChange,
     onExpand,
     onClose,
@@ -18,6 +27,9 @@ export default function MapPanel({
 }: {
     picker: boolean;
     point: Point;
+    zoom?: number;
+    pinColor: string;
+    onZoomChange?: (zoom: number) => void;
     onChange: (point: Point) => void;
     onExpand: () => void;
     onClose: () => void;
@@ -25,7 +37,8 @@ export default function MapPanel({
     onLive: () => void;
     onConfirm: () => void;
 }) {
-    const [zoom, setZoom] = useState(1);
+    const [pickerZoom, setPickerZoom] = useState(mapZoom.min);
+    const zoom = controlledZoom ?? (picker ? pickerZoom : mapZoom.min);
     const [progress, setProgress] = useState(0);
     const located = progress === 1;
     const [address, setAddress] = useState(() => formatAddress(point));
@@ -44,16 +57,21 @@ export default function MapPanel({
         return () => window.clearInterval(timer);
     }, [picker]);
 
+    function changeZoom(value: number) {
+        if (controlledZoom === undefined) setPickerZoom(value);
+        onZoomChange?.(value);
+    }
+
     function close() {
         if (picker) {
-            setZoom(1);
+            setPickerZoom(mapZoom.min);
             setProgress(0);
         }
         onClose();
     }
 
     function recenter() {
-        setZoom(1);
+        changeZoom(mapZoom.min);
         onChange({ ...CENTER });
         setAddress(formatAddress(CENTER));
     }
@@ -70,7 +88,8 @@ export default function MapPanel({
                         point={point}
                         scanning={!picker && !located}
                         picker={picker}
-                        zoom={picker ? zoom : 1}
+                        zoom={zoom}
+                        pinColor={pinColor}
                         onChange={onChange}
                         onAddressChange={setAddress}
                         onClick={onExpand}
@@ -106,7 +125,12 @@ export default function MapPanel({
                             <button
                                 className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                                 onClick={() =>
-                                    setZoom((z) => Math.min(2.5, z + 0.25))
+                                    changeZoom(
+                                        Math.min(
+                                            mapZoom.max,
+                                            zoom + mapZoom.step,
+                                        ),
+                                    )
                                 }
                                 aria-label="Zoom in"
                             >
@@ -115,7 +139,12 @@ export default function MapPanel({
                             <button
                                 className={`${iconButton} bg-white/95 shadow-sm @max-[420px]/tracking:size-7`}
                                 onClick={() =>
-                                    setZoom((z) => Math.max(1, z - 0.25))
+                                    changeZoom(
+                                        Math.max(
+                                            mapZoom.min,
+                                            zoom - mapZoom.step,
+                                        ),
+                                    )
                                 }
                                 aria-label="Zoom out"
                             >

@@ -2,7 +2,7 @@ import { memo, useId, useLayoutEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { MapArtwork, MapScan } from "./map-artwork";
-import { CENTER, formatAddress, spring } from "./location";
+import { CENTER, defaultPinColor, formatAddress, spring } from "./location";
 import type { Point } from "./location";
 
 export default memo(function CityMap({
@@ -11,6 +11,7 @@ export default memo(function CityMap({
     picker = false,
     request = false,
     zoom = 1,
+    pinColor = defaultPinColor,
     onChange,
     onAddressChange,
     onClick,
@@ -20,6 +21,7 @@ export default memo(function CityMap({
     picker?: boolean;
     request?: boolean;
     zoom?: number;
+    pinColor?: string;
     onChange?: (point: Point) => void;
     onAddressChange?: (address: string) => void;
     onClick?: () => void;
@@ -188,7 +190,7 @@ export default memo(function CityMap({
                             >
                                 <path
                                     d="M0 0C-5-8-14-16-14-26a14 14 0 0 1 28 0C14-16 5-8 0 0Z"
-                                    fill="#3479ed"
+                                    fill={pinColor}
                                     stroke="white"
                                     strokeWidth="2"
                                 />
@@ -212,7 +214,7 @@ export default memo(function CityMap({
                             cx={point.x}
                             cy={point.y}
                             r="7"
-                            fill="#3479ed"
+                            fill={pinColor}
                             stroke="white"
                             strokeWidth="2.5"
                         />

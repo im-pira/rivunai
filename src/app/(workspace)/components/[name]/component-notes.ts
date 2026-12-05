@@ -1,4 +1,8 @@
-import { CENTER } from "@/registry/location-tracking/location";
+import {
+    CENTER,
+    defaultPinColor,
+    mapZoom,
+} from "@/registry/location-tracking/location";
 import type { LocationTrackingProps } from "@/registry/location-tracking/location-tracking";
 import { heatmapDefaultPalette } from "@/registry/github-heatmap/heatmap-palettes";
 import { heatmapDefaultRadius } from "@/registry/github-heatmap/heatmap-defaults";
@@ -148,6 +152,20 @@ const locationProps = {
         type: "Point",
         defaultValue: `{ x: ${CENTER.x}, y: ${CENTER.y} }`,
         description: "Initial point in the schematic map coordinate space.",
+    },
+    zoom: {
+        type: "number",
+        defaultValue: mapZoom.min,
+        description: "Controlled map magnification, from 1× to 2.5×.",
+    },
+    pinColor: {
+        type: "string",
+        defaultValue: defaultPinColor,
+        description: "Color of the location pin and map marker.",
+    },
+    onZoomChange: {
+        type: "(zoom: number) => void",
+        description: "Receives zoom changes from the map picker controls.",
     },
     onSend: {
         type: "(draft: LocationDraft) => void",
