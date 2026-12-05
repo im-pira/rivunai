@@ -1,0 +1,115 @@
+.select {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-end: 0.625rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.trigger,
+.options button {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr) 0.875rem;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-control);
+    color: var(--foreground);
+    text-align: start;
+    cursor: pointer;
+}
+
+.trigger {
+    anchor-name: --package-manager-trigger;
+    min-width: 6.125rem;
+    border: 1px solid var(--border);
+    background: var(--background);
+}
+
+.trigger svg {
+    color: var(--muted-foreground);
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"],
+.options button:hover,
+.options button:focus-visible {
+    background: var(--surface-raised);
+}
+
+.trigger:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.options {
+    position-anchor: --package-manager-trigger;
+    inset: calc(var(--manager-bottom, 0px) + 0.375rem) auto auto
+        min(var(--manager-left, 0px), calc(100vw - 9rem));
+    width: 8.75rem;
+    max-height: min(12rem, 65dvh);
+    overflow: auto;
+    margin: 0;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: 0 0.625rem 1.25rem rgb(0 0 0 / 40%);
+    transform-origin: top left;
+}
+
+@supports (position-area: bottom) {
+    .options {
+        inset: auto;
+        position-area: bottom span-right;
+        position-try-fallbacks: flip-block, flip-inline;
+        margin-block: 0.375rem;
+    }
+}
+
+.options button {
+    width: 100%;
+}
+
+.options button:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: -1px;
+}
+
+.options button[aria-selected="true"] {
+    color: var(--foreground);
+    font-weight: 550;
+}
+
+.trigger img,
+.options img {
+    object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .options[data-animate] {
+        opacity: 0;
+        transform: scale(0.96);
+        transition:
+            opacity 150ms cubic-bezier(0.23, 1, 0.32, 1),
+            transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+            display 150ms allow-discrete,
+            overlay 150ms allow-discrete;
+    }
+
+    .options[data-animate]:popover-open {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    @starting-style {
+        .options[data-animate]:popover-open {
+            opacity: 0;
+            transform: scale(0.96);
+        }
+    }
+}

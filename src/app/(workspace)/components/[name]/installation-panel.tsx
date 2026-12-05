@@ -3,14 +3,11 @@
 import { useState, useSyncExternalStore } from "react";
 import { CodeBlock } from "./code-block";
 import { DetailTabs } from "./detail-tabs";
+import {
+    PackageManagerSelect,
+    packageManagers,
+} from "./package-manager-select";
 import styles from "./detail.module.css";
-
-const managers = {
-    npm: { run: "npx", add: "npm install" },
-    pnpm: { run: "pnpm dlx", add: "pnpm add" },
-    yarn: { run: "yarn dlx", add: "yarn add" },
-    bun: { run: "bunx", add: "bun add" },
-};
 
 const subscribe = () => () => {};
 const browserOrigin = () => window.location.origin;
@@ -27,25 +24,15 @@ export function InstallationPanel({
     dependencies: string[];
     files: { filename: string; target: string; source: string }[];
 }) {
-    const [manager, setManager] = useState<keyof typeof managers>("pnpm");
+    const [manager, setManager] = useState<(typeof packageManagers)[number]>(
+        packageManagers[1],
+    );
     const origin = useSyncExternalStore(subscribe, browserOrigin, serverOrigin);
     const path = `/r/${name}.json`;
 
     return (
         <div className={styles.installation}>
-            <label className={styles.manager}>
-                Package manager
-                <select
-                    value={manager}
-                    onChange={(event) =>
-                        setManager(event.target.value as keyof typeof managers)
-                    }
-                >
-                    {Object.keys(managers).map((key) => (
-                        <option key={key}>{key}</option>
-                    ))}
-                </select>
-            </label>
+            <PackageManagerSelect value={manager} onChange={setManager} />
             <DetailTabs
                 label="Installation method"
                 tabs={[
@@ -58,8 +45,8 @@ export function InstallationPanel({
                                     shadcn.
                                 </p>
                                 <CodeBlock
-                                    label={manager}
-                                    source={`${managers[manager].run} shadcn@${cli} add ${origin}${path}`}
+                                    label={manager.id}
+                                    source={`${manager.run} shadcn@${cli} add ${origin}${path}`}
                                 />
                             </div>
                         ),
@@ -71,7 +58,7 @@ export function InstallationPanel({
                                 {dependencies.length > 0 && (
                                     <CodeBlock
                                         label="Install dependencies"
-                                        source={`${managers[manager].add} ${dependencies.join(" ")}`}
+                                        source={`${manager.add} ${dependencies.join(" ")}`}
                                     />
                                 )}
                                 <p>
