@@ -575,45 +575,76 @@
     }
 }
 
-.contents a[aria-current="location"] {
+.trackedContents p {
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.trackedContents a[aria-current="location"] {
     color: var(--foreground);
-    font-weight: 550;
+    font-weight: 400;
+}
+
+.contentsRail {
+    display: none;
 }
 
 @media (min-width: 65.0625rem) {
     .contentsBeam {
         position: relative;
-        padding-inline-start: 0.8125rem;
+        padding-inline-start: 1.125rem;
     }
 
-    .contentsBeam::before,
-    .contentsBeam::after {
+    .contentsRail {
         position: absolute;
-        inset-inline-start: 0;
+        inset: 0 auto 0 0;
+        display: block;
+        width: 0.875rem;
+    }
+
+    .contentsRail::before,
+    .contentsRail::after {
+        position: absolute;
+        inset-inline-start: 50%;
+        pointer-events: none;
         content: "";
     }
 
-    .contentsBeam::before {
-        inset-block: 0.875rem;
+    .contentsRail::before {
+        inset-block: 0;
         width: 1px;
-        background: var(--border);
+        background: linear-gradient(
+            transparent,
+            var(--muted-foreground) 25%,
+            var(--border) 80%,
+            transparent
+        );
+        transform: translateX(-50%);
     }
 
-    .contentsBeam::after {
+    .contentsRail::after {
         inset-block-start: 0;
-        width: 3px;
-        height: 0.625rem;
-        border-radius: 1rem;
-        background: var(--foreground);
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: white;
         transform: translate(
-            -1px,
-            calc(var(--contents-indicator, 0.875rem) - 0.3125rem)
+            -50%,
+            calc(var(--contents-indicator, 0.875rem) - 2.5px)
         );
     }
-}
 
-@media (min-width: 65.0625rem) and (prefers-reduced-motion: no-preference) {
-    .contentsBeam::after {
-        transition: transform 175ms cubic-bezier(0.23, 1, 0.32, 1);
+    .contentsRail span {
+        position: absolute;
+        inset: 0;
+        touch-action: none;
+        cursor: grab;
+    }
+
+    .contentsRail span:active {
+        cursor: grabbing;
     }
 }
