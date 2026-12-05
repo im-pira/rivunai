@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { copyComponentDefaults } from "./copy-component-defaults";
@@ -17,6 +17,7 @@ export type CopyComponentProps = {
 };
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+const TRANSITION_SECONDS = 0.24;
 const BREAK_MS = 200;
 
 function useWidth<T extends HTMLElement>() {
@@ -64,7 +65,8 @@ export default function CopyComponent({
     const [phase, setPhase] = useState<Phase>("idle");
     const [confirmationStartsAt, setConfirmationStartsAt] = useState<number>();
     const breakTimer = useRef<number>(undefined);
-    const [measureRef, width] = useWidth<HTMLSpanElement>();
+    const [idleRef, idleWidth] = useWidth<HTMLSpanElement>();
+    const [copiedRef, copiedWidth] = useWidth<HTMLSpanElement>();
     const reduce = useReducedMotion();
 
     useEffect(() => () => window.clearTimeout(breakTimer.current), []);
@@ -98,7 +100,11 @@ export default function CopyComponent({
     };
 
     const done = phase !== "idle";
-    const current = done ? copiedLabel : label;
+    const width = done ? copiedWidth : idleWidth;
+    const transition = {
+        duration: reduce ? 0 : TRANSITION_SECONDS,
+        ease: EASE_OUT,
+    };
     const tint = phase === "linked" ? successColor : undefined;
 
     return (
@@ -107,8 +113,10 @@ export default function CopyComponent({
                 type="button"
                 onClick={handleClick}
                 whileTap={reduce ? undefined : { scale: 0.96 }}
-                animate={{ width: width ?? "auto" }}
-                transition={{ duration: 0.3, ease: EASE_OUT }}
+                initial={false}
+                animate={{ width }}
+                transition={transition}
+                aria-label={done ? copiedLabel : label}
                 style={{
                     borderRadius,
                     color: tint,
@@ -117,41 +125,45 @@ export default function CopyComponent({
                 className="relative inline-flex h-11 max-w-full items-center cursor-pointer overflow-hidden bg-[#1c1c1c] text-[15px] font-medium tracking-tight text-neutral-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.6),0_6px_16px_-4px_rgba(0,0,0,0.5)] outline-none transition-[background-color,color] duration-200 [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.05] before:to-transparent hover:bg-[#262626] focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
             >
                 <span
-                    ref={measureRef}
-                    className="relative flex h-full w-max max-w-[100cqw] items-center gap-2 pl-3.5 pr-4"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-3.5 grid place-items-center"
                 >
                     <ChainIcon broken={phase === "broken"} />
+                </span>
 
-                    <span className="relative min-w-0 overflow-hidden">
-                        <AnimatePresence mode="popLayout" initial={false}>
-                            <motion.span
-                                key={current}
-                                initial={{
-                                    y: "100%",
-                                    opacity: 0,
-                                    filter: "blur(2px)",
-                                }}
-                                animate={{
-                                    y: 0,
-                                    opacity: 1,
-                                    filter: "blur(0px)",
-                                }}
-                                exit={{
-                                    y: "-100%",
-                                    opacity: 0,
-                                    filter: "blur(2px)",
-                                }}
-                                transition={{
-                                    duration: reduce ? 0 : 0.3,
-                                    ease: EASE_OUT,
-                                }}
-                                className="block truncate"
-                                title={current}
-                            >
-                                {current}
-                            </motion.span>
-                        </AnimatePresence>
-                    </span>
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none relative grid h-full w-max max-w-[100cqw] items-center"
+                >
+                    {[
+                        {
+                            ref: idleRef,
+                            text: label,
+                            visible: !done,
+                            offset: -5,
+                        },
+                        {
+                            ref: copiedRef,
+                            text: copiedLabel,
+                            visible: done,
+                            offset: 5,
+                        },
+                    ].map(({ ref, text, visible, offset }, index) => (
+                        <motion.span
+                            key={index}
+                            ref={ref}
+                            initial={false}
+                            animate={{
+                                y: visible || reduce ? 0 : offset,
+                                opacity: visible ? 1 : 0,
+                            }}
+                            transition={transition}
+                            title={text}
+                            className={`col-start-1 row-start-1 w-max max-w-[100cqw] truncate pl-[calc(1.375rem+18px)] pr-4 ${index === 1 ? "absolute left-0" : ""}`}
+                        >
+                            {text}
+                        </motion.span>
+                    ))}
                 </span>
 
                 <span aria-live="polite" className="sr-only">
@@ -167,7 +179,7 @@ export default function CopyComponent({
 }
 
 function ChainIcon({ broken }: { broken: boolean }) {
-    const ease = "ease-[cubic-bezier(.34,1.35,.64,1)]";
+    const ease = "ease-[cubic-bezier(.23,1,.32,1)]";
 
     return (
         <svg
@@ -183,7 +195,7 @@ function ChainIcon({ broken }: { broken: boolean }) {
             className={`shrink-0 overflow-visible transition-transform ${ease} motion-reduce:transition-none ${
                 broken
                     ? "-rotate-[25deg] scale-90 duration-200"
-                    : "rotate-0 scale-100 duration-700"
+                    : "rotate-0 scale-100 duration-[240ms]"
             }`}
         >
             <path
@@ -191,7 +203,7 @@ function ChainIcon({ broken }: { broken: boolean }) {
                 className={`transition-transform ${ease} motion-reduce:transition-none ${
                     broken
                         ? "translate-x-[3px] -translate-y-[3px] duration-200"
-                        : "translate-x-0 translate-y-0 duration-700"
+                        : "translate-x-0 translate-y-0 duration-[240ms]"
                 }`}
             />
             <path
@@ -199,7 +211,7 @@ function ChainIcon({ broken }: { broken: boolean }) {
                 className={`transition-transform ${ease} motion-reduce:transition-none ${
                     broken
                         ? "-translate-x-[3px] translate-y-[3px] duration-200"
-                        : "translate-x-0 translate-y-0 duration-700"
+                        : "translate-x-0 translate-y-0 duration-[240ms]"
                 }`}
             />
         </svg>
