@@ -43,7 +43,7 @@ const questions = [
 ];
 
 export function SiteFaq() {
-    const [open, setOpen] = useState<string | null>(questions[0].id);
+    const [open, setOpen] = useState<string | null>(null);
 
     return (
         <section className={styles.section} aria-labelledby="faq-heading">
