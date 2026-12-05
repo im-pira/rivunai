@@ -59,7 +59,7 @@
     display: grid;
     width: 100%;
     min-height: 2.75rem;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.5625rem;
     padding: 0.375rem 0.75rem;
@@ -76,14 +76,6 @@
 .item h3 button:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: -2px;
-}
-
-.indicator {
-    width: 0.25rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--topic);
-    opacity: 0.52;
 }
 
 .disclosure {
@@ -108,11 +100,6 @@
     transform: rotate(90deg);
 }
 
-button[aria-expanded="true"] .indicator {
-    opacity: 1;
-    transform: scale(1.18);
-}
-
 button[aria-expanded="true"] .disclosure {
     color: var(--topic);
 }
@@ -124,10 +111,6 @@ button[aria-expanded="true"] .disclosure::after {
 @media (hover: hover) and (pointer: fine) {
     .item:not([data-expanded="true"]):hover::before {
         opacity: 0.55;
-    }
-
-    .item h3 button:hover .indicator {
-        opacity: 1;
     }
 }
 
@@ -193,12 +176,6 @@ button[aria-expanded="true"] .disclosure::after {
 
     .item::before {
         transition: opacity 180ms ease;
-    }
-
-    .indicator {
-        transition:
-            opacity 160ms ease,
-            transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
     }
 
     .disclosure {

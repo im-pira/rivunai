@@ -82,10 +82,6 @@ export function SiteFaq() {
                                 >
                                     <span>{question}</span>
                                     <span
-                                        className={styles.indicator}
-                                        aria-hidden="true"
-                                    />
-                                    <span
                                         className={styles.disclosure}
                                         aria-hidden="true"
                                     />
