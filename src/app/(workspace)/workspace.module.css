@@ -258,6 +258,53 @@
     color: var(--foreground);
 }
 
+.favourites {
+    margin-block: 0.75rem 0.5rem;
+}
+
+.favourites h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.favourites p {
+    padding-inline: 0.625rem;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.favourites li {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+}
+
+.favourites li a {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.favourites li button {
+    display: grid;
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    place-items: center;
+    border-radius: 0.375rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+}
+
+.favourites li button:hover {
+    background: var(--surface-raised);
+    color: var(--foreground);
+}
+
 .main {
     min-width: 0;
     padding: clamp(1.5rem, 4vw, 3.75rem) clamp(1rem, 4vw, 3.5rem) 4rem;

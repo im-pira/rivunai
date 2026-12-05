@@ -2,6 +2,7 @@
 
 import {
     Check,
+    CircleAlert,
     Heart,
     Maximize,
     Minimize,
@@ -20,6 +21,8 @@ import {
 } from "react";
 import DeleteButtonExample from "@/examples/delete-button";
 import { deleteButtonDefaults } from "@/registry/delete-button/delete-button-defaults";
+import { setFavourite, useFavourites } from "../favourites";
+import { AccentPicker } from "./accent-picker";
 import { DetailTabs } from "./detail-tabs";
 import styles from "./detail.module.css";
 
@@ -29,7 +32,13 @@ const devices = [
     { name: "Mobile", width: "375px", Icon: Smartphone },
 ] as const;
 
-export function DeleteButtonPreview({ code }: { code: ReactNode }) {
+export function DeleteButtonPreview({
+    name,
+    code,
+}: {
+    name: string;
+    code: ReactNode;
+}) {
     const [device, setDevice] = useState<{ name: string; width: string }>(
         devices[0],
     );
@@ -37,8 +46,10 @@ export function DeleteButtonPreview({ code }: { code: ReactNode }) {
     const [replay, setReplay] = useState(0);
     const [fullscreen, setFullscreen] = useState(false);
     const [fullscreenError, setFullscreenError] = useState(false);
-    const [liked, setLiked] = useState(false);
-    const [shareStatus, setShareStatus] = useState("");
+    const favourite = useFavourites().includes(name);
+    const [shareStatus, setShareStatus] = useState<"copied" | "failed" | null>(
+        null,
+    );
     const stage = useRef<HTMLDivElement>(null);
 
     async function share() {
@@ -46,11 +57,18 @@ export function DeleteButtonPreview({ code }: { code: ReactNode }) {
             await navigator.clipboard.writeText(
                 window.location.origin + window.location.pathname,
             );
-            setShareStatus("Component link copied");
+            setShareStatus("copied");
         } catch {
-            setShareStatus("Could not copy the component link");
+            setShareStatus("failed");
         }
     }
+
+    useEffect(() => {
+        if (!shareStatus) return;
+
+        const timeout = window.setTimeout(() => setShareStatus(null), 2000);
+        return () => window.clearTimeout(timeout);
+    }, [shareStatus]);
 
     useEffect(() => {
         const update = () =>
@@ -128,16 +146,18 @@ export function DeleteButtonPreview({ code }: { code: ReactNode }) {
                         <button
                             type="button"
                             className={styles.iconButton}
-                            aria-label="Like component"
-                            aria-pressed={liked}
+                            aria-label="Favourite component"
+                            aria-pressed={favourite}
                             title={
-                                liked ? "Remove local like" : "Like component"
+                                favourite
+                                    ? "Remove from favourites"
+                                    : "Add to favourites"
                             }
-                            onClick={() => setLiked((value) => !value)}
+                            onClick={() => setFavourite(name, !favourite)}
                         >
                             <Heart
                                 size={15}
-                                fill={liked ? "currentColor" : "none"}
+                                fill={favourite ? "currentColor" : "none"}
                                 aria-hidden="true"
                             />
                         </button>
@@ -145,18 +165,22 @@ export function DeleteButtonPreview({ code }: { code: ReactNode }) {
                             type="button"
                             className={styles.iconButton}
                             aria-label="Share component"
-                            title={shareStatus || "Copy component link"}
+                            title="Copy component link"
                             onClick={share}
-                            onBlur={() => setShareStatus("")}
                         >
-                            {shareStatus === "Component link copied" ? (
+                            {shareStatus === "copied" ? (
                                 <Check size={15} aria-hidden="true" />
+                            ) : shareStatus === "failed" ? (
+                                <CircleAlert size={15} aria-hidden="true" />
                             ) : (
                                 <Share2 size={15} aria-hidden="true" />
                             )}
                         </button>
                         <span className="sr-only" role="status">
-                            {shareStatus}
+                            {shareStatus === "copied" &&
+                                "Component link copied"}
+                            {shareStatus === "failed" &&
+                                "Could not copy the component link"}
                         </span>
                         <button
                             type="button"
@@ -220,36 +244,15 @@ export function DeleteButtonPreview({ code }: { code: ReactNode }) {
                                         </button>
                                     </div>
                                     <div className={styles.properties}>
-                                        <label>
-                                            Accent color
-                                            <span
-                                                className={styles.colorControl}
-                                            >
-                                                <span
-                                                    className={styles.swatch}
-                                                    style={{
-                                                        backgroundColor:
-                                                            settings.accentColor,
-                                                    }}
-                                                    aria-hidden="true"
-                                                />
-                                                <output>
-                                                    {settings.accentColor.toUpperCase()}
-                                                </output>
-                                                <input
-                                                    type="color"
-                                                    value={settings.accentColor}
-                                                    onChange={(event) =>
-                                                        setSettings({
-                                                            ...settings,
-                                                            accentColor:
-                                                                event.target
-                                                                    .value,
-                                                        })
-                                                    }
-                                                />
-                                            </span>
-                                        </label>
+                                        <AccentPicker
+                                            value={settings.accentColor}
+                                            onChange={(accentColor) =>
+                                                setSettings({
+                                                    ...settings,
+                                                    accentColor,
+                                                })
+                                            }
+                                        />
                                         <label>
                                             Corner radius{" "}
                                             <output>

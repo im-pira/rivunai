@@ -124,7 +124,7 @@ export default async function ComponentPage({ params }: Props) {
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
                 {name === "delete-button" ? (
-                    <DeleteButtonPreview code={sourceBlocks} />
+                    <DeleteButtonPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

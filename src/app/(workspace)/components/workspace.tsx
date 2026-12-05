@@ -2,6 +2,7 @@ import { ChevronRight, Folder, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
+import { FavouriteComponents } from "./favourite-components";
 import { SectionContents } from "./section-contents";
 import styles from "../workspace.module.css";
 
@@ -33,6 +34,7 @@ export function Workspace({
                         <span>All Components</span>
                         <span className={styles.count}>{items.length}</span>
                     </Link>
+                    <FavouriteComponents items={items} current={current} />
                     {groupComponents(items).map(([category, entries]) => (
                         <details key={category} open>
                             <summary className={styles.category}>
