@@ -89,7 +89,7 @@ export default function Keyboard({
             <div className="grid min-h-full w-full min-w-0 place-items-center bg-white [container:keyboard/inline-size]">
                 <div
                     data-keyboard-deck
-                    className="w-max scale-[0.85] origin-center space-y-2 rounded-[30px] bg-[#e7e7e7] p-[17px] shadow-[0_10px_18px_#0002]"
+                    className="w-max space-y-2 rounded-[30px] bg-[#e7e7e7] p-[17px] shadow-[0_10px_18px_#0002]"
                 >
                     <div data-keyboard-row className="flex gap-2">
                         <Key

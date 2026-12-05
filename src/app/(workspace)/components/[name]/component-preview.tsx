@@ -13,10 +13,8 @@ import {
 import { useEffect, useRef, useState, Fragment, type ReactNode } from "react";
 import { DetailTabs } from "./detail-tabs";
 import { FavouriteButton } from "./favourite-button";
-import { MobileViewport } from "./mobile-viewport";
+import { PreviewViewport } from "./preview-viewport";
 import styles from "./detail.module.css";
-
-const mobileWidths = [320, 375, 390, 430];
 
 export function ComponentPreview({
     name,
@@ -34,7 +32,6 @@ export function ComponentPreview({
     children: ReactNode;
 }) {
     const [mobile, setMobile] = useState(false);
-    const [mobileWidth, setMobileWidth] = useState(375);
     const [replay, setReplay] = useState(0);
     const [expanded, setExpanded] = useState(false);
     const [shareStatus, setShareStatus] = useState<"copied" | "failed" | null>(
@@ -230,46 +227,12 @@ export function ComponentPreview({
                         title: "Preview",
                         content: (
                             <>
-                                {mobile ? (
-                                    <>
-                                        <label className={styles.mobileWidth}>
-                                            Viewport
-                                            <select
-                                                value={mobileWidth}
-                                                onChange={(event) =>
-                                                    setMobileWidth(
-                                                        Number(
-                                                            event.target.value,
-                                                        ),
-                                                    )
-                                                }
-                                            >
-                                                {mobileWidths.map((width) => (
-                                                    <option
-                                                        key={width}
-                                                        value={width}
-                                                    >
-                                                        {width} px
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        </label>
-                                        <MobileViewport
-                                            width={mobileWidth}
-                                            canvas={canvas}
-                                        >
-                                            <Fragment key={replay}>
-                                                {children}
-                                            </Fragment>
-                                        </MobileViewport>
-                                    </>
-                                ) : (
-                                    <div className={styles.canvas} ref={canvas}>
-                                        <Fragment key={replay}>
-                                            {children}
-                                        </Fragment>
-                                    </div>
-                                )}
+                                <PreviewViewport
+                                    mobile={mobile}
+                                    canvas={canvas}
+                                >
+                                    <Fragment key={replay}>{children}</Fragment>
+                                </PreviewViewport>
                                 <fieldset className={styles.customize}>
                                     <legend className="sr-only">
                                         Customize preview
