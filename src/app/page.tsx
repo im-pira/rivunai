@@ -13,6 +13,7 @@ import navbarStyles from "@/components/site/site-navbar.module.css";
 export default function Home() {
     return (
         <div
+            data-route-fade
             className={`${navbarStyles.layout} flex min-h-svh flex-col [--landing-section-gap:clamp(2.5rem,5vw,4rem)]`}
         >
             <AnnouncementBar>

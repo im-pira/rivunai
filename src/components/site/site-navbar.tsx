@@ -55,6 +55,7 @@ export function SiteNavbar() {
                             <li>
                                 <Link
                                     href="/components"
+                                    prefetch={true}
                                     className="inline-flex min-h-10 items-center"
                                 >
                                     Components

@@ -10,10 +10,11 @@ export default function ComponentsLayout({
     children: ReactNode;
 }) {
     return (
-        <div className={styles.workspace}>
+        <div className={styles.workspace} data-route-fade>
             <header className={styles.header}>
                 <Link
                     href="/"
+                    prefetch={true}
                     className={styles.brand}
                     aria-label="Rivunai home"
                 >
@@ -21,7 +22,7 @@ export default function ComponentsLayout({
                     <span>Rivunai</span>
                 </Link>
                 <span className={styles.headerSection}>Components</span>
-                <Link href="/" className={styles.home}>
+                <Link href="/" prefetch={true} className={styles.home}>
                     <ChevronLeft size={14} aria-hidden="true" />
                     Home
                 </Link>
