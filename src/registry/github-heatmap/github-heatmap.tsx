@@ -1,13 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Palette } from "lucide-react";
+import {
+    heatmapDefaultPalette,
+    heatmapPaletteNames,
+    heatmapPalettes,
+} from "./heatmap-palettes";
+
 import { heatmapDefaultRadius } from "./heatmap-defaults";
 
-const colors = ["#1c222b", "#154133", "#236a45", "#328953", "#5abd73"];
 const monthFormat = new Intl.DateTimeFormat("en", {
     month: "short",
     timeZone: "UTC",
 });
+const weeksPerBand = 27;
+const daysPerBand = weeksPerBand * 7;
 
 export type HeatmapDataset = {
     label: string;
@@ -19,22 +27,24 @@ export type HeatmapDataset = {
 export type GithubHeatmapProps = {
     datasets: readonly HeatmapDataset[];
     cellRadius?: number;
+    defaultPalette?: keyof typeof heatmapPalettes;
 };
 
 function calendar(year: number, counts: Readonly<Record<string, number>>) {
-    const start = Date.UTC(year, 0, 1);
+    const start = new Date(Date.UTC(year, 0, 1));
     const day = 86_400_000;
-    const length = (Date.UTC(year + 1, 0, 1) - start) / day;
-    const leading = new Date(start).getUTCDay();
+    const length = (Date.UTC(year + 1, 0, 1) - start.getTime()) / day;
+    const leading = start.getUTCDay();
 
     return Array.from(
         { length: Math.ceil((leading + length) / 7) * 7 },
         (_, index) => {
             const ordinal = index - leading;
             if (ordinal < 0 || ordinal >= length) return null;
-            const date = new Date(start + ordinal * day);
-            const key = date.toISOString().slice(0, 10);
-            return { date, count: counts[key] ?? 0 };
+            const date = new Date(start.getTime() + ordinal * day)
+                .toISOString()
+                .slice(0, 10);
+            return { date, count: counts[date] ?? 0 };
         },
     );
 }
@@ -42,9 +52,13 @@ function calendar(year: number, counts: Readonly<Record<string, number>>) {
 export default function GithubHeatmap({
     datasets,
     cellRadius = heatmapDefaultRadius,
+    defaultPalette = heatmapDefaultPalette,
 }: GithubHeatmapProps) {
     const [tab, setTab] = useState(0);
     const [year, setYear] = useState<number>();
+    const [color, setColor] = useState(defaultPalette);
+    const [showPalette, setShowPalette] = useState(false);
+
     const dataset = datasets[tab] ?? datasets[0];
     const years = Object.keys(dataset?.years ?? {})
         .map(Number)
@@ -52,68 +66,26 @@ export default function GithubHeatmap({
     const selectedYear =
         year !== undefined && years.includes(year) ? year : years[0];
     const counts = dataset?.years[selectedYear];
-
-    const layoutRef = useRef<HTMLDivElement>(null);
-    const hasActivity = Boolean(dataset && counts);
-
+    const colors = heatmapPalettes[color];
+    const hasActivity = Boolean(counts);
+    const paletteRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
-        const layout = layoutRef.current;
-        const view = layout?.ownerDocument.defaultView;
-        if (!layout || !view) return;
-
-        const reducedMotion = view.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-        );
-        const animations = new Map<Element, Animation>();
-        let previousDirection = view.getComputedStyle(layout).flexDirection;
-        let previousBounds = new Map<Element, DOMRect>();
-
-        const observer = new ResizeObserver(() => {
-            const direction = view.getComputedStyle(layout).flexDirection;
-            const elements = layout.querySelectorAll(
-                "figure, [data-heatmap-year]",
-            );
-            const bounds = new Map<Element, DOMRect>();
-
-            for (const element of elements) {
-                const previous = previousBounds.get(element);
-                if (direction !== previousDirection) {
-                    animations.get(element)?.cancel();
-                    animations.delete(element);
-                }
-                const current = element.getBoundingClientRect();
-                bounds.set(element, current);
-                if (
-                    !previous ||
-                    direction === previousDirection ||
-                    reducedMotion.matches
-                )
-                    continue;
-
-                // Follow the responsive reflow without remounting the graph or year controls.
-                const animation = element.animate(
-                    [
-                        {
-                            transformOrigin: "top left",
-                            transform: `translate(${previous.left - current.left}px, ${previous.top - current.top}px) scale(${previous.width / current.width}, ${previous.height / current.height})`,
-                        },
-                        { transformOrigin: "top left", transform: "none" },
-                    ],
-                    { duration: 150, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-                );
-                animations.set(element, animation);
+        const handleClickOutside = (e: MouseEvent) => {
+            if (
+                paletteRef.current &&
+                !paletteRef.current.contains(e.target as Node)
+            ) {
+                setShowPalette(false);
             }
-
-            previousDirection = direction;
-            previousBounds = bounds;
-        });
-
-        observer.observe(layout);
-        return () => {
-            observer.disconnect();
-            for (const animation of animations.values()) animation.cancel();
         };
+
+        const owner = paletteRef.current?.ownerDocument;
+        owner?.addEventListener("mousedown", handleClickOutside);
+        return () =>
+            owner?.removeEventListener("mousedown", handleClickOutside);
     }, [hasActivity]);
+    const data = counts ? calendar(selectedYear, counts) : [];
+    const total = data.reduce((sum, entry) => sum + (entry?.count ?? 0), 0);
 
     if (!dataset || !counts) {
         return (
@@ -123,161 +95,226 @@ export default function GithubHeatmap({
         );
     }
 
-    const days = calendar(selectedYear, counts);
-    const total = days.reduce((sum, entry) => sum + (entry?.count ?? 0), 0);
-    const columns = `repeat(${days.length / 7}, minmax(0, 1fr))`;
-    const squareStyle = {
-        "--heatmap-radius": `${Math.max(0, cellRadius)}px`,
-    } as CSSProperties;
-
     return (
-        <section className="@container/heatmap grid min-h-full w-full min-w-0 place-items-center bg-[#0c1016] px-[clamp(0.625rem,3vi,1.5rem)] py-5 text-[#dce2e9]">
-            <div className="w-full min-w-0 max-w-[52rem]">
-                <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-2">
-                    <h2 className="text-sm font-medium">
-                        {total.toLocaleString("en-US")} {dataset.unit} in{" "}
-                        {selectedYear}
-                    </h2>
-                    {dataset.href ? (
-                        <a
-                            href={dataset.href}
-                            className="text-xs text-[#9da7b4] hover:underline"
-                        >
-                            {dataset.label}
-                        </a>
-                    ) : (
-                        <span className="text-[11px] text-[#9da7b4]">
-                            {dataset.label}
-                        </span>
-                    )}
-                </div>
-                {datasets.length > 1 && (
-                    <div className="mb-2 flex flex-wrap gap-1">
-                        {datasets.map(({ label }, index) => (
-                            <button
-                                key={index}
-                                type="button"
-                                aria-pressed={tab === index}
-                                onClick={() => {
-                                    setTab(index);
-                                    setYear(undefined);
+        <section className="@container/heatmap flex min-h-full w-full min-w-0 items-center justify-center bg-[#050505] px-[clamp(0.75rem,3vw,1.5rem)] text-white">
+            <div className="w-full min-w-0 max-w-[920px] py-[clamp(1rem,calc((100dvh_-_19rem)/2),4rem)] @max-[660px]/heatmap:py-2 @max-[660px]/heatmap:[@media(max-height:360px)]:py-1">
+                <div className="mb-5 flex flex-wrap items-end justify-between gap-2 @max-[660px]/heatmap:mb-2 @max-[660px]/heatmap:[@media(max-height:360px)]:mb-1">
+                    <div>
+                        <p className="text-[11px] font-medium tracking-[.3em] text-zinc-600">
+                            GITHUB {dataset.unit.toUpperCase()}
+                        </p>
+
+                        <p className="mt-2 @max-[660px]/heatmap:mt-0.5 text-xs text-zinc-500">
+                            {dataset.href?.replace(/^https:\/\//, "") ??
+                                "Sample activity"}
+                        </p>
+
+                        <div className="relative mt-4 @max-[660px]/heatmap:mt-2 @max-[660px]/heatmap:[@media(max-height:360px)]:mt-1 inline-flex rounded-lg border border-white/[.06] bg-white/[.02] p-0.5">
+                            <div
+                                aria-hidden="true"
+                                className="absolute inset-y-0.5 left-0.5 rounded-md bg-white/[.08] transition-transform duration-300 motion-reduce:transition-none"
+                                style={{
+                                    width: `calc((100% - 4px) / ${datasets.length})`,
+                                    transform: `translateX(${tab * 100}%)`,
                                 }}
-                                className="rounded-md px-2 py-1 text-xs text-[#9da7b4] hover:bg-[#202938] aria-pressed:bg-[#203951] aria-pressed:text-white"
-                            >
-                                {label}
-                            </button>
-                        ))}
+                            />
+                            {datasets.map(({ label, href }, index) => (
+                                <button
+                                    type="button"
+                                    key={href ?? label}
+                                    aria-pressed={tab === index}
+                                    onClick={() => {
+                                        setTab(index);
+                                        setYear(undefined);
+                                    }}
+                                    className={`relative z-10 min-w-16 px-3 py-1 text-[11px] font-medium transition-colors ${
+                                        tab === index
+                                            ? "text-zinc-200"
+                                            : "text-zinc-600"
+                                    }`}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
                     </div>
-                )}
-                <div
-                    ref={layoutRef}
-                    className="flex min-w-0 gap-3 @max-[560px]/heatmap:flex-col-reverse @max-[560px]/heatmap:gap-2"
-                >
-                    <figure className="min-w-0 flex-1 rounded-lg border border-[#29323d] px-3 py-2 @max-[560px]/heatmap:px-2">
-                        <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 @max-[560px]/heatmap:gap-x-1.5">
-                            <div />
-                            <div
-                                className="grid min-h-4 text-[9px] text-[#b0b9c5]"
-                                style={{ gridTemplateColumns: columns }}
-                                aria-hidden="true"
+
+                    <div className="flex items-center gap-3">
+                        <div
+                            ref={paletteRef}
+                            className="relative flex items-center"
+                        >
+                            <button
+                                type="button"
+                                aria-expanded={showPalette}
+                                onClick={() => setShowPalette((v) => !v)}
+                                className={`flex h-7 w-7 items-center justify-center rounded-md border transition ${
+                                    showPalette
+                                        ? "border-white/15 bg-white/[.07] text-zinc-300"
+                                        : "border-white/[.06] text-zinc-600 hover:bg-white/[.04] hover:text-zinc-400"
+                                }`}
+                                aria-label="Change heatmap color"
                             >
-                                {days.map(
-                                    (entry, index) =>
-                                        entry?.date.getUTCDate() === 1 && (
-                                            <span
-                                                key={entry.date.toISOString()}
-                                                style={{
-                                                    gridColumn:
-                                                        Math.floor(index / 7) +
-                                                        1,
-                                                }}
-                                                className={
-                                                    entry.date.getUTCMonth() % 2
-                                                        ? "@max-[560px]/heatmap:hidden"
-                                                        : undefined
-                                                }
-                                            >
-                                                {monthFormat.format(entry.date)}
-                                            </span>
-                                        ),
-                                )}
-                            </div>
-                            <div
-                                className="grid grid-rows-7 items-center text-[8px] text-[#b0b9c5]"
-                                aria-hidden="true"
-                            >
-                                <span className="row-start-2">Mon</span>
-                                <span className="row-start-4">Wed</span>
-                                <span className="row-start-6">Fri</span>
-                            </div>
-                            <div
-                                className="grid grid-flow-col grid-rows-7 gap-[clamp(1px,0.35cqw,3px)]"
-                                style={{ gridTemplateColumns: columns }}
-                                aria-label={`Daily ${dataset.unit} in ${selectedYear}`}
-                                role="group"
-                            >
-                                {days.map((entry, index) => {
-                                    if (!entry)
-                                        return (
-                                            <span
-                                                key={index}
-                                                className="aspect-square"
-                                                aria-hidden="true"
-                                            />
-                                        );
-                                    const { count, date } = entry;
-                                    const level =
-                                        count === 0
-                                            ? 0
-                                            : count < 3
-                                              ? 1
-                                              : count < 6
-                                                ? 2
-                                                : count < 10
-                                                  ? 3
-                                                  : 4;
-                                    const label = `${date.toISOString().slice(0, 10)} · ${count} ${dataset.unit}`;
-                                    return (
-                                        <span
-                                            key={index}
-                                            role="img"
-                                            aria-label={label}
-                                            title={label}
-                                            data-heatmap-day
-                                            className="aspect-square min-w-0 rounded-[min(var(--heatmap-radius),50%)]"
+                                <Palette size={13} />
+                            </button>
+
+                            {showPalette && (
+                                <div className="absolute right-9 z-20 flex items-center gap-1.5 @max-[660px]/heatmap:right-0 @max-[660px]/heatmap:top-full @max-[660px]/heatmap:mt-1 rounded-lg border border-white/[.08] bg-[#0b0b0b] px-2 py-1.5 shadow-xl">
+                                    {heatmapPaletteNames.map((option) => (
+                                        <button
+                                            key={option}
+                                            type="button"
+                                            onClick={() => setColor(option)}
+                                            aria-pressed={color === option}
+                                            aria-label={option}
+                                            title={option}
+                                            className={`h-3 w-3 rounded-full transition hover:scale-125 ${
+                                                color === option
+                                                    ? "ring-1 ring-white/80 ring-offset-1 ring-offset-[#0b0b0b]"
+                                                    : "opacity-70 hover:opacity-100"
+                                            }`}
                                             style={{
-                                                ...squareStyle,
-                                                background: colors[level],
+                                                backgroundColor:
+                                                    heatmapPalettes[option][4],
                                             }}
                                         />
-                                    );
-                                })}
-                            </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
-                        <figcaption className="mt-2 flex items-center justify-end gap-1 text-[10px] text-[#b0b9c5]">
-                            Less
-                            {colors.map((background) => (
-                                <span
-                                    key={background}
-                                    aria-hidden="true"
-                                    className="size-2.5 rounded-[min(var(--heatmap-radius),50%)]"
-                                    style={{ ...squareStyle, background }}
-                                />
+
+                        {dataset.href && (
+                            <a
+                                href={dataset.href}
+                                className="text-[10px] tracking-[.25em] text-zinc-500"
+                            >
+                                VIEW GITHUB ↗
+                            </a>
+                        )}
+                    </div>
+                </div>
+
+                <div className="flex gap-4 @max-[660px]/heatmap:flex-col @max-[660px]/heatmap:gap-2 @max-[660px]/heatmap:[@media(max-height:360px)]:gap-1">
+                    <figure className="min-w-0 flex-1 rounded-2xl border border-white/[.06] bg-[#090909] p-4 shadow-[0_20px_80px_rgba(0,0,0,.55)] @max-[660px]/heatmap:p-2 @max-[660px]/heatmap:[@media(max-height:360px)]:p-1.5">
+                        <div className="grid grid-cols-2 gap-x-[3px] @max-[520px]/heatmap:mx-auto @max-[520px]/heatmap:max-w-[20rem] @max-[520px]/heatmap:[@media(max-height:360px)]:max-w-[14rem] @max-[520px]/heatmap:grid-cols-1 @max-[520px]/heatmap:gap-y-1.5">
+                            {[
+                                data.slice(0, daysPerBand),
+                                data.slice(daysPerBand),
+                            ].map((band, index) => (
+                                <div key={index} className="min-w-0">
+                                    <div
+                                        aria-hidden="true"
+                                        className="mb-3 grid grid-cols-[repeat(27,minmax(0,1fr))] gap-[3px] text-[10px]/[15px] text-zinc-400 @max-[520px]/heatmap:gap-[2px] @max-[660px]/heatmap:mb-0.5"
+                                    >
+                                        {band.map((entry, day) =>
+                                            entry?.date.endsWith("-01") ? (
+                                                <span
+                                                    key={entry.date}
+                                                    style={{
+                                                        gridColumn:
+                                                            Math.floor(
+                                                                day / 7,
+                                                            ) + 1,
+                                                        justifySelf:
+                                                            day >=
+                                                            daysPerBand - 7
+                                                                ? "end"
+                                                                : undefined,
+                                                    }}
+                                                >
+                                                    {monthFormat.format(
+                                                        new Date(entry.date),
+                                                    )}
+                                                </span>
+                                            ) : null,
+                                        )}
+                                    </div>
+                                    <div
+                                        role="group"
+                                        aria-label={
+                                            index === 0
+                                                ? "First weeks of the year"
+                                                : "Remaining weeks of the year"
+                                        }
+                                        className="grid grid-flow-col grid-rows-7 grid-cols-[repeat(27,minmax(0,1fr))] gap-[3px] @max-[520px]/heatmap:gap-[2px] @max-[520px]/heatmap:[@media(max-height:360px)]:gap-px"
+                                    >
+                                        {band.map((entry, day) => {
+                                            if (!entry)
+                                                return (
+                                                    <span
+                                                        key={day}
+                                                        aria-hidden="true"
+                                                        className="aspect-square"
+                                                    />
+                                                );
+                                            const { count, date } = entry;
+                                            const level =
+                                                count === 0
+                                                    ? 0
+                                                    : count < 3
+                                                      ? 1
+                                                      : count < 6
+                                                        ? 2
+                                                        : count < 10
+                                                          ? 3
+                                                          : 4;
+                                            const label = `${date} · ${count} ${dataset.unit}`;
+                                            return (
+                                                <span
+                                                    key={date}
+                                                    role="img"
+                                                    aria-label={label}
+                                                    title={label}
+                                                    data-heatmap-day
+                                                    className="aspect-square min-w-0 cursor-pointer transition-colors duration-300"
+                                                    style={{
+                                                        borderRadius: `min(${Math.max(0, cellRadius)}px, 50%)`,
+                                                        backgroundColor:
+                                                            colors[level],
+                                                    }}
+                                                />
+                                            );
+                                        })}
+                                    </div>
+                                </div>
                             ))}
-                            More
+                        </div>
+                        <figcaption className="mt-3 @max-[660px]/heatmap:mt-1.5 flex flex-wrap items-center justify-between gap-x-2 text-[10px] text-zinc-400">
+                            <span>
+                                {total} {dataset.unit} in {selectedYear}
+                            </span>
+
+                            <div className="flex items-center gap-1">
+                                <span className="mr-1">Less</span>
+
+                                {colors.map((shade, i) => (
+                                    <span
+                                        key={i}
+                                        className="h-3 w-3 rounded-[2px]"
+                                        style={{ backgroundColor: shade }}
+                                    />
+                                ))}
+
+                                <span className="ml-1">More</span>
+                            </div>
                         </figcaption>
                     </figure>
-                    <div className="flex shrink-0 flex-col gap-1 @max-[560px]/heatmap:flex-row @max-[560px]/heatmap:flex-wrap">
-                        {years.map((value) => (
+
+                    <div className="flex w-20 flex-col gap-2 @max-[660px]/heatmap:w-auto @max-[660px]/heatmap:flex-row @max-[660px]/heatmap:flex-wrap">
+                        {years.map((x) => (
                             <button
-                                key={value}
+                                key={x}
                                 type="button"
                                 data-heatmap-year
-                                aria-pressed={value === selectedYear}
-                                onClick={() => setYear(value)}
-                                className="rounded-md px-3 py-1.5 text-xs text-[#a5afbb] hover:bg-[#202938] aria-pressed:bg-[#203951] aria-pressed:text-white"
+                                aria-pressed={selectedYear === x}
+                                onClick={() => setYear(x)}
+                                className={`h-9 rounded-lg border text-[11px] transition @max-[660px]/heatmap:h-7 @max-[660px]/heatmap:[@media(max-height:360px)]:h-6 @max-[660px]/heatmap:min-w-14 ${
+                                    selectedYear === x
+                                        ? "border-zinc-600 bg-zinc-800/80 text-zinc-200"
+                                        : "border-white/[.05] bg-[#080808] text-zinc-700 hover:text-zinc-500"
+                                }`}
                             >
-                                {value}
+                                {x}
                             </button>
                         ))}
                     </div>
