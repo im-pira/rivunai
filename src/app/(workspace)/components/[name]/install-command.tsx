@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import styles from "../workspace.module.css";
+import styles from "../../workspace.module.css";
 
 const subscribe = () => () => {};
 const browserOrigin = () => window.location.origin;

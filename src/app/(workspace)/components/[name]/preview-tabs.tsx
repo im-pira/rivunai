@@ -3,7 +3,7 @@
 import { Code2, Eye } from "lucide-react";
 import { useState } from "react";
 import { ComponentExample } from "../component-example";
-import styles from "../workspace.module.css";
+import styles from "../../workspace.module.css";
 
 const tabs = [
     { id: "preview", title: "Preview", Icon: Eye },

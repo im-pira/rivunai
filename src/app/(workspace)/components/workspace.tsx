@@ -2,16 +2,18 @@ import { ChevronRight, Folder, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
-import styles from "./workspace.module.css";
+import styles from "../workspace.module.css";
 
 export function Workspace({
     items,
     current,
+    gallery = false,
     sections,
     children,
 }: {
     items: CatalogItem[];
     current?: string;
+    gallery?: boolean;
     sections: { id: string; title: string }[];
     children: ReactNode;
 }) {
@@ -21,7 +23,7 @@ export function Workspace({
                 <nav aria-label="Component library">
                     <Link
                         href="/components"
-                        aria-current={current ? undefined : "page"}
+                        aria-current={gallery ? "page" : undefined}
                         className={styles.sideLink}
                     >
                         <LayoutGrid size={15} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import type registry from "../../../registry.json";
+import type registry from "../../../../registry.json";
 
 export type CatalogItem = (typeof registry.items)[number];
 
@@ -21,4 +21,19 @@ export function groupComponents(items: CatalogItem[]) {
     }
 
     return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
+}
+
+export function searchComponents(items: CatalogItem[], query: string) {
+    const terms = query.trim().toLowerCase().split(/\s+/);
+    return items.filter((item) => {
+        const searchable = [
+            item.name,
+            item.title,
+            item.description,
+            ...item.categories,
+        ]
+            .join(" ")
+            .toLowerCase();
+        return terms.every((term) => searchable.includes(term));
+    });
 }

@@ -4,11 +4,11 @@ import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import config from "../../../../components.json";
-import project from "../../../../package.json";
-import registry from "../../../../registry.json";
+import config from "../../../../../components.json";
+import project from "../../../../../package.json";
+import registry from "../../../../../registry.json";
 import { Workspace } from "../workspace";
-import styles from "../workspace.module.css";
+import styles from "../../workspace.module.css";
 import { InstallCommand } from "./install-command";
 import { PreviewTabs } from "./preview-tabs";
 

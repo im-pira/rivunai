@@ -3,28 +3,24 @@
 import { ArrowUpRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
+import {
+    categoryTitle,
+    groupComponents,
+    searchComponents,
+    type CatalogItem,
+} from "./catalog";
 import { ComponentExample } from "./component-example";
 import { Workspace } from "./workspace";
-import styles from "./workspace.module.css";
+import styles from "../workspace.module.css";
 
 export function Gallery({ items }: { items: CatalogItem[] }) {
     const [query, setQuery] = useState("");
-    const search = query.trim().toLowerCase();
-    const matches = items.filter((item) =>
-        search
-            .split(/\s+/)
-            .every((word) =>
-                [item.name, item.title, item.description, ...item.categories]
-                    .join(" ")
-                    .toLowerCase()
-                    .includes(word),
-            ),
-    );
+    const matches = searchComponents(items, query);
     const groups = groupComponents(matches);
 
     return (
         <Workspace
+            gallery
             items={items}
             sections={groups.map(([category]) => ({
                 id: `category-${category}`,
