@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useState } from "react";
 import {
     AnimatePresence,
@@ -15,18 +17,31 @@ import MapPanel from "./map-panel";
 import { CENTER, easeOut, formatTime, spring } from "./location";
 import type { Mode, Point, Stage } from "./location";
 
-export default function LocationTracking() {
+export type LocationDraft = {
+    mode: Mode | null;
+    point: Point;
+    expiresAt: number | null;
+    message: string;
+};
+
+export type LocationTrackingProps = {
+    initialPoint?: Point;
+    initialMessage?: string;
+    onSend?: (draft: LocationDraft) => void;
+};
+
+export default function LocationTracking({
+    initialPoint = CENTER,
+    initialMessage = "",
+    onSend,
+}: LocationTrackingProps) {
     const [stage, setStage] = useState<Stage>("idle");
     const [mode, setMode] = useState<Mode>("pin");
-    const [point, setPoint] = useState<Point>(CENTER);
-    const [message, setMessage] = useState("");
-    const [until, setUntil] = useState("");
-    const [sent, setSent] = useState<{
-        mode: Mode | null;
-        point: Point;
-        until: string;
-        message: string;
-    } | null>(null);
+    const [point, setPoint] = useState<Point>(initialPoint);
+    const [message, setMessage] = useState(initialMessage);
+    const [expiresAt, setExpiresAt] = useState<number | null>(null);
+    const [sent, setSent] = useState<LocationDraft | null>(null);
+    const until = expiresAt === null ? "" : formatTime(expiresAt);
 
     const reduced = useReducedMotion();
     const picker = stage === "picker";
@@ -45,12 +60,14 @@ export default function LocationTracking() {
 
     function send() {
         if (!canSend) return;
-        setSent({
+        const draft = {
             mode: attached ? mode : null,
             point,
-            until,
+            expiresAt: attached && mode === "live" ? expiresAt : null,
             message: message.trim(),
-        });
+        };
+        setSent(draft);
+        onSend?.(draft);
         setStage("idle");
         setMessage("");
     }
@@ -70,7 +87,11 @@ export default function LocationTracking() {
                                     <LocationCard
                                         mode={sent.mode}
                                         point={sent.point}
-                                        until={sent.until}
+                                        until={
+                                            sent.expiresAt === null
+                                                ? ""
+                                                : formatTime(sent.expiresAt)
+                                        }
                                         sent
                                     />
                                 )}
@@ -118,7 +139,7 @@ export default function LocationTracking() {
                                         {stage === "menu" && (
                                             <AttachmentMenu
                                                 onLocation={() => {
-                                                    setPoint(CENTER);
+                                                    setPoint(initialPoint);
                                                     setStage("location");
                                                 }}
                                             />
@@ -152,11 +173,9 @@ export default function LocationTracking() {
                                                     setStage("location")
                                                 }
                                                 onConfirm={(minutes) => {
-                                                    setUntil(
-                                                        formatTime(
-                                                            Date.now() +
-                                                                minutes * 60000,
-                                                        ),
+                                                    setExpiresAt(
+                                                        Date.now() +
+                                                            minutes * 60000,
                                                     );
                                                     attach("live");
                                                 }}

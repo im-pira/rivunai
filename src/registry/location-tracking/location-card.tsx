@@ -68,19 +68,19 @@ export default memo(function LocationCard({
                     <p className="truncate text-[13px] font-semibold tracking-tight text-neutral-800">
                         {mode === "request"
                             ? sent
-                                ? "Location requested"
+                                ? "Location request"
                                 : "Request location"
                             : mode === "live"
-                              ? "Live location"
+                              ? "Live location draft"
                               : street}
                     </p>
                     <p className="mt-0.5 text-[11px] text-neutral-500">
                         {mode === "request"
                             ? sent
-                                ? "Waiting for a response"
+                                ? "Request draft"
                                 : "Ask them to share their location"
                             : mode === "live"
-                              ? `Sharing until ${until}`
+                              ? `Until ${until}`
                               : `${area} · Pinned location`}
                     </p>
                 </div>

@@ -1,3 +1,5 @@
+import { CENTER } from "@/registry/location-tracking/location";
+import type { LocationTrackingProps } from "@/registry/location-tracking/location-tracking";
 import { heatmapDefaultPalette } from "@/registry/github-heatmap/heatmap-palettes";
 import type { GithubHeatmapProps } from "@/registry/github-heatmap/github-heatmap";
 import { knobDefaults } from "@/registry/knob/knob-defaults";
@@ -125,6 +127,24 @@ const heatmapProps = {
     },
 } satisfies Record<keyof GithubHeatmapProps, PropNote>;
 
+const locationProps = {
+    initialMessage: {
+        type: "string",
+        defaultValue: '""',
+        description: "Text initially shown in the composer.",
+    },
+    initialPoint: {
+        type: "Point",
+        defaultValue: `{ x: ${CENTER.x}, y: ${CENTER.y} }`,
+        description: "Initial point in the schematic map coordinate space.",
+    },
+    onSend: {
+        type: "(draft: LocationDraft) => void",
+        description:
+            "Receives the message, attachment mode, map point, and optional expiration timestamp.",
+    },
+} satisfies Record<keyof LocationTrackingProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -169,5 +189,11 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "location-tracking": {
+        useCases: [
+            "Compose a location attachment before passing its draft to an application’s own delivery or tracking service.",
+        ],
+        props: locationProps,
     },
 };

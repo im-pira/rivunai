@@ -16,10 +16,10 @@ export const primaryButton =
     "cursor-pointer rounded-lg bg-gradient-to-b from-neutral-700 to-neutral-900 px-4 py-2.5 text-xs font-medium text-white shadow-sm ring-1 ring-black/10 transition-transform active:scale-[0.97] disabled:cursor-default disabled:opacity-40";
 
 export function getAddress(point: Point) {
-    if (point.x < 240) return ["Warren Street", "Westbrook"];
-    if (point.x > 480) return ["Willow Park", "North Quarter"];
-    if (point.y > 300) return ["Dean Street", "Westbrook"];
-    return ["Hawthorne Avenue", "Westbrook"];
+    return [
+        `X ${Math.round(point.x)} · Y ${Math.round(point.y)}`,
+        "Schematic map",
+    ];
 }
 
 export const easeOut = [0.23, 1, 0.32, 1] as const;

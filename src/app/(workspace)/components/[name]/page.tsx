@@ -20,6 +20,7 @@ import { GithubHeatmapPreview } from "./github-heatmap-preview";
 import { InstallationPanel } from "./installation-panel";
 import { KeyboardPreview } from "./keyboard-preview";
 import { KnobPreview } from "./knob-preview";
+import { LocationTrackingPreview } from "./location-tracking-preview";
 import { SwitchButtonPreview } from "./switch-button-preview";
 import detail from "./detail.module.css";
 
@@ -127,6 +128,8 @@ export default async function ComponentPage({ params }: Props) {
                     <KnobPreview name={name} code={sourceBlocks} />
                 ) : name === "github-heatmap" ? (
                     <GithubHeatmapPreview name={name} code={sourceBlocks} />
+                ) : name === "location-tracking" ? (
+                    <LocationTrackingPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

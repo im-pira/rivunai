@@ -17,6 +17,7 @@ export default function AttachmentMenu({
                 <button
                     key={item.name}
                     disabled={item.icon !== "pin"}
+                    data-demo-location={item.icon === "pin" ? "" : undefined}
                     onClick={onLocation}
                     className="flex items-center justify-center gap-2 rounded-lg border border-neutral-200/70 bg-[#f7f7f6] px-2 py-2.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100 disabled:opacity-50"
                 >

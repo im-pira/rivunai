@@ -148,6 +148,62 @@
                     "target": "@components/rivunai/github-heatmap/heatmap-palettes.ts"
                 }
             ]
+        },
+        {
+            "name": "location-tracking",
+            "type": "registry:component",
+            "title": "Location Tracking",
+            "description": "A map attachment composer with pin, request, and timed-sharing flows on an illustrated map.",
+            "categories": ["interactive"],
+            "dependencies": ["framer-motion@14.14.0", "lucide-react@^1.84.0"],
+            "docs": "Requires React and Tailwind CSS v4. This UI uses a schematic map and emits local draft data. Connect your own services for messaging, geographic coordinates, or live tracking.",
+            "files": [
+                {
+                    "path": "src/registry/location-tracking/attachment-icon.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/attachment-icon.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/attachment-menu.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/attachment-menu.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/city-map.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/city-map.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/duration-picker.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/duration-picker.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/location-card.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/location-card.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/location-tracking.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/location-tracking/location-tracking.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/location.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/location.ts"
+                },
+                {
+                    "path": "src/registry/location-tracking/map-artwork.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/map-artwork.tsx"
+                },
+                {
+                    "path": "src/registry/location-tracking/map-panel.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/location-tracking/map-panel.tsx"
+                }
+            ]
         }
     ]
 }

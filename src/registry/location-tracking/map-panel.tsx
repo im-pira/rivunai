@@ -26,8 +26,8 @@ export default function MapPanel({
     onConfirm: () => void;
 }) {
     const [zoom, setZoom] = useState(1);
-    const [accuracy, setAccuracy] = useState(650);
-    const located = accuracy === 18;
+    const [progress, setProgress] = useState(0);
+    const located = progress === 1;
     const [address, setAddress] = useState(() => formatAddress(point));
 
     useEffect(() => {
@@ -36,11 +36,7 @@ export default function MapPanel({
 
         const timer = window.setInterval(() => {
             const progress = Math.min(1, (performance.now() - start) / 3000);
-            setAccuracy(
-                progress === 1
-                    ? 18
-                    : Math.max(19, Math.round(632 * (1 - progress) ** 3 + 18)),
-            );
+            setProgress(progress);
 
             if (progress === 1) window.clearInterval(timer);
         }, 50);
@@ -51,7 +47,7 @@ export default function MapPanel({
     function close() {
         if (picker) {
             setZoom(1);
-            setAccuracy(650);
+            setProgress(0);
         }
         onClose();
     }
@@ -84,13 +80,13 @@ export default function MapPanel({
                         {picker
                             ? "Choose a location"
                             : located
-                              ? "Location found"
-                              : "Finding you"}
+                              ? "Map ready"
+                              : "Opening map"}
                     </p>
                     <p className="mt-1 text-[11px] text-neutral-500">
                         {picker
                             ? "Drag the pin or tap the map"
-                            : `± ${accuracy} m`}
+                            : "Schematic preview"}
                     </p>
                 </div>
 
@@ -155,7 +151,7 @@ export default function MapPanel({
                             onClick={onLive}
                             className={`${primaryButton} flex-1`}
                         >
-                            {located ? "Share live" : "Locating..."}
+                            {located ? "Share live" : "Opening map…"}
                         </button>
                     </div>
                 )}

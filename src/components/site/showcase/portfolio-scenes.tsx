@@ -5,7 +5,7 @@ import DeleteButton from "@/registry/delete-button/delete-button";
 import GithubHeatmap from "@/examples/github-heatmap";
 import Keyboard from "@/registry/keyboard/keyboard";
 import Knob from "@/registry/knob/knob";
-import LocationTracking from "./experiments/location-tracking/location-tracking";
+import LocationTracking from "@/registry/location-tracking/location-tracking";
 import NftCard from "./experiments/nft-card/nft-card";
 import RetroSkeuomo from "./experiments/retro-skeuomo/retro-skeuomo";
 import ProfileCard from "./experiments/profile-card/profile-card";
