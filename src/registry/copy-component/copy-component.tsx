@@ -3,9 +3,11 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
+import { copyComponentDefaults } from "./copy-component-defaults";
+
 type Phase = "idle" | "broken" | "linked";
 
-type CopyComponentProps = {
+export type CopyComponentProps = {
     text?: string;
     label?: string;
     copiedLabel?: string;
@@ -51,11 +53,11 @@ async function copyToClipboard(text: string) {
 }
 
 export default function CopyComponent({
-    text = "https://example.com/invite/abc123",
-    label = "Copy link",
-    copiedLabel = "Copied",
-    resetAfter = 1600,
-    successColor = "#16a34a",
+    text,
+    label = copyComponentDefaults.label,
+    copiedLabel = copyComponentDefaults.copiedLabel,
+    resetAfter = copyComponentDefaults.resetAfter,
+    successColor = copyComponentDefaults.successColor,
 }: CopyComponentProps) {
     const [phase, setPhase] = useState<Phase>("idle");
     const timers = useRef<number[]>([]);
@@ -72,7 +74,8 @@ export default function CopyComponent({
         const autoplay =
             !event.nativeEvent.isTrusted &&
             event.currentTarget.hasAttribute("data-demo-active");
-        if (!autoplay && !(await copyToClipboard(text))) return;
+        if (!autoplay && !(await copyToClipboard(text ?? window.location.href)))
+            return;
         clearTimers();
 
         if (reduce) {
@@ -141,7 +144,11 @@ export default function CopyComponent({
                 </span>
 
                 <span aria-live="polite" className="sr-only">
-                    {done ? "Link copied to clipboard" : ""}
+                    {done && text === undefined
+                        ? "Link copied to clipboard"
+                        : done
+                          ? "Copied to clipboard"
+                          : ""}
                 </span>
             </motion.button>
         </div>

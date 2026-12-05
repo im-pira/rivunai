@@ -44,6 +44,27 @@
                     "target": "@components/rivunai/switch-button/switch-button-defaults.ts"
                 }
             ]
+        },
+        {
+            "name": "copy-component",
+            "type": "registry:component",
+            "title": "Copy Component",
+            "description": "A clipboard button with a chain icon and animated confirmation.",
+            "categories": ["buttons"],
+            "dependencies": ["motion@^13.1.1"],
+            "docs": "Requires React and Tailwind CSS v4. Clipboard access is best on HTTPS or localhost.",
+            "files": [
+                {
+                    "path": "src/registry/copy-component/copy-component.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/copy-component/copy-component.tsx"
+                },
+                {
+                    "path": "src/registry/copy-component/copy-component-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/copy-component/copy-component-defaults.ts"
+                }
+            ]
         }
     ]
 }

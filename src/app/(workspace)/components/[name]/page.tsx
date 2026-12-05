@@ -11,6 +11,7 @@ import { Workspace } from "../workspace";
 import styles from "../../workspace.module.css";
 import { ComponentExample } from "../component-example";
 import { CodeBlock } from "./code-block";
+import { CopyComponentPreview } from "./copy-component-preview";
 import { componentNotes } from "./component-notes";
 import { DeleteButtonPreview } from "./delete-button-preview";
 import { DetailActions } from "./detail-actions";
@@ -115,6 +116,8 @@ export default async function ComponentPage({ params }: Props) {
                     <DeleteButtonPreview name={name} code={sourceBlocks} />
                 ) : name === "switch-button" ? (
                     <SwitchButtonPreview name={name} code={sourceBlocks} />
+                ) : name === "copy-component" ? (
+                    <CopyComponentPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

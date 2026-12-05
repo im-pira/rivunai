@@ -44,6 +44,7 @@ export function ComponentPreview({
         null,
     );
     const stage = useRef<HTMLDialogElement>(null);
+    const canvas = useRef<HTMLDivElement>(null);
     const expandButton = useRef<HTMLButtonElement>(null);
 
     async function share() {
@@ -66,15 +67,15 @@ export function ComponentPreview({
 
     useEffect(() => {
         if (!replay) return;
-        const preview = stage.current;
         const timers = replaySteps.map(({ selector, delay }) =>
-            window.setTimeout(
-                () =>
-                    preview
-                        ?.querySelector<HTMLButtonElement>(selector)
-                        ?.click(),
-                delay,
-            ),
+            window.setTimeout(() => {
+                const control =
+                    canvas.current?.querySelector<HTMLButtonElement>(selector);
+                if (!control) return;
+                control.setAttribute("data-demo-active", "");
+                control.click();
+                control.removeAttribute("data-demo-active");
+            }, delay),
         );
         return () => timers.forEach((timer) => window.clearTimeout(timer));
     }, [replay, replaySteps]);
@@ -197,6 +198,7 @@ export function ComponentPreview({
                         content: (
                             <>
                                 <div
+                                    ref={canvas}
                                     className={styles.canvas}
                                     style={{ width: device.width }}
                                 >

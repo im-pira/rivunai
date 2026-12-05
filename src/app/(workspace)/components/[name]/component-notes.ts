@@ -1,3 +1,5 @@
+import { copyComponentDefaults } from "@/registry/copy-component/copy-component-defaults";
+import type { CopyComponentProps } from "@/registry/copy-component/copy-component";
 import { deleteButtonDefaults } from "@/registry/delete-button/delete-button-defaults";
 import type { DeleteButtonProps } from "@/registry/delete-button/delete-button";
 import { switchButtonDefaults } from "@/registry/switch-button/switch-button-defaults";
@@ -50,6 +52,34 @@ const switchButtonProps = {
     },
 } satisfies Record<keyof SwitchButtonProps, PropNote>;
 
+const copyComponentProps = {
+    text: {
+        type: "string",
+        defaultValue: "Current page URL",
+        description: "Text written to the clipboard.",
+    },
+    label: {
+        type: "string",
+        defaultValue: copyComponentDefaults.label,
+        description: "Button label before copying.",
+    },
+    copiedLabel: {
+        type: "string",
+        defaultValue: copyComponentDefaults.copiedLabel,
+        description: "Confirmation label.",
+    },
+    resetAfter: {
+        type: "number",
+        defaultValue: copyComponentDefaults.resetAfter,
+        description: "Milliseconds to show feedback after the chain animation.",
+    },
+    successColor: {
+        type: "string",
+        defaultValue: copyComponentDefaults.successColor,
+        description: "Confirmation foreground color.",
+    },
+} satisfies Record<keyof CopyComponentProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -70,5 +100,11 @@ export const componentNotes: Record<
             "Use a tactile control in a hardware-inspired interface.",
         ],
         props: switchButtonProps,
+    },
+    "copy-component": {
+        useCases: [
+            "Copy a share link, setup command, or other short text with visible confirmation.",
+        ],
+        props: copyComponentProps,
     },
 };
