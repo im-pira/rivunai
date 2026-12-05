@@ -92,7 +92,7 @@ Copy Component, Keyboard, Knob, GitHub Heatmap, and Location Tracking were
 installed with `pnpm dlx shadcn@4.23.1 add <local registry item URL>` in fresh
 Next.js 16.4.6 and Vite 8.4.1 React projects with Tailwind CSS v4. Both builds
 passed for each item. Chrome verified the clipboard confirmation, key sounds,
-dial rotation and embedded font, heatmap data and palette controls, and the
+dial rotation and embedded font, heatmap year selection and corner radius, and the
 location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 

@@ -1,6 +1,6 @@
 import { CENTER } from "@/registry/location-tracking/location";
 import type { LocationTrackingProps } from "@/registry/location-tracking/location-tracking";
-import { heatmapDefaultPalette } from "@/registry/github-heatmap/heatmap-palettes";
+import { heatmapDefaultRadius } from "@/registry/github-heatmap/heatmap-defaults";
 import type { GithubHeatmapProps } from "@/registry/github-heatmap/github-heatmap";
 import { knobDefaults } from "@/registry/knob/knob-defaults";
 import type { KnobProps } from "@/registry/knob/knob";
@@ -120,10 +120,10 @@ const heatmapProps = {
         description:
             "Activity sources with labels, links, units, and year-indexed counts by ISO date.",
     },
-    defaultPalette: {
-        type: "Palette name",
-        defaultValue: heatmapDefaultPalette,
-        description: "Initial heatmap color palette.",
+    cellRadius: {
+        type: "number",
+        defaultValue: heatmapDefaultRadius,
+        description: "Corner radius in pixels, capped at half the square size.",
     },
 } satisfies Record<keyof GithubHeatmapProps, PropNote>;
 

@@ -137,9 +137,9 @@
             "name": "github-heatmap",
             "type": "registry:component",
             "title": "GitHub Heatmap",
-            "description": "A calendar grid for recorded daily activity, with dataset tabs, year selection, and a color palette.",
+            "description": "A responsive contribution calendar with daily activity levels and year selection.",
             "categories": ["interactive"],
-            "dependencies": ["lucide-react@^1.84.0"],
+            "dependencies": [],
             "docs": "Requires React and Tailwind CSS v4. Supply actual daily counts through datasets. The component does not fetch GitHub data.",
             "files": [
                 {
@@ -148,9 +148,9 @@
                     "target": "@components/rivunai/github-heatmap/github-heatmap.tsx"
                 },
                 {
-                    "path": "src/registry/github-heatmap/heatmap-palettes.ts",
+                    "path": "src/registry/github-heatmap/heatmap-defaults.ts",
                     "type": "registry:file",
-                    "target": "@components/rivunai/github-heatmap/heatmap-palettes.ts"
+                    "target": "@components/rivunai/github-heatmap/heatmap-defaults.ts"
                 }
             ]
         },

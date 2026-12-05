@@ -1,16 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import GithubHeatmapExample from "@/examples/github-heatmap";
-import {
-    heatmapDefaultPalette,
-    heatmapPaletteNames,
-} from "@/registry/github-heatmap/heatmap-palettes";
+import { heatmapDefaultRadius } from "@/registry/github-heatmap/heatmap-defaults";
 import { ComponentPreview } from "./component-preview";
-import styles from "./detail.module.css";
 
+const maxRadius = 6;
 const replaySteps = [
-    { selector: "button[aria-pressed]:nth-of-type(2)", delay: 150 },
+    { selector: "button[data-heatmap-year]:nth-of-type(2)", delay: 150 },
 ];
 
 export function GithubHeatmapPreview({
@@ -20,46 +17,36 @@ export function GithubHeatmapPreview({
     name: string;
     code: ReactNode;
 }) {
-    const [palette, setPalette] = useState<
-        (typeof heatmapPaletteNames)[number]
-    >(heatmapDefaultPalette);
-    const [resetCount, setResetCount] = useState(0);
+    const [radius, setRadius] = useState(heatmapDefaultRadius);
 
     return (
         <ComponentPreview
             name={name}
             code={code}
             replaySteps={replaySteps}
-            onReset={() => {
-                setPalette(heatmapDefaultPalette);
-                setResetCount((count) => count + 1);
-            }}
+            onReset={() => setRadius(heatmapDefaultRadius)}
             customization={
                 <label>
-                    Initial palette
-                    <select
-                        className={styles.customizeInput}
-                        value={palette}
-                        onChange={(event) => {
-                            const next = heatmapPaletteNames.find(
-                                (name) => name === event.target.value,
-                            );
-                            if (next) setPalette(next);
-                        }}
-                    >
-                        {heatmapPaletteNames.map((name) => (
-                            <option key={name} value={name}>
-                                {name}
-                            </option>
-                        ))}
-                    </select>
+                    Square corner radius <output>{radius}px</output>
+                    <input
+                        type="range"
+                        min={0}
+                        max={maxRadius}
+                        step={0.5}
+                        value={radius}
+                        style={
+                            {
+                                "--range-fill": `${(radius * 100) / maxRadius}%`,
+                            } as CSSProperties
+                        }
+                        onChange={(event) =>
+                            setRadius(event.target.valueAsNumber)
+                        }
+                    />
                 </label>
             }
         >
-            <GithubHeatmapExample
-                key={`${resetCount}-${palette}`}
-                defaultPalette={palette}
-            />
+            <GithubHeatmapExample cellRadius={radius} />
         </ComponentPreview>
     );
 }

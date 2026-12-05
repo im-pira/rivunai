@@ -1,4 +1,4 @@
 [data-keyboard-deck] {
     /* The widest original row and its padding total 1194px at 16px/rem. */
-    zoom: clamp(0, calc((100cqw - 24px) / 1194px), 0.85);
+    zoom: clamp(0, calc((100cqw - clamp(24px, 10cqw, 100px)) / 1194px), 0.72);
 }
