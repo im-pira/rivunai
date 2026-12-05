@@ -332,6 +332,13 @@
     cursor: pointer;
     list-style: none;
     margin-block-start: 0.5rem;
+    color: var(--foreground);
+    font-weight: 500;
+}
+
+.category > svg {
+    flex: none;
+    color: var(--muted-foreground);
 }
 
 .category::-webkit-details-marker {
@@ -343,13 +350,38 @@
 }
 
 .tree {
-    margin: 0.125rem 0 0.25rem 1.35rem;
-    padding-inline-start: 0.5rem;
-    border-inline-start: 1px solid var(--workspace-line);
+    --tree-indent: 0.625rem;
+    margin: 0 0 0.25rem 2.4rem;
+    padding-inline-start: var(--tree-indent);
+}
+
+.tree > li {
+    position: relative;
+}
+
+.tree > li::before,
+.tree > li::after {
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--tree-indent));
+    border-inline-start: 1px solid var(--border);
+    pointer-events: none;
+    content: "";
+}
+
+.tree > li:not(:last-child)::before {
+    inset-block: 0;
+}
+
+.tree > li::after {
+    inset-block: 0 50%;
+    width: var(--tree-indent);
+    border-block-end: 1px solid var(--border);
+    border-end-start-radius: 0.375rem;
 }
 
 .tree a {
     min-height: 2rem;
+    font-size: 0.75rem;
 }
 
 .sideLink:hover,
@@ -364,17 +396,8 @@
     margin-block: 0.75rem 0.5rem;
 }
 
-.favourites h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.375rem 0.625rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
-}
-
 .favourites p {
-    padding-inline: 0.625rem;
+    padding: 0.375rem 0.625rem 0.375rem 3.65rem;
     color: var(--muted-foreground);
     font-size: 0.75rem;
 }

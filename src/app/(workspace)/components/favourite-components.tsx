@@ -1,6 +1,6 @@
 "use client";
 
-import { Heart, X } from "lucide-react";
+import { ChevronRight, Heart, X } from "lucide-react";
 import Link from "next/link";
 import styles from "../workspace.module.css";
 import type { CatalogItem } from "./catalog";
@@ -17,10 +17,12 @@ export function FavouriteComponents({
     const favourites = items.filter(({ name }) => names.includes(name));
 
     return (
-        <section className={styles.favourites} aria-label="Favourites">
-            <h2>
-                <Heart size={14} aria-hidden="true" /> Favourites
-            </h2>
+        <details className={styles.favourites}>
+            <summary className={styles.category}>
+                <ChevronRight size={13} aria-hidden="true" />
+                <Heart size={15} aria-hidden="true" />
+                <span>Favourites</span>
+            </summary>
             {favourites.length ? (
                 <ul className={styles.tree}>
                     {favourites.map(({ name, title }) => (
@@ -47,6 +49,6 @@ export function FavouriteComponents({
             ) : (
                 <p>No favourites yet</p>
             )}
-        </section>
+        </details>
     );
 }
