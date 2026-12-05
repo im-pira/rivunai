@@ -2,9 +2,18 @@
 
 import { ChevronRight, Heart, X } from "lucide-react";
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import styles from "../workspace.module.css";
 import type { CatalogItem } from "./catalog";
 import { setFavourite, useFavourites } from "./favourites";
+
+const disclosureChanges = new EventTarget();
+let expanded = false;
+
+function subscribeToDisclosure(notify: () => void) {
+    disclosureChanges.addEventListener("change", notify);
+    return () => disclosureChanges.removeEventListener("change", notify);
+}
 
 export function FavouriteComponents({
     items,
@@ -13,12 +22,24 @@ export function FavouriteComponents({
     items: CatalogItem[];
     current?: string;
 }) {
+    const open = useSyncExternalStore(
+        subscribeToDisclosure,
+        () => expanded,
+        () => false,
+    );
     const names = useFavourites();
     const favourites = items.filter(({ name }) => names.includes(name));
 
     return (
-        <details className={styles.favourites}>
-            <summary className={styles.category}>
+        <details className={styles.favourites} open={open}>
+            <summary
+                className={styles.category}
+                onClick={(event) => {
+                    event.preventDefault();
+                    expanded = !expanded;
+                    disclosureChanges.dispatchEvent(new Event("change"));
+                }}
+            >
                 <ChevronRight size={13} aria-hidden="true" />
                 <Heart size={15} aria-hidden="true" />
                 <span>Favourites</span>
