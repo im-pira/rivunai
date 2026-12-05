@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
+import { HighlightedSource } from "../highlighted-source";
 import DeleteButton from "@/registry/delete-button/delete-button";
 import {
     installationStages,
@@ -8,36 +9,6 @@ import styles from "./installation.module.css";
 
 type Stage = (typeof installationStages)[number];
 const cycleMs = 7600;
-
-export function HighlightedSource({ source }: { source: string }) {
-    const tokens = source.split(
-        /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:import|from|export|default|function|const|return|null)\b|\b\d+\b|\b[A-Za-z_$][\w$]*(?=\s*[(<]))/g,
-    );
-    return (
-        <pre className={styles.source} tabIndex={0} aria-label="Source code">
-            <code>
-                {tokens.map((token, index) => {
-                    const kind = /^["']/.test(token)
-                        ? "string"
-                        : /^(import|from|export|default|function|const|return|null)$/.test(
-                                token,
-                            )
-                          ? "keyword"
-                          : /^\d+$/.test(token)
-                            ? "number"
-                            : /^[A-Za-z_$][\w$]*$/.test(token)
-                              ? "symbol"
-                              : undefined;
-                    return (
-                        <span key={index} data-token={kind}>
-                            {token}
-                        </span>
-                    );
-                })}
-            </code>
-        </pre>
-    );
-}
 
 function WorkflowDetails({
     stage,
@@ -82,7 +53,10 @@ function WorkflowDetails({
                         <code>{`<${exportName} />`}</code> from the source
                         below.
                     </p>
-                    <HighlightedSource source={source} />
+                    <HighlightedSource
+                        className={styles.source}
+                        source={source}
+                    />
                 </>
             );
         case "terminal":
@@ -97,7 +71,10 @@ function WorkflowDetails({
                         <code>{catalogPath}</code> · {itemCount}{" "}
                         {itemCount === 1 ? "item" : "items"}
                     </p>
-                    <HighlightedSource source={manifest} />
+                    <HighlightedSource
+                        className={styles.source}
+                        source={manifest}
+                    />
                 </>
             );
         case "editor":
@@ -114,7 +91,10 @@ function WorkflowDetails({
                         <strong>Import and render</strong> Import the default
                         export <code>{exportName}</code> from the copied file.
                     </p>
-                    <HighlightedSource source={source} />
+                    <HighlightedSource
+                        className={styles.source}
+                        source={source}
+                    />
                 </>
             );
         case "mcp":
@@ -132,7 +112,10 @@ function WorkflowDetails({
                         Rivunai has no MCP server. This walkthrough displays the
                         local manifest without making a tool call.
                     </p>
-                    <HighlightedSource source={manifest} />
+                    <HighlightedSource
+                        className={styles.source}
+                        source={manifest}
+                    />
                 </>
             );
     }

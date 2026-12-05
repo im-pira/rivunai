@@ -2,18 +2,21 @@ import { ChevronRight, Folder, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
+import { SectionContents } from "./section-contents";
 import styles from "../workspace.module.css";
 
 export function Workspace({
     items,
     current,
     gallery = false,
+    trackSections = false,
     sections,
     children,
 }: {
     items: CatalogItem[];
     current?: string;
     gallery?: boolean;
+    trackSections?: boolean;
     sections: { id: string; title: string }[];
     children: ReactNode;
 }) {
@@ -63,16 +66,20 @@ export function Workspace({
             <main className={styles.main}>{children}</main>
             {sections.length > 0 && (
                 <aside className={styles.contents}>
-                    <nav aria-label="On this page">
-                        <p>On this page</p>
-                        <ul>
-                            {sections.map(({ id, title }) => (
-                                <li key={id}>
-                                    <a href={`#${id}`}>{title}</a>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
+                    {trackSections ? (
+                        <SectionContents sections={sections} />
+                    ) : (
+                        <nav aria-label="On this page">
+                            <p>On this page</p>
+                            <ul>
+                                {sections.map(({ id, title }) => (
+                                    <li key={id}>
+                                        <a href={`#${id}`}>{title}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
                 </aside>
             )}
         </div>

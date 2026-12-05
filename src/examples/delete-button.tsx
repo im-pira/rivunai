@@ -1,5 +1,7 @@
-import DeleteButton from "@/registry/delete-button/delete-button";
+import DeleteButton, {
+    type DeleteButtonProps,
+} from "@/registry/delete-button/delete-button";
 
-export default function DeleteButtonExample() {
-    return <DeleteButton />;
+export default function DeleteButtonExample(props: DeleteButtonProps) {
+    return <DeleteButton {...props} />;
 }

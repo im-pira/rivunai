@@ -3,7 +3,8 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { HighlightedSource } from "./installation/installation-demo";
+import { HighlightedSource } from "./highlighted-source";
+import demoStyles from "./installation/installation.module.css";
 import SwitchButton from "./showcase/experiments/switch-button/switch-button";
 import styles from "./developer-principles.module.css";
 
@@ -103,7 +104,10 @@ export function DeveloperBento({
                         </a>
                     </div>
                     <div className={styles.editorCode}>
-                        <HighlightedSource source={source} />
+                        <HighlightedSource
+                            className={demoStyles.source}
+                            source={source}
+                        />
                     </div>
                 </div>
             </article>

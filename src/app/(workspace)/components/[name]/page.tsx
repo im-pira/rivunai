@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
-import { ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,15 +9,14 @@ import project from "../../../../../package.json";
 import registry from "../../../../../registry.json";
 import { Workspace } from "../workspace";
 import styles from "../../workspace.module.css";
-import { InstallCommand } from "./install-command";
-import { PreviewTabs } from "./preview-tabs";
-
-const sections = [
-    { id: "example", title: "Example" },
-    { id: "installation", title: "Installation" },
-    { id: "usage", title: "Usage" },
-    { id: "dependencies", title: "Dependencies" },
-];
+import { ComponentExample } from "../component-example";
+import { CodeBlock } from "./code-block";
+import { componentNotes } from "./component-notes";
+import { DeleteButtonPreview } from "./delete-button-preview";
+import { DetailActions } from "./detail-actions";
+import { DetailTabs } from "./detail-tabs";
+import { InstallationPanel } from "./installation-panel";
+import detail from "./detail.module.css";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -40,8 +39,36 @@ export default async function ComponentPage({ params }: Props) {
     const item = registry.items.find((entry) => entry.name === name);
     if (!item) notFound();
 
+    const notes = componentNotes[name];
+    const index = registry.items.indexOf(item);
+    const previous = registry.items[index - 1];
+    const next = registry.items[index + 1];
+    const related = registry.items.filter(
+        (other) =>
+            other.name !== name &&
+            other.categories.some((category) =>
+                item.categories.includes(category),
+            ),
+    );
+    const sections = [
+        { id: "example", title: "Example" },
+        { id: "installation", title: "Installation" },
+        { id: "usage", title: "Usage" },
+        ...(notes
+            ? [
+                  { id: "use-cases", title: "Use cases" },
+                  { id: "props", title: "Props" },
+              ]
+            : []),
+        { id: "dependencies", title: "Dependencies" },
+        ...(related.length
+            ? [{ id: "related", title: "Related components" }]
+            : []),
+    ];
+
     const files = await Promise.all(
         item.files.map(async (file) => ({
+            target: file.target,
             filename: relative(`src/registry/${name}`, file.path),
             source: await readFile(
                 resolve(
@@ -72,34 +99,121 @@ export default async function ComponentPage({ params }: Props) {
             items={registry.items}
             current={item.name}
             sections={sections}
+            trackSections
         >
             <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
                 <Link href="/components">All Components</Link>
                 <ChevronRight size={13} aria-hidden="true" />
                 <span aria-current="page">{item.title}</span>
             </nav>
-            <div className={styles.heading}>
-                <h1>{item.title}</h1>
-                <p>{item.description}</p>
+            <div className={detail.heading}>
+                <div className={styles.heading}>
+                    <h1>{item.title}</h1>
+                    <p>{item.description}</p>
+                </div>
+                <DetailActions
+                    name={item.name}
+                    title={item.title}
+                    description={item.description}
+                />
             </div>
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
-                <PreviewTabs name={item.name} files={files} />
+                <DetailTabs
+                    label="Component example"
+                    tabs={[
+                        {
+                            title: "Preview",
+                            content:
+                                name === "delete-button" ? (
+                                    <DeleteButtonPreview />
+                                ) : (
+                                    <div className={detail.canvas}>
+                                        <ComponentExample name={name} />
+                                    </div>
+                                ),
+                        },
+                        {
+                            title: "Code",
+                            content: (
+                                <div className={detail.panelBody}>
+                                    {files.map(({ filename, source }) => (
+                                        <CodeBlock
+                                            key={filename}
+                                            label={filename}
+                                            source={source}
+                                        />
+                                    ))}
+                                </div>
+                            ),
+                        },
+                    ]}
+                />
             </section>
             <section id="installation" className={styles.section}>
                 <h2>Installation</h2>
-                <p>{item.docs}</p>
-                <InstallCommand
-                    path={`/r/${item.name}.json`}
+                <p className={detail.prerequisites}>{item.docs}</p>
+                <InstallationPanel
+                    name={item.name}
                     cli={project.devDependencies.shadcn}
+                    dependencies={item.dependencies}
+                    files={files}
                 />
             </section>
             <section id="usage" className={styles.section}>
                 <h2>Usage</h2>
-                <pre className={styles.command} tabIndex={0}>
-                    <code>{usage}</code>
-                </pre>
+                {usage && <CodeBlock label="Usage example" source={usage} />}
             </section>
+            {notes && (
+                <>
+                    <section id="use-cases" className={styles.section}>
+                        <h2>Use cases</h2>
+                        <ul className={detail.useCases}>
+                            {notes.useCases.map((text) => (
+                                <li key={text}>{text}</li>
+                            ))}
+                        </ul>
+                    </section>
+                    <section id="props" className={styles.section}>
+                        <h2>Props</h2>
+                        <div className={detail.table}>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Prop</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Default</th>
+                                        <th scope="col">Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {Object.entries(notes.props).map(
+                                        ([
+                                            prop,
+                                            { type, defaultValue, description },
+                                        ]) => (
+                                            <tr key={prop}>
+                                                <th scope="row">
+                                                    <code>{prop}</code>
+                                                </th>
+                                                <td>
+                                                    <code>{type}</code>
+                                                </td>
+                                                <td>
+                                                    <code>
+                                                        {defaultValue ?? "—"}
+                                                    </code>
+                                                </td>
+                                                <td>{description}</td>
+                                            </tr>
+                                        ),
+                                    )}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </>
+            )}
             <section id="dependencies" className={styles.section}>
                 <h2>Dependencies</h2>
                 {item.dependencies.length ? (
@@ -114,6 +228,44 @@ export default async function ComponentPage({ params }: Props) {
                     <p>No additional dependencies.</p>
                 )}
             </section>
+            {related.length > 0 && (
+                <section id="related" className={styles.section}>
+                    <h2>Related components</h2>
+                    <ul className={detail.related}>
+                        {related.map((entry) => (
+                            <li key={entry.name}>
+                                <Link href={`/components/${entry.name}`}>
+                                    {entry.title}
+                                    <ArrowRight size={15} aria-hidden="true" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
+            <nav
+                aria-label="Component pagination"
+                className={detail.pagination}
+            >
+                <Link
+                    href={
+                        previous
+                            ? `/components/${previous.name}`
+                            : "/components"
+                    }
+                >
+                    <ArrowLeft size={15} aria-hidden="true" />
+                    {previous && <span>Previous</span>}
+                    {previous?.title ?? "All Components"}
+                </Link>
+                {next && (
+                    <Link href={`/components/${next.name}`}>
+                        <span>Next</span>
+                        {next.title}
+                        <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                )}
+            </nav>
         </Workspace>
     );
 }

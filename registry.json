@@ -16,6 +16,11 @@
                     "path": "src/registry/delete-button/delete-button.tsx",
                     "type": "registry:component",
                     "target": "@components/rivunai/delete-button/delete-button.tsx"
+                },
+                {
+                    "path": "src/registry/delete-button/delete-button-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/delete-button/delete-button-defaults.ts"
                 }
             ]
         }

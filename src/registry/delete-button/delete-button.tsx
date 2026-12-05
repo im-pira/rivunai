@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, X } from "lucide-react";
+import { deleteButtonDefaults } from "./delete-button-defaults";
 
 function Bin({ open }: { open: boolean }) {
     return (
@@ -75,29 +76,48 @@ function AnimatedCheck() {
     );
 }
 
-export default function DeleteButton() {
+export type DeleteButtonProps = {
+    accentColor?: string;
+    borderRadius?: number;
+    successDuration?: number;
+    onConfirm?: () => void;
+};
+
+export default function DeleteButton({
+    accentColor = deleteButtonDefaults.accentColor,
+    borderRadius = deleteButtonDefaults.borderRadius,
+    successDuration = deleteButtonDefaults.successDuration,
+    onConfirm,
+}: DeleteButtonProps) {
     const [state, setState] = useState<"idle" | "open" | "success">("idle");
 
     const open = state === "open";
     const success = state === "success";
 
-    const confirm = () => {
-        setState("success");
+    useEffect(() => {
+        if (!success) return;
 
-        setTimeout(() => {
-            setState("idle");
-        }, 1600);
+        const timeout = setTimeout(() => setState("idle"), successDuration);
+        return () => clearTimeout(timeout);
+    }, [success, successDuration]);
+
+    const confirm = () => {
+        onConfirm?.();
+        setState("success");
     };
 
     return (
         <div className="grid min-h-full place-items-center bg-[#111]">
             <div
-                className={`relative flex h-[56px] items-center overflow-hidden rounded-[18px] bg-[#202020]
+                style={{ borderRadius }}
+                className={`relative flex h-[56px] items-center overflow-hidden bg-[#202020]
             shadow-[0_14px_32px_rgba(0,0,0,.35),inset_0_1px_0_rgba(255,255,255,.03)]
             transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)]
             ${open ? "w-[164px]" : "w-[56px]"}`}
             >
                 <button
+                    type="button"
+                    aria-label="Open delete confirmation"
                     disabled={state !== "idle"}
                     onClick={() => setState("open")}
                     className={`absolute left-0 grid size-[56px] place-items-center text-[#9e9da8]
@@ -113,10 +133,13 @@ export default function DeleteButton() {
                 ${open ? "translate-x-0 opacity-100" : "translate-x-3 opacity-0"}`}
                 >
                     <button
+                        type="button"
+                        aria-label="Confirm deletion"
+                        style={{ color: accentColor }}
                         disabled={!open}
                         onClick={confirm}
                         className="grid h-9 w-10 place-items-center rounded-[11px]
-                    bg-[#2a2a2a] text-[#ff633f]
+                    bg-[#2a2a2a]
                     shadow-[0_6px_14px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.04)]
                     transition-all duration-300
                     hover:-translate-y-[1px] hover:bg-[#303030]
@@ -129,6 +152,8 @@ export default function DeleteButton() {
                     <div className="mx-[6px] h-4 w-px rounded-full bg-white/[0.10]" />
 
                     <button
+                        type="button"
+                        aria-label="Cancel deletion"
                         disabled={!open}
                         onClick={() => setState("idle")}
                         className="grid h-9 w-10 place-items-center rounded-[11px]
@@ -144,8 +169,9 @@ export default function DeleteButton() {
                 </div>
 
                 <div
-                    className={`absolute inset-0 grid place-items-center rounded-[18px]
-                bg-[#202020] text-[#ff633f]
+                    style={{ borderRadius, color: accentColor }}
+                    className={`absolute inset-0 grid place-items-center
+                bg-[#202020]
                 shadow-[0_12px_28px_rgba(0,0,0,.32),inset_0_1px_0_rgba(255,255,255,.03)]
                 transition-all duration-700 ease-[cubic-bezier(.22,1,.36,1)]
                 ${

@@ -1,0 +1,307 @@
+.heading,
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.heading {
+    align-items: flex-start;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.control,
+.tabs button,
+.manager select {
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.control:hover,
+.control[aria-pressed="true"],
+.tabs button[aria-selected="true"],
+.tabs button:hover {
+    background: var(--surface-hover);
+}
+
+.panel,
+.codeBlock,
+.table {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+}
+
+.tabs,
+.toolbar,
+.codeBlock figcaption {
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.5rem 0.625rem;
+    background: var(--demo-header);
+}
+
+.tabs {
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+    border-color: transparent;
+    color: var(--muted-foreground);
+}
+
+.tabs button[aria-selected="true"] {
+    color: var(--foreground);
+}
+
+.stage {
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    padding: 0.625rem;
+    background: var(--background);
+}
+
+.stage:fullscreen {
+    grid-template-rows: auto 1fr;
+    background: var(--background);
+}
+
+.stage .toolbar {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+}
+
+.canvas {
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    min-height: clamp(15rem, 32vw, 22rem);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+}
+
+.customize {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+}
+
+.customize .toolbar {
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 0.875rem;
+    font-size: 0.8125rem;
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.75rem;
+    padding: 0.875rem;
+}
+
+.properties label,
+.manager,
+.notice {
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+}
+
+.properties label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    gap: 0.5rem;
+}
+
+.properties input {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    accent-color: var(--accent);
+}
+
+.properties input[type="color"] {
+    width: 3rem;
+    height: 1.5rem;
+    cursor: pointer;
+}
+
+.properties output {
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+}
+
+.panelBody {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.875rem;
+}
+
+.panelBody > p,
+.dialog p,
+.useCases {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.installation > .manager {
+    margin-block-end: 0.625rem;
+}
+
+.manager {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.codeBlock figcaption {
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.code {
+    max-height: 24rem;
+    overflow: auto;
+    padding: 0.75rem;
+    background: var(--background);
+    color: var(--demo-code-text);
+    font-size: 0.75rem;
+}
+
+.code code {
+    font-size: inherit;
+}
+
+.code [data-token="keyword"] {
+    color: var(--demo-code-keyword);
+}
+.code [data-token="string"] {
+    color: var(--demo-code-string);
+}
+.code [data-token="number"] {
+    color: var(--demo-code-number);
+}
+.code [data-token="symbol"] {
+    color: var(--demo-code-symbol);
+}
+
+.prerequisites {
+    margin-block-end: 0.75rem;
+}
+
+.useCases {
+    list-style: disc;
+    padding-inline-start: 1.25rem;
+}
+
+.table {
+    overflow-x: auto;
+}
+
+.table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 0.8125rem;
+}
+
+.table th,
+.table td {
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+}
+
+.table thead {
+    background: var(--demo-header);
+}
+
+.table tbody td {
+    color: var(--muted-foreground);
+}
+
+.table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.table code {
+    white-space: nowrap;
+    font-size: 0.75rem;
+}
+
+.related a,
+.pagination a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    font-size: 0.8125rem;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 2rem;
+}
+
+.pagination span {
+    color: var(--muted-foreground);
+}
+
+.related a:hover,
+.pagination a:hover {
+    background: var(--surface-hover);
+}
+
+.dialog {
+    inset: 0;
+    width: min(27rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 64%);
+}
+
+.dialog p {
+    margin-block: 0.5rem 1rem;
+}
