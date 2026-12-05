@@ -1,4 +1,8 @@
-@scope ([data-portfolio-scene="knob"]) {
+[data-rivunai-knob] {
+    font-family: "Rivunai Manrope", Arial, sans-serif;
+}
+
+@scope ([data-rivunai-knob]) {
     .dial {
         isolation: isolate;
 

@@ -1,10 +1,19 @@
-import { Manrope } from "next/font/google";
+"use client";
+
 import { useEffect, useState } from "react";
+import { knobDefaults } from "./knob-defaults";
+import "./manrope.css";
 import "./knob.css";
 
-const manrope = Manrope({ subsets: ["latin"], preload: false });
+export type KnobProps = {
+    running?: boolean;
+    rotationStep?: number;
+};
 
-export default function Knob({ running = true }: { running?: boolean }) {
+export default function Knob({
+    running = knobDefaults.running,
+    rotationStep = knobDefaults.rotationStep,
+}: KnobProps) {
     const [angle, setAngle] = useState(0);
 
     useEffect(() => {
@@ -12,14 +21,14 @@ export default function Knob({ running = true }: { running?: boolean }) {
         let frame: number;
 
         const animate = () => {
-            setAngle((prev) => (prev + 0.35) % 360);
+            setAngle((prev) => (prev + rotationStep) % 360);
             frame = requestAnimationFrame(animate);
         };
 
         frame = requestAnimationFrame(animate);
 
         return () => cancelAnimationFrame(frame);
-    }, [running]);
+    }, [running, rotationStep]);
 
     const ticks = [
         { angle: -120, label: "0" },
@@ -35,7 +44,8 @@ export default function Knob({ running = true }: { running?: boolean }) {
 
     return (
         <div
-            className={`flex min-h-full items-center justify-center bg-[#c8c8c8] ${manrope.className}`}
+            data-rivunai-knob
+            className="flex min-h-full items-center justify-center bg-[#c8c8c8]"
         >
             <div className="relative">
                 <div className="dial relative size-[220px] select-none rounded-full">
@@ -78,6 +88,7 @@ export default function Knob({ running = true }: { running?: boolean }) {
                     </div>
 
                     <div
+                        data-knob-rotor
                         className="dial-face absolute inset-0 rounded-full"
                         style={{ transform: `rotate(${angle}deg)` }}
                     >

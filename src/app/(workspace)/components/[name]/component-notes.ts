@@ -1,3 +1,5 @@
+import { knobDefaults } from "@/registry/knob/knob-defaults";
+import type { KnobProps } from "@/registry/knob/knob";
 import { keyboardDefaults } from "@/registry/keyboard/keyboard-defaults";
 import type { KeyboardProps } from "@/registry/keyboard/keyboard";
 import { copyComponentDefaults } from "@/registry/copy-component/copy-component-defaults";
@@ -95,6 +97,19 @@ const keyboardProps = {
     },
 } satisfies Record<keyof KeyboardProps, PropNote>;
 
+const knobProps = {
+    running: {
+        type: "boolean",
+        defaultValue: knobDefaults.running,
+        description: "Run or pause the rotation.",
+    },
+    rotationStep: {
+        type: "number",
+        defaultValue: knobDefaults.rotationStep,
+        description: "Degrees rotated per animation frame.",
+    },
+} satisfies Record<keyof KnobProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -127,5 +142,11 @@ export const componentNotes: Record<
             "Show a tactile, interactive keyboard in a product or hardware demonstration.",
         ],
         props: keyboardProps,
+    },
+    knob: {
+        useCases: [
+            "Show a rotating dial in a hardware preview or a visual status display.",
+        ],
+        props: knobProps,
     },
 };

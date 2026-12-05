@@ -91,6 +91,42 @@
                     "target": "@components/rivunai/keyboard/keyboard-sound.ts"
                 }
             ]
+        },
+        {
+            "name": "knob",
+            "type": "registry:component",
+            "title": "Knob",
+            "description": "A rotating hardware dial with a brushed face, ticks, and layered highlights.",
+            "categories": ["interactive"],
+            "dependencies": [],
+            "docs": "Requires React and Tailwind CSS v4. The included Manrope Latin font is distributed under the SIL Open Font License 1.1.",
+            "files": [
+                {
+                    "path": "src/registry/knob/knob.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/knob/knob.tsx"
+                },
+                {
+                    "path": "src/registry/knob/knob-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/knob/knob-defaults.ts"
+                },
+                {
+                    "path": "src/registry/knob/knob.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/knob/knob.css"
+                },
+                {
+                    "path": "src/registry/knob/manrope.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/knob/manrope.css"
+                },
+                {
+                    "path": "src/registry/knob/manrope-ofl.txt",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/knob/manrope-ofl.txt"
+                }
+            ]
         }
     ]
 }

@@ -18,6 +18,7 @@ import { DetailActions } from "./detail-actions";
 import { DetailTabs } from "./detail-tabs";
 import { InstallationPanel } from "./installation-panel";
 import { KeyboardPreview } from "./keyboard-preview";
+import { KnobPreview } from "./knob-preview";
 import { SwitchButtonPreview } from "./switch-button-preview";
 import detail from "./detail.module.css";
 
@@ -121,6 +122,8 @@ export default async function ComponentPage({ params }: Props) {
                     <CopyComponentPreview name={name} code={sourceBlocks} />
                 ) : name === "keyboard" ? (
                     <KeyboardPreview name={name} code={sourceBlocks} />
+                ) : name === "knob" ? (
+                    <KnobPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"
