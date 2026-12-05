@@ -12,14 +12,14 @@ import { setFavourite, useFavourites } from "../favourites";
 import styles from "./detail.module.css";
 
 const rays = [
-    [-12, -7],
-    [-1, -14],
-    [11, -9],
-    [13, 4],
-    [5, 12],
-    [-11, 9],
+    [-15, -8],
+    [-2, -16],
+    [12, -12],
+    [16, 3],
+    [7, 13],
+    [-12, 11],
 ];
-const burstTransition = { duration: 0.2, ease: [0.23, 1, 0.32, 1] as const };
+const burstTransition = { duration: 0.28, ease: [0.23, 1, 0.32, 1] as const };
 
 export function FavouriteButton({ name }: { name: string }) {
     const favourite = useFavourites().includes(name);
@@ -36,7 +36,7 @@ export function FavouriteButton({ name }: { name: string }) {
         setFavourite(name, !favourite);
 
         if (!favourite && !reduceMotion) {
-            scale.jump(0.9);
+            scale.jump(1.24);
             scale.set(1);
             setBurst((value) => value + 1);
         }
@@ -64,8 +64,12 @@ export function FavouriteButton({ name }: { name: string }) {
                     className={styles.favouriteSparkles}
                     aria-hidden="true"
                     initial={{ opacity: 1 }}
-                    animate={{ opacity: 0 }}
-                    transition={burstTransition}
+                    animate={{ opacity: [1, 0.85, 0] }}
+                    transition={{
+                        duration: burstTransition.duration,
+                        times: [0, 0.35, 1],
+                        ease: "easeOut",
+                    }}
                     onAnimationComplete={() =>
                         setBurst((value) => (value === burst ? 0 : value))
                     }
@@ -77,7 +81,7 @@ export function FavouriteButton({ name }: { name: string }) {
                                 transform: `translate(${x * 0.45}px, ${y * 0.45}px) scale(1)`,
                             }}
                             animate={{
-                                transform: `translate(${x}px, ${y}px) scale(0.65)`,
+                                transform: `translate(${x}px, ${y}px) scale(0.55)`,
                             }}
                             transition={burstTransition}
                         />
