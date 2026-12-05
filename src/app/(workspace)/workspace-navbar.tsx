@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/site/logo";
-import { searchComponents, type CatalogItem } from "./components/catalog";
+import type { CatalogItem } from "./components/catalog";
+import { WorkspaceSearch } from "./workspace-search";
 import styles from "./workspace.module.css";
 
 const links = [
@@ -21,25 +20,6 @@ export function WorkspaceNavbar({
     repository: string;
 }) {
     const pathname = usePathname();
-    const dialog = useRef<HTMLDialogElement>(null);
-    const [query, setQuery] = useState("");
-    const results = searchComponents(items, query);
-
-    useEffect(() => {
-        function openSearch(event: KeyboardEvent) {
-            if (
-                !(event.metaKey || event.ctrlKey) ||
-                event.key.toLowerCase() !== "k"
-            )
-                return;
-
-            event.preventDefault();
-            if (!dialog.current?.open) dialog.current?.showModal();
-        }
-
-        window.addEventListener("keydown", openSearch);
-        return () => window.removeEventListener("keydown", openSearch);
-    }, []);
 
     return (
         <header className={styles.header}>
@@ -69,18 +49,7 @@ export function WorkspaceNavbar({
                 ))}
             </nav>
             <div className={styles.headerActions}>
-                <button
-                    type="button"
-                    className={styles.searchTrigger}
-                    aria-label="Search components"
-                    aria-haspopup="dialog"
-                    aria-keyshortcuts="Meta+K Control+K"
-                    onClick={() => dialog.current?.showModal()}
-                >
-                    <Search size={15} aria-hidden="true" />
-                    <span>Search components</span>
-                    <kbd aria-hidden="true">⌘K</kbd>
-                </button>
+                <WorkspaceSearch items={items} />
                 <a
                     href={repository}
                     className={styles.action}
@@ -114,55 +83,6 @@ export function WorkspaceNavbar({
                     Get Pro
                 </button>
             </div>
-            <dialog
-                ref={dialog}
-                className={styles.searchDialog}
-                aria-label="Search components"
-                onClose={() => setQuery("")}
-            >
-                <div className={styles.dialogField}>
-                    <Search size={16} aria-hidden="true" />
-                    <input
-                        type="search"
-                        aria-label="Find a component"
-                        placeholder="Search components"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                    />
-                    <button
-                        type="button"
-                        className={styles.action}
-                        onClick={() => dialog.current?.close()}
-                    >
-                        Close
-                    </button>
-                </div>
-                {results.length ? (
-                    <ul className={styles.searchResults}>
-                        {results.map((item) => (
-                            <li key={item.name}>
-                                <Link
-                                    href={`/components/${item.name}`}
-                                    onNavigate={() => dialog.current?.close()}
-                                >
-                                    <span>
-                                        {item.title}
-                                        <small>{item.description}</small>
-                                    </span>
-                                    <ArrowUpRight
-                                        size={15}
-                                        aria-hidden="true"
-                                    />
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                ) : (
-                    <p className={styles.noResults} role="status">
-                        No components found.
-                    </p>
-                )}
-            </dialog>
         </header>
     );
 }
