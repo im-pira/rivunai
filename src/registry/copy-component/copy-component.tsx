@@ -11,6 +11,7 @@ export type CopyComponentProps = {
     text?: string;
     label?: string;
     copiedLabel?: string;
+    borderRadius?: number;
     resetAfter?: number;
     successColor?: string;
 };
@@ -56,19 +57,25 @@ export default function CopyComponent({
     text,
     label = copyComponentDefaults.label,
     copiedLabel = copyComponentDefaults.copiedLabel,
+    borderRadius = copyComponentDefaults.borderRadius,
     resetAfter = copyComponentDefaults.resetAfter,
     successColor = copyComponentDefaults.successColor,
 }: CopyComponentProps) {
     const [phase, setPhase] = useState<Phase>("idle");
-    const timers = useRef<number[]>([]);
+    const [confirmationStartsAt, setConfirmationStartsAt] = useState<number>();
+    const breakTimer = useRef<number>(undefined);
     const [measureRef, width] = useWidth<HTMLSpanElement>();
     const reduce = useReducedMotion();
 
-    const clearTimers = () => {
-        timers.current.forEach(window.clearTimeout);
-        timers.current = [];
-    };
-    useEffect(() => clearTimers, []);
+    useEffect(() => () => window.clearTimeout(breakTimer.current), []);
+
+    useEffect(() => {
+        if (confirmationStartsAt === undefined) return;
+
+        const remaining = confirmationStartsAt + resetAfter - performance.now();
+        const timeout = window.setTimeout(() => setPhase("idle"), remaining);
+        return () => window.clearTimeout(timeout);
+    }, [confirmationStartsAt, resetAfter]);
 
     const handleClick = async (event: MouseEvent<HTMLButtonElement>) => {
         const autoplay =
@@ -76,19 +83,18 @@ export default function CopyComponent({
             event.currentTarget.hasAttribute("data-demo-active");
         if (!autoplay && !(await copyToClipboard(text ?? window.location.href)))
             return;
-        clearTimers();
+        window.clearTimeout(breakTimer.current);
+        setConfirmationStartsAt(performance.now() + (reduce ? 0 : BREAK_MS));
 
         if (reduce) {
             setPhase("linked");
         } else {
             setPhase("broken");
-            timers.current.push(
-                window.setTimeout(() => setPhase("linked"), BREAK_MS),
+            breakTimer.current = window.setTimeout(
+                () => setPhase("linked"),
+                BREAK_MS,
             );
         }
-        timers.current.push(
-            window.setTimeout(() => setPhase("idle"), BREAK_MS + resetAfter),
-        );
     };
 
     const done = phase !== "idle";
@@ -104,10 +110,11 @@ export default function CopyComponent({
                 animate={{ width: width ?? "auto" }}
                 transition={{ duration: 0.3, ease: EASE_OUT }}
                 style={{
+                    borderRadius,
                     color: tint,
                     zoom: "clamp(0.84, calc(100cqw / 425px), 1)",
                 }}
-                className="relative inline-flex h-11 max-w-full items-center cursor-pointer overflow-hidden rounded-xl bg-[#1c1c1c] text-[15px] font-medium tracking-tight text-neutral-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.6),0_6px_16px_-4px_rgba(0,0,0,0.5)] outline-none transition-[background-color,color] duration-200 [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.05] before:to-transparent hover:bg-[#262626] focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
+                className="relative inline-flex h-11 max-w-full items-center cursor-pointer overflow-hidden bg-[#1c1c1c] text-[15px] font-medium tracking-tight text-neutral-100 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.07),inset_0_1px_0_rgba(255,255,255,0.08),0_1px_2px_rgba(0,0,0,0.6),0_6px_16px_-4px_rgba(0,0,0,0.5)] outline-none transition-[background-color,color] duration-200 [-webkit-tap-highlight-color:transparent] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.05] before:to-transparent hover:bg-[#262626] focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
             >
                 <span
                     ref={measureRef}

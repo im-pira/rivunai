@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import CopyComponentExample from "@/examples/copy-component";
 import { copyComponentDefaults } from "@/registry/copy-component/copy-component-defaults";
 import { AccentPicker } from "./accent-picker";
 import { ComponentPreview } from "./component-preview";
-import styles from "./detail.module.css";
+
+const maxRadius = 22;
+const minDuration = 500;
+const maxDuration = 3000;
 
 const replaySteps = [{ selector: "button", delay: 100 }];
 
@@ -27,31 +30,43 @@ export function CopyComponentPreview({
             customization={
                 <>
                     <label>
-                        Button label
+                        Corner radius <output>{settings.borderRadius}px</output>
                         <input
-                            type="text"
-                            className={styles.customizeInput}
-                            value={settings.label}
-                            maxLength={24}
+                            type="range"
+                            min={0}
+                            max={maxRadius}
+                            value={settings.borderRadius}
+                            style={
+                                {
+                                    "--range-fill": `${(settings.borderRadius / maxRadius) * 100}%`,
+                                } as CSSProperties
+                            }
                             onChange={(event) =>
                                 setSettings({
                                     ...settings,
-                                    label: event.target.value,
+                                    borderRadius: event.target.valueAsNumber,
                                 })
                             }
                         />
                     </label>
                     <label>
-                        Confirmation label
+                        Confirmation duration{" "}
+                        <output>{settings.resetAfter}ms</output>
                         <input
-                            type="text"
-                            className={styles.customizeInput}
-                            value={settings.copiedLabel}
-                            maxLength={24}
+                            type="range"
+                            min={minDuration}
+                            max={maxDuration}
+                            step={100}
+                            value={settings.resetAfter}
+                            style={
+                                {
+                                    "--range-fill": `${((settings.resetAfter - minDuration) / (maxDuration - minDuration)) * 100}%`,
+                                } as CSSProperties
+                            }
                             onChange={(event) =>
                                 setSettings({
                                     ...settings,
-                                    copiedLabel: event.target.value,
+                                    resetAfter: event.target.valueAsNumber,
                                 })
                             }
                         />

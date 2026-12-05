@@ -76,6 +76,11 @@ const copyComponentProps = {
         defaultValue: copyComponentDefaults.copiedLabel,
         description: "Confirmation label.",
     },
+    borderRadius: {
+        type: "number",
+        defaultValue: copyComponentDefaults.borderRadius,
+        description: "Button corner radius in pixels.",
+    },
     resetAfter: {
         type: "number",
         defaultValue: copyComponentDefaults.resetAfter,
