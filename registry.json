@@ -2,5 +2,22 @@
     "$schema": "https://ui.shadcn.com/schema/registry.json",
     "name": "rivunai",
     "homepage": "https://github.com/im-pira/rivunai",
-    "items": []
+    "items": [
+        {
+            "name": "delete-button",
+            "type": "registry:component",
+            "title": "Delete Button",
+            "description": "An animated delete button with confirm, cancel, and success states.",
+            "categories": ["buttons"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/delete-button/delete-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/delete-button/delete-button.tsx"
+                }
+            ]
+        }
+    ]
 }

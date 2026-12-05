@@ -11,7 +11,7 @@
         "lint": "eslint .",
         "typecheck": "next typegen && tsc --noEmit",
         "format": "prettier --write .",
-        "registry:build": "node -e \"require('node:fs').rmSync('public/r', { recursive: true, force: true })\" && shadcn build --output public/r"
+        "registry:build": "node scripts/build-registry.mjs"
     },
     "dependencies": {
         "cn": "^0.5.2",

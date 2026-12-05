@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
-import DeleteButton from "../showcase/experiments/delete-button/delete-button";
+import DeleteButton from "@/registry/delete-button/delete-button";
 import {
     installationStages,
     type InstallationContent,
@@ -47,7 +47,6 @@ function WorkflowDetails({
     content: InstallationContent;
 }) {
     const {
-        componentName,
         source,
         sourcePath,
         filename,
@@ -57,7 +56,6 @@ function WorkflowDetails({
         manifest,
         manifestFilename,
         itemCount,
-        listed,
     } = content;
     const file = <code title={sourcePath}>{filename}</code>;
 
@@ -75,9 +73,9 @@ function WorkflowDetails({
                         <strong>Local source</strong> {file}
                     </p>
                     <p>
-                        <strong>Project dependencies</strong>{" "}
-                        {dependencies.join(", ")}. The project already declares
-                        them.
+                        <strong>Registry dependencies</strong>{" "}
+                        {dependencies.join(", ")}. The preview uses Tailwind
+                        CSS.
                     </p>
                     <p>
                         <strong>Local render</strong> The preview runs{" "}
@@ -94,22 +92,11 @@ function WorkflowDetails({
                         <strong>Registry build</strong> Run this project script
                         from the Rivunai checkout.
                     </p>
-                    {catalogPath && (
-                        <p>
-                            <strong>Catalog output</strong>{" "}
-                            <code>{catalogPath}</code> · {itemCount}{" "}
-                            {itemCount === 1 ? "item" : "items"}
-                        </p>
-                    )}
-                    {!listed && (
-                        <p>
-                            <strong data-state="unavailable">
-                                Install unavailable
-                            </strong>{" "}
-                            {componentName} has no registry entry. The preview
-                            runs from local source.
-                        </p>
-                    )}
+                    <p>
+                        <strong>Catalog output</strong>{" "}
+                        <code>{catalogPath}</code> · {itemCount}{" "}
+                        {itemCount === 1 ? "item" : "items"}
+                    </p>
                     <HighlightedSource source={manifest} />
                 </>
             );
@@ -120,7 +107,7 @@ function WorkflowDetails({
                         <strong>Copy source</strong> Add {file} to your project.
                     </p>
                     <p>
-                        <strong>Project dependencies</strong>{" "}
+                        <strong>Registry dependencies</strong>{" "}
                         {dependencies.join(", ")}.
                     </p>
                     <p>

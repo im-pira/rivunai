@@ -82,10 +82,17 @@ with supporting files alongside each item.
 Run `pnpm registry:build` after editing the manifest or source. The shadcn CLI
 rebuilds the catalog and item JSON in `public/r/`, served by Next.js at
 `/r/registry.json` and `/r/<item-name>.json`. These generated files are ignored
-by Git. The generator replaces the entire output directory on each run.
+by Git. Generation validates the manifest and stages the new catalog and
+payloads before replacing the existing output.
 `pnpm build` generates them before compiling the site.
 
 ### Distribution verification
+
+Delete Button is the first published registry item. shadcn CLI 4.23.1 installed
+it and its Lucide dependency from the local `/r/delete-button.json` endpoint into
+fresh Next.js 16.4.6 and Vite 8.4.1 React projects configured with Tailwind CSS
+v4. Both production builds passed. Headless Chrome verified the installed
+button's styling, expansion, cancel action, animated confirmation, and reset.
 
 shadcn CLI 4.23.1 installed the temporary `test-button` from Rivunai's local
 `/r/test-button.json` endpoint into separate Next.js 16.4.6 and Vite 8.4.1 React

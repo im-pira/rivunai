@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import CameraControlPanel from "./experiments/camera-control-panel/camera-control-panel";
 import CopyComponent from "./experiments/copy-component/copy-component";
-import DeleteButton from "./experiments/delete-button/delete-button";
+import DeleteButton from "@/registry/delete-button/delete-button";
 import GithubHeatmap from "./experiments/github-heatmap/github-heatmap";
 import Keyboard from "./experiments/keyboard/keyboard";
 import Knob from "./experiments/knob/knob";

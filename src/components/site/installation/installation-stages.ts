@@ -45,10 +45,9 @@ export type InstallationContent = {
     exportName: string;
     dependencies: string[];
     buildCommand: string;
-    catalogPath?: string;
+    catalogPath: string;
     registryName: string;
     manifestFilename: string;
     manifest: string;
     itemCount: number;
-    listed: boolean;
 };
