@@ -10,7 +10,7 @@ import NftCard from "./experiments/nft-card/nft-card";
 import RetroSkeuomo from "./experiments/retro-skeuomo/retro-skeuomo";
 import ProfileCard from "./experiments/profile-card/profile-card";
 import SwitchButton from "@/registry/switch-button/switch-button";
-import WalletHolder from "./experiments/wallet-holder/wallet-holder";
+import WalletHolder from "@/registry/wallet-holder/wallet-holder";
 import styles from "./component-showcase.module.css";
 
 // Original experiments from im-pira/micro_ui at ad87b9f. These dimensions fit

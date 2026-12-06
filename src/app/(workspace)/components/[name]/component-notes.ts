@@ -1,3 +1,5 @@
+import { walletDefaults } from "@/registry/wallet-holder/wallet-defaults";
+import type { WalletHolderProps } from "@/registry/wallet-holder/wallet-holder";
 import {
     CENTER,
     defaultPinColor,
@@ -174,6 +176,19 @@ const locationProps = {
     },
 } satisfies Record<keyof LocationTrackingProps, PropNote>;
 
+const walletProps = {
+    balance: {
+        type: "number",
+        defaultValue: walletDefaults.balance,
+        description: "Balance displayed in whole US dollars.",
+    },
+    animationDuration: {
+        type: "number",
+        defaultValue: walletDefaults.animationDuration,
+        description: "Duration of each card slide, in milliseconds.",
+    },
+} satisfies Record<keyof WalletHolderProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -218,6 +233,12 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "wallet-holder": {
+        useCases: [
+            "Show a wallet balance and let users reveal illustrative cards in a finance dashboard or prototype.",
+        ],
+        props: walletProps,
     },
     "location-tracking": {
         useCases: [

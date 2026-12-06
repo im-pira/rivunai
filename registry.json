@@ -214,6 +214,37 @@
                     "target": "@components/rivunai/location-tracking/map-panel.tsx"
                 }
             ]
+        },
+        {
+            "name": "wallet-holder",
+            "type": "registry:component",
+            "title": "Wallet Holder",
+            "description": "A leather wallet with two interactive cards and an animated metallic balance display.",
+            "categories": ["interactive"],
+            "dependencies": [],
+            "docs": "Requires React and Tailwind CSS v4. The leather texture is embedded. The displayed cards and balance are illustrative.",
+            "files": [
+                {
+                    "path": "src/registry/wallet-holder/wallet-holder.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/wallet-holder/wallet-holder.tsx"
+                },
+                {
+                    "path": "src/registry/wallet-holder/wallet-holder.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/wallet-holder/wallet-holder.css"
+                },
+                {
+                    "path": "src/registry/wallet-holder/wallet-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/wallet-holder/wallet-defaults.ts"
+                },
+                {
+                    "path": "src/registry/wallet-holder/wallet-leather.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/wallet-holder/wallet-leather.css"
+                }
+            ]
         }
     ]
 }

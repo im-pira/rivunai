@@ -1,14 +1,23 @@
-.card-gold {
+.rivunai-wallet-fit {
+    zoom: min(
+        1,
+        calc(100cqw / var(--wallet-full-width, 440px)),
+        calc((100cqw - 28px) / 334px),
+        var(--wallet-height-scale, 1)
+    );
+}
+
+.rivunai-wallet .card-gold {
     --base-z: 10;
     --out-scale: 1.1;
 }
 
-.card-red {
+.rivunai-wallet .card-red {
     --base-z: 20;
     --out-scale: 1.16;
 }
 
-@keyframes cardOut {
+@keyframes rivunaiWalletCardOut {
     0% {
         transform: translate3d(-50%, 0, 0) scale(1);
         z-index: var(--base-z);
@@ -29,7 +38,7 @@
     }
 }
 
-@keyframes cardIn {
+@keyframes rivunaiWalletCardIn {
     0% {
         transform: translate3d(-50%, 8px, 0) scale(var(--out-scale));
         z-index: 50;
@@ -50,9 +59,9 @@
     }
 }
 
-.card-out,
-.card-in {
-    animation-duration: 680ms;
+.rivunai-wallet .card-out,
+.rivunai-wallet .card-in {
+    animation-duration: var(--wallet-animation-duration, 680ms);
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     animation-fill-mode: forwards;
     transform-origin: center;
@@ -60,10 +69,24 @@
     will-change: transform;
 }
 
-.card-out {
-    animation-name: cardOut;
+.rivunai-wallet .card-out {
+    animation-name: rivunaiWalletCardOut;
 }
 
-.card-in {
-    animation-name: cardIn;
+.rivunai-wallet .card-in {
+    animation-name: rivunaiWalletCardIn;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rivunai-wallet .card-out {
+        animation: none;
+        transform: translate3d(-50%, 8px, 0) scale(var(--out-scale));
+        z-index: 50;
+    }
+
+    .rivunai-wallet .card-in {
+        animation: none;
+        transform: translate3d(-50%, 0, 0);
+        z-index: var(--base-z);
+    }
 }

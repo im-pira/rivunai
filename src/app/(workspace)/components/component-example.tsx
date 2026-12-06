@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 const examples: Record<string, ComponentType> = {
     "copy-component": dynamic(() => import("@/examples/copy-component")),
     "location-tracking": dynamic(() => import("@/examples/location-tracking")),
+    "wallet-holder": dynamic(() => import("@/examples/wallet-holder")),
     knob: dynamic(() => import("@/examples/knob")),
     "github-heatmap": dynamic(() => import("@/examples/github-heatmap")),
     keyboard: dynamic(() => import("@/examples/keyboard")),

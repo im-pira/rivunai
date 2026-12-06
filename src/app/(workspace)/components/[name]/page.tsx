@@ -22,6 +22,7 @@ import { KeyboardPreview } from "./keyboard-preview";
 import { KnobPreview } from "./knob-preview";
 import { LocationTrackingPreview } from "./location-tracking-preview";
 import { SwitchButtonPreview } from "./switch-button-preview";
+import { WalletHolderPreview } from "./wallet-holder-preview";
 import detail from "./detail.module.css";
 
 type Props = { params: Promise<{ name: string }> };
@@ -130,6 +131,8 @@ export default async function ComponentPage({ params }: Props) {
                     <GithubHeatmapPreview name={name} code={sourceBlocks} />
                 ) : name === "location-tracking" ? (
                     <LocationTrackingPreview name={name} code={sourceBlocks} />
+                ) : name === "wallet-holder" ? (
+                    <WalletHolderPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

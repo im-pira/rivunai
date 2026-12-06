@@ -154,9 +154,8 @@
     transform: translateZ(0);
 }
 
-/* The wallet cards slide upward before settling on the front of the holder. */
-.experimentStage[data-portfolio-scene="wallet"] > :first-child {
-    padding-top: 6rem;
+.experimentStage[data-portfolio-scene="wallet"] {
+    --wallet-full-width: 404px;
 }
 
 .preview[data-running="false"] .experimentStage * {
