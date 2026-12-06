@@ -1,7 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { useState } from "react";
+import { useId, useState } from "react";
+import { cameraDefaults } from "./camera-defaults";
+import { cameraImage } from "./camera-image";
+// The embedded still is portable to plain React and needs no image loader.
+/* eslint-disable @next/next/no-img-element */
 import CameraLens from "./camera-lens";
 import {
     AELockButton,
@@ -11,11 +14,18 @@ import {
     useCameraControls,
 } from "./camera-controls";
 
-export default function CameraControlPanel({
-    running = true,
-}: {
+export type CameraControlPanelProps = {
     running?: boolean;
-}) {
+    lensValue?: number;
+    onLensChange?: (value: number) => void;
+};
+
+export default function CameraControlPanel({
+    running = cameraDefaults.running,
+    lensValue,
+    onLensChange,
+}: CameraControlPanelProps) {
+    const metalId = useId();
     const [previewOpen, setPreviewOpen] = useState(false);
     const {
         dialValue,
@@ -26,11 +36,11 @@ export default function CameraControlPanel({
         cycleMode,
         toggleAeLock,
         toggleRecording,
-    } = useCameraControls(running);
+    } = useCameraControls(lensValue, onLensChange);
 
     return (
-        <main className="flex min-h-full items-center justify-center bg-[#eeeeee]">
-            <div className="relative h-[285px] w-[620px]">
+        <div className="relative isolate flex min-h-full w-full min-w-0 items-center justify-center bg-[#eeeeee] [container-type:inline-size]">
+            <div className="relative h-[285px] w-[620px] shrink-0 [zoom:min(1,calc((100cqw_-_36px)/620px))]">
                 <div className="absolute -left-[30px] top-[14px] h-[255px] w-[175px] rounded-[90px] bg-black/18 blur-[52px]" />
                 <div className="absolute bottom-[-40px] left-[20px] h-[90px] w-[575px] rounded-full bg-black/18 blur-[52px]" />
                 <div className="absolute inset-[5px] rounded-[62px] bg-black/10 blur-[40px]" />
@@ -43,7 +53,7 @@ export default function CameraControlPanel({
                     >
                         <defs>
                             <linearGradient
-                                id="metal"
+                                id={metalId}
                                 x1="0"
                                 y1="0"
                                 x2="0"
@@ -57,7 +67,7 @@ export default function CameraControlPanel({
 
                         <path
                             d="M -20 66 H 388 C 438 66 462 84 476 120 L 515 305 H -20 Z"
-                            fill="url(#metal)"
+                            fill={`url(#${metalId})`}
                         />
                     </svg>
 
@@ -92,7 +102,7 @@ export default function CameraControlPanel({
                     </div>
 
                     <div className="absolute left-[220px] top-[17px] z-20">
-                        <ExposureMeter />
+                        <ExposureMeter running={running} />
                     </div>
 
                     <div className="absolute right-[31px] top-[14px] z-20 w-[104px] text-white/55">
@@ -117,14 +127,15 @@ export default function CameraControlPanel({
                     </div>
 
                     <button
+                        type="button"
+                        aria-label="Open camera preview"
                         onClick={() => setPreviewOpen(true)}
                         className="absolute left-[34px] top-[137px] z-20 size-[70px] overflow-hidden rounded-[10px] border-[4px] border-black bg-black"
                     >
-                        <Image
+                        <img
                             width={736}
                             height={736}
-                            unoptimized
-                            src="/showcase/camera-control-panel/camera.png"
+                            src={cameraImage}
                             alt=""
                             className="h-full w-full scale-[1.4] rounded-[5px] object-cover"
                         />
@@ -203,22 +214,23 @@ export default function CameraControlPanel({
             {previewOpen && (
                 <div
                     onClick={() => setPreviewOpen(false)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-[10px] animate-[fadeIn_220ms_ease-out]"
+                    className="absolute inset-0 z-50 flex [container-type:size] items-center justify-center bg-black/20 backdrop-blur-[10px] motion-safe:animate-[rivunaiCameraFade_220ms_ease-out]"
                 >
                     <div
                         onClick={(e) => e.stopPropagation()}
-                        className="relative overflow-hidden rounded-[18px] bg-black p-[5px] shadow-[0_24px_60px_rgba(0,0,0,0.35)] animate-[previewIn_260ms_cubic-bezier(.22,1,.36,1)]"
+                        className="relative overflow-hidden rounded-[18px] bg-black p-[5px] shadow-[0_24px_60px_rgba(0,0,0,0.35)] motion-safe:animate-[rivunaiCameraPreview_260ms_cubic-bezier(.22,1,.36,1)]"
                     >
-                        <Image
+                        <img
                             width={736}
                             height={736}
-                            unoptimized
-                            src="/showcase/camera-control-panel/camera.png"
+                            src={cameraImage}
                             alt="Camera preview"
-                            className="h-[320px] w-[360px] rounded-[14px] object-cover"
+                            className="h-[min(320px,80cqh)] w-[min(360px,85cqw)] rounded-[14px] object-cover"
                         />
 
                         <button
+                            type="button"
+                            aria-label="Close camera preview"
                             onClick={() => setPreviewOpen(false)}
                             className="absolute right-[10px] top-[10px] flex size-[26px] items-center justify-center rounded-full bg-black/50 text-[14px] text-white/80 backdrop-blur-md"
                         >
@@ -227,12 +239,12 @@ export default function CameraControlPanel({
                     </div>
 
                     <style>{`
-      @keyframes fadeIn {
+      @keyframes rivunaiCameraFade {
         from { opacity: 0; }
         to { opacity: 1; }
       }
 
-      @keyframes previewIn {
+      @keyframes rivunaiCameraPreview {
         from {
           opacity: 0;
           transform: scale(.88) translateY(8px);
@@ -245,6 +257,6 @@ export default function CameraControlPanel({
     `}</style>
                 </div>
             )}
-        </main>
+        </div>
     );
 }

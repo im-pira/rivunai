@@ -1,33 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { cameraDefaults } from "./camera-defaults";
 
-export function useCameraControls(running: boolean) {
-    const [meterIndex, setMeterIndex] = useState(6);
-    const [dialValue, setDialValue] = useState(50);
+export function useCameraControls(
+    lensValue?: number,
+    onLensChange?: (value: number) => void,
+) {
+    const [internalDial, setInternalDial] = useState(cameraDefaults.lensValue);
+    const dialValue = lensValue ?? internalDial;
     const [mode, setMode] = useState<"M" | "S" | "A">("S");
     const [aeLocked, setAeLocked] = useState(false);
     const [recording, setRecording] = useState(false);
 
-    useEffect(() => {
-        if (!running) return;
-        const interval = setInterval(() => {
-            setMeterIndex((current) => {
-                const movement = Math.floor(Math.random() * 3) - 1;
-                return Math.max(2, Math.min(12, current + movement));
-            });
-        }, 450);
-
-        return () => clearInterval(interval);
-    }, [running]);
-
     const rotateDial = (direction: "left" | "right") => {
-        setDialValue((value) =>
-            Math.max(
-                0,
-                Math.min(100, value + (direction === "right" ? 5 : -5)),
-            ),
+        const value = Math.max(
+            0,
+            Math.min(100, dialValue + (direction === "right" ? 5 : -5)),
         );
+        if (lensValue === undefined) setInternalDial(value);
+        onLensChange?.(value);
     };
 
     const cycleMode = () => {
@@ -39,7 +31,6 @@ export function useCameraControls(running: boolean) {
     };
 
     return {
-        meterIndex,
         dialValue,
         mode,
         aeLocked,
@@ -51,7 +42,7 @@ export function useCameraControls(running: boolean) {
         toggleRecording: () => setRecording((value) => !value),
     };
 }
-export function ExposureMeter() {
+export function ExposureMeter({ running }: { running: boolean }) {
     const bars = [
         8, 16, 22, 14, 10, 18, 28, 12, 20, 9, 14, 26, 18, 7, 24, 16, 11, 21, 13,
         30, 17, 9, 20, 25, 12, 18, 8, 14, 23, 19, 10, 27, 15, 11, 22, 16,
@@ -61,7 +52,10 @@ export function ExposureMeter() {
         <div className="relative h-[34px] w-[112px] overflow-hidden rounded-[10px] border border-white/10 bg-[#141414]">
             <div className="absolute left-1/2 top-[4px] z-20 h-[26px] w-px -translate-x-1/2 bg-[#e74848]" />
 
-            <div className="absolute inset-y-[4px] left-0 flex animate-[meterScroll_8s_linear_infinite] items-center">
+            <div
+                className="absolute inset-y-[4px] left-0 flex motion-safe:animate-[rivunaiCameraMeter_8s_linear_infinite] items-center"
+                style={{ animationPlayState: running ? "running" : "paused" }}
+            >
                 {[0, 1].map((copy) => (
                     <div
                         key={copy}
@@ -82,7 +76,7 @@ export function ExposureMeter() {
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[14px] bg-gradient-to-l from-[#141414] to-transparent" />
 
             <style>{`
-        @keyframes meterScroll {
+        @keyframes rivunaiCameraMeter {
           from {
             transform: translateX(0);
           }
@@ -95,6 +89,8 @@ export function ExposureMeter() {
     );
 }
 
+const modeTransitionMs = 650;
+
 export function ModeControl({
     mode,
     onChange,
@@ -103,6 +99,9 @@ export function ModeControl({
     onChange: () => void;
 }) {
     const [shifting, setShifting] = useState(false);
+    const shiftTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    useEffect(() => () => clearTimeout(shiftTimer.current), []);
 
     const modes: Array<"M" | "S" | "A"> = ["M", "S", "A"];
     const index = modes.indexOf(mode);
@@ -119,11 +118,18 @@ export function ModeControl({
     ];
 
     const shift = () => {
-        if (!shifting) setShifting(true);
+        if (shifting) return;
+        setShifting(true);
+        shiftTimer.current = setTimeout(() => {
+            onChange();
+            setShifting(false);
+        }, modeTransitionMs);
     };
 
     return (
         <button
+            type="button"
+            aria-label={`Switch camera mode, current mode ${mode}`}
             onClick={shift}
             className="relative h-[108px] w-[50px] overflow-hidden rounded-[25px] bg-[#101010] shadow-[inset_0_1px_2px_rgba(255,255,255,0.04),0_5px_12px_rgba(0,0,0,0.2)]"
         >
@@ -137,13 +143,9 @@ export function ModeControl({
                 return (
                     <span
                         key={`${item.role}-${item.value}`}
-                        onTransitionEnd={() => {
-                            if (item.role !== "current" || !shifting) return;
-                            onChange();
-                            setShifting(false);
-                        }}
-                        className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex size-[34px] items-center justify-center transition-[transform,opacity,color,font-size] duration-[650ms] ease-[cubic-bezier(.22,.8,.2,1)]"
+                        className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex size-[34px] items-center justify-center transition-[transform,opacity,color,font-size] ease-[cubic-bezier(.22,.8,.2,1)]"
                         style={{
+                            transitionDuration: `${modeTransitionMs}ms`,
                             transform: `translate(-50%, calc(-50% + ${
                                 shifting ? item.to : item.from
                             }px)) scale(${focused ? 1 : 0.82})`,
@@ -176,6 +178,9 @@ export function AELockButton({
 }) {
     return (
         <button
+            type="button"
+            aria-label="Exposure lock"
+            aria-pressed={active}
             onClick={onClick}
             className={`flex h-[42px] w-[88px] items-center justify-center rounded-[13px] border transition-all duration-200 ${
                 active
@@ -203,6 +208,9 @@ export function ShutterButton({
 }) {
     return (
         <button
+            type="button"
+            aria-label="Shutter"
+            aria-pressed={recording}
             onClick={onClick}
             className={`flex size-[30px] items-center justify-center rounded-[10px] transition-all duration-200 ${
                 recording ? "scale-95 bg-[#f04a32]" : "bg-[#81382f]"

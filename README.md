@@ -96,6 +96,12 @@ dial rotation and embedded font, heatmap year selection and corner radius, and t
 location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 
+Camera Control Panel was installed from the local
+`/r/camera-control-panel.json` endpoint with `pnpm dlx shadcn@4.23.1 add`
+in fresh Next.js 16.4.6 and Vite 8.4.1 React projects using Tailwind CSS v4.
+Both builds passed. Chrome verified the animated iris, mode selector,
+exposure lock, lens dial, and embedded preview image.
+
 Wallet Holder was installed from the local `/r/wallet-holder.json` endpoint
 with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
 React projects using Tailwind CSS v4. Both production builds passed, and

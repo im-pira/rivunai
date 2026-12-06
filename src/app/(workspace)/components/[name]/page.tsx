@@ -10,6 +10,7 @@ import registry from "../../../../../registry.json";
 import { Workspace } from "../workspace";
 import styles from "../../workspace.module.css";
 import { ComponentExample } from "../component-example";
+import { CameraControlPanelPreview } from "./camera-control-panel-preview";
 import { CodeBlock } from "./code-block";
 import { CopyComponentPreview } from "./copy-component-preview";
 import { componentNotes } from "./component-notes";
@@ -133,6 +134,11 @@ export default async function ComponentPage({ params }: Props) {
                     <LocationTrackingPreview name={name} code={sourceBlocks} />
                 ) : name === "wallet-holder" ? (
                     <WalletHolderPreview name={name} code={sourceBlocks} />
+                ) : name === "camera-control-panel" ? (
+                    <CameraControlPanelPreview
+                        name={name}
+                        code={sourceBlocks}
+                    />
                 ) : (
                     <DetailTabs
                         label="Component example"

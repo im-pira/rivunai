@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useId, useRef } from "react";
+
 type CameraLensProps = {
     open: boolean;
     value?: number;
@@ -11,6 +13,22 @@ export default function CameraLens({
     value = 50,
     onChange,
 }: CameraLensProps) {
+    const id = useId();
+    const dial = useRef<HTMLDivElement>(null);
+    const touchStart = useRef<number | null>(null);
+
+    useEffect(() => {
+        const element = dial.current;
+        if (!element || !onChange) return;
+        function scroll(event: WheelEvent) {
+            if (!event.deltaY) return;
+            event.preventDefault();
+            onChange?.(event.deltaY > 0 ? "left" : "right");
+        }
+        element.addEventListener("wheel", scroll, { passive: false });
+        return () => element.removeEventListener("wheel", scroll);
+    }, [onChange]);
+
     const bladeCount = 8;
     const cx = 74;
     const cy = 74;
@@ -48,12 +66,33 @@ export default function CameraLens({
 
     return (
         <div
-            className="relative size-[148px] select-none"
-            onWheel={(event) => {
-                if (!onChange) return;
-
+            ref={dial}
+            className="relative size-[148px] touch-pan-y select-none focus-visible:outline-2 focus-visible:outline-offset-2"
+            role="slider"
+            tabIndex={0}
+            aria-label="Lens dial"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={value}
+            onKeyDown={(event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight")
+                    return;
                 event.preventDefault();
-                onChange(event.deltaY > 0 ? "left" : "right");
+                onChange?.(event.key === "ArrowLeft" ? "left" : "right");
+            }}
+            onPointerDown={(event) => {
+                if (event.pointerType !== "touch") return;
+                touchStart.current = event.clientX;
+            }}
+            onPointerCancel={() => {
+                touchStart.current = null;
+            }}
+            onPointerUp={(event) => {
+                const start = touchStart.current;
+                touchStart.current = null;
+                if (start === null || Math.abs(event.clientX - start) < 12)
+                    return;
+                onChange?.(event.clientX < start ? "left" : "right");
             }}
         >
             <div className="absolute -inset-[14px] rounded-full bg-black/20 blur-[15px]" />
@@ -76,13 +115,24 @@ export default function CameraLens({
 
             <svg viewBox="0 0 148 148" className="absolute inset-0 size-full">
                 <defs>
-                    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+                    <linearGradient
+                        id={`${id}-blade`}
+                        x1="0"
+                        y1="0"
+                        x2="1"
+                        y2="1"
+                    >
                         <stop offset="0%" stopColor="#42484b" />
                         <stop offset="50%" stopColor="#292e31" />
                         <stop offset="100%" stopColor="#171a1c" />
                     </linearGradient>
 
-                    <radialGradient id="lensGlass" cx="42%" cy="36%" r="78%">
+                    <radialGradient
+                        id={`${id}-lensGlass`}
+                        cx="42%"
+                        cy="36%"
+                        r="78%"
+                    >
                         <stop offset="0%" stopColor="#15242c" />
                         <stop offset="18%" stopColor="#0a151b" />
                         <stop offset="45%" stopColor="#04090c" />
@@ -90,24 +140,29 @@ export default function CameraLens({
                         <stop offset="100%" stopColor="#000000" />
                     </radialGradient>
 
-                    <radialGradient id="lensDepth" cx="50%" cy="45%" r="60%">
+                    <radialGradient
+                        id={`${id}-lensDepth`}
+                        cx="50%"
+                        cy="45%"
+                        r="60%"
+                    >
                         <stop offset="0%" stopColor="#071116" />
                         <stop offset="55%" stopColor="#020507" />
                         <stop offset="100%" stopColor="#000000" />
                     </radialGradient>
 
-                    <clipPath id="irisClip">
+                    <clipPath id={`${id}-irisClip`}>
                         <circle cx="74" cy="74" r="48" />
                     </clipPath>
 
-                    <filter id="glassBlur">
+                    <filter id={`${id}-glassBlur`}>
                         <feGaussianBlur stdDeviation="3" />
                     </filter>
                 </defs>
 
                 <circle cx="74" cy="74" r="49" fill="#020303" />
 
-                <g clipPath="url(#irisClip)">
+                <g clipPath={`url(#${id}-irisClip)`}>
                     <g
                         style={{
                             transformOrigin: "74px 74px",
@@ -121,7 +176,7 @@ export default function CameraLens({
                             <path
                                 key={index}
                                 d={createBlade(index)}
-                                fill="url(#blade)"
+                                fill={`url(#${id}-blade)`}
                                 stroke="#0b0d0e"
                                 strokeWidth="0.8"
                             />
@@ -132,7 +187,7 @@ export default function CameraLens({
                 <circle
                     cx="74"
                     cy="74"
-                    fill="url(#lensGlass)"
+                    fill={`url(#${id}-lensGlass)`}
                     style={{
                         r: open ? 44 : 10,
                         transition: "r 1000ms cubic-bezier(.2,.8,.2,1)",
@@ -142,7 +197,7 @@ export default function CameraLens({
                 <circle
                     cx="74"
                     cy="74"
-                    fill="url(#lensDepth)"
+                    fill={`url(#${id}-lensDepth)`}
                     style={{
                         r: open ? 38 : 7,
                         opacity: open ? 0.95 : 0.2,
@@ -158,7 +213,7 @@ export default function CameraLens({
                     ry="7"
                     transform="rotate(-28 58 51)"
                     fill="rgba(255,255,255,0.05)"
-                    filter="url(#glassBlur)"
+                    filter={`url(#${id}-glassBlur)`}
                     style={{
                         opacity: open ? 1 : 0,
                         transition: "opacity 700ms ease 250ms",
@@ -201,10 +256,13 @@ export default function CameraLens({
                 className="pointer-events-none absolute inset-0 z-20 size-full"
             >
                 <defs>
-                    <path id="lensTextTop" d="M 26 77 A 49 49 0 0 1 122 77" />
+                    <path
+                        id={`${id}-lensTextTop`}
+                        d="M 26 77 A 49 49 0 0 1 122 77"
+                    />
 
                     <path
-                        id="lensTextBottom"
+                        id={`${id}-lensTextBottom`}
                         d="M 122 79 A 49 49 0 0 1 26 79"
                     />
                 </defs>
@@ -214,7 +272,7 @@ export default function CameraLens({
                     fontSize="4.6"
                     letterSpacing="1.2"
                 >
-                    <textPath href="#lensTextTop" startOffset="15%">
+                    <textPath href={`#${id}-lensTextTop`} startOffset="15%">
                         CAMERA LENS · 50MM · F1.4
                     </textPath>
                 </text>
@@ -224,7 +282,7 @@ export default function CameraLens({
                     fontSize="3.9"
                     letterSpacing="1"
                 >
-                    <textPath href="#lensTextBottom" startOffset="23%">
+                    <textPath href={`#${id}-lensTextBottom`} startOffset="23%">
                         OPTICAL SYSTEM 001
                     </textPath>
                 </text>

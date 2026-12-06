@@ -1,3 +1,5 @@
+import { cameraDefaults } from "@/registry/camera-control-panel/camera-defaults";
+import type { CameraControlPanelProps } from "@/registry/camera-control-panel/camera-control-panel";
 import { walletDefaults } from "@/registry/wallet-holder/wallet-defaults";
 import type { WalletHolderProps } from "@/registry/wallet-holder/wallet-holder";
 import {
@@ -189,6 +191,23 @@ const walletProps = {
     },
 } satisfies Record<keyof WalletHolderProps, PropNote>;
 
+const cameraProps = {
+    running: {
+        type: "boolean",
+        defaultValue: String(cameraDefaults.running),
+        description: "Plays or pauses the exposure meter.",
+    },
+    lensValue: {
+        type: "number",
+        defaultValue: cameraDefaults.lensValue,
+        description: "Controlled lens dial reading from 0 to 100.",
+    },
+    onLensChange: {
+        type: "(value: number) => void",
+        description: "Receives the new reading when the lens dial is adjusted.",
+    },
+} satisfies Record<keyof CameraControlPanelProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -233,6 +252,12 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "camera-control-panel": {
+        useCases: [
+            "Prototype camera controls or demonstrate an animated hardware interface.",
+        ],
+        props: cameraProps,
     },
     "wallet-holder": {
         useCases: [

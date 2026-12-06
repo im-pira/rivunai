@@ -245,6 +245,42 @@
                     "target": "@components/rivunai/wallet-holder/wallet-leather.css"
                 }
             ]
+        },
+        {
+            "name": "camera-control-panel",
+            "type": "registry:component",
+            "title": "Camera Control Panel",
+            "description": "A camera-inspired control surface with an animated iris, exposure meter, and image preview.",
+            "categories": ["interactive"],
+            "dependencies": [],
+            "docs": "Requires React and Tailwind CSS v4. Includes an embedded preview still. Camera controls simulate a camera interface.",
+            "files": [
+                {
+                    "path": "src/registry/camera-control-panel/camera-control-panel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/camera-control-panel/camera-control-panel.tsx"
+                },
+                {
+                    "path": "src/registry/camera-control-panel/camera-controls.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/camera-control-panel/camera-controls.tsx"
+                },
+                {
+                    "path": "src/registry/camera-control-panel/camera-lens.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/camera-control-panel/camera-lens.tsx"
+                },
+                {
+                    "path": "src/registry/camera-control-panel/camera-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/camera-control-panel/camera-defaults.ts"
+                },
+                {
+                    "path": "src/registry/camera-control-panel/camera-image.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/camera-control-panel/camera-image.ts"
+                }
+            ]
         }
     ]
 }
