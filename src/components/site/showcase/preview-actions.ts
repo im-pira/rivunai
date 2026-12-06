@@ -25,6 +25,14 @@ export function findPreviewAction(preview: HTMLElement, step: number) {
         stage.querySelectorAll<HTMLElement>("button:not(:disabled)"),
     ).filter(isVisible);
 
+    if (scene === "retro-skeuomo") {
+        // Leave audio playback to the user. Demo the track controls while paused.
+        if (!stage.querySelector("audio")?.paused) return;
+        return actions.find(
+            (button) => button.getAttribute("aria-label") === "Next track",
+        );
+    }
+
     if (scene === "location") {
         const locationActions = [
             "Send message",
