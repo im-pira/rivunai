@@ -281,6 +281,32 @@
                     "target": "@components/rivunai/camera-control-panel/camera-image.ts"
                 }
             ]
+        },
+        {
+            "name": "profile-card",
+            "type": "registry:component",
+            "title": "Profile Card",
+            "description": "A metallic profile card with an animated portrait frame, presence indicator, and member action.",
+            "categories": ["interactive"],
+            "dependencies": [],
+            "docs": "Requires React and Tailwind CSS v4. Supply your own portrait with portraitSrc and wire the member action through onAddMember.",
+            "files": [
+                {
+                    "path": "src/registry/profile-card/profile-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/profile-card/profile-card.tsx"
+                },
+                {
+                    "path": "src/registry/profile-card/profile-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/profile-card/profile-defaults.ts"
+                },
+                {
+                    "path": "src/registry/profile-card/profile-portrait.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/profile-card/profile-portrait.ts"
+                }
+            ]
         }
     ]
 }

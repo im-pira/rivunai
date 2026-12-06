@@ -96,6 +96,14 @@ dial rotation and embedded font, heatmap year selection and corner radius, and t
 location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 
+Profile Card was installed from the local `/r/profile-card.json` endpoint
+with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
+React projects using Tailwind CSS v4. Both production builds passed, and
+Chrome verified the portrait, animated frame, and member callback. The
+embedded portrait comes from the original showcase. Its redistribution
+rights still need verification before public release. Use `portraitSrc` to
+supply your own image.
+
 Camera Control Panel was installed from the local
 `/r/camera-control-panel.json` endpoint with `pnpm dlx shadcn@4.23.1 add`
 in fresh Next.js 16.4.6 and Vite 8.4.1 React projects using Tailwind CSS v4.

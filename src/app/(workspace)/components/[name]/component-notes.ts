@@ -1,3 +1,5 @@
+import { profileDefaults } from "@/registry/profile-card/profile-defaults";
+import type { ProfileCardProps } from "@/registry/profile-card/profile-card";
 import { cameraDefaults } from "@/registry/camera-control-panel/camera-defaults";
 import type { CameraControlPanelProps } from "@/registry/camera-control-panel/camera-control-panel";
 import { walletDefaults } from "@/registry/wallet-holder/wallet-defaults";
@@ -208,6 +210,29 @@ const cameraProps = {
     },
 } satisfies Record<keyof CameraControlPanelProps, PropNote>;
 
+const profileProps = {
+    handle: {
+        type: "string",
+        defaultValue: profileDefaults.handle,
+        description: "Account handle displayed below the portrait.",
+    },
+    online: {
+        type: "boolean",
+        defaultValue: String(profileDefaults.online),
+        description:
+            "Shows the green presence dot when online and a neutral dot when offline.",
+    },
+    portraitSrc: {
+        type: "string",
+        defaultValue: "Embedded sample portrait",
+        description: "Image URL used for the portrait and avatar.",
+    },
+    onAddMember: {
+        type: "() => void",
+        description: "Runs when Add member is activated.",
+    },
+} satisfies Record<keyof ProfileCardProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -252,6 +277,12 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "profile-card": {
+        useCases: [
+            "Present a member profile and presence in a community or team interface.",
+        ],
+        props: profileProps,
     },
     "camera-control-panel": {
         useCases: [
