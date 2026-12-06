@@ -1,3 +1,5 @@
+import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
+import type { PixelButtonProps } from "@/registry/pixel-button/pixel-button";
 import { nftDefaults } from "@/registry/nft-card/nft-defaults";
 import type { NFTCardProps } from "@/registry/nft-card/nft-card";
 import { profileDefaults } from "@/registry/profile-card/profile-defaults";
@@ -270,6 +272,23 @@ const nftProps = {
     },
 } satisfies Record<keyof NFTCardProps, PropNote>;
 
+const pixelProps = {
+    label: {
+        type: "string",
+        defaultValue: pixelDefaults.label,
+        description: "Text displayed on the button.",
+    },
+    waveDuration: {
+        type: "number",
+        defaultValue: pixelDefaults.waveDuration,
+        description: "Duration of the pixel wave in milliseconds.",
+    },
+    onClick: {
+        type: "() => void",
+        description: "Runs when the button is activated.",
+    },
+} satisfies Record<keyof PixelButtonProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -314,6 +333,12 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "pixel-button": {
+        useCases: [
+            "Add pixel shimmer feedback to a primary action or onboarding button.",
+        ],
+        props: pixelProps,
     },
     "nft-card": {
         useCases: [

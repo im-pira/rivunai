@@ -96,6 +96,11 @@ dial rotation and embedded font, heatmap year selection and corner radius, and t
 location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 
+Pixel Button was installed from the local `/r/pixel-button.json` endpoint
+with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
+React projects using Tailwind CSS v4. Both builds passed, and Chrome
+verified the pixel wave and click callback.
+
 NFT Card was installed from the local `/r/nft-card.json` endpoint with
 `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1 React
 projects using Tailwind CSS v4. Both production builds passed, and Chrome

@@ -1,40 +1,67 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function PixelButton() {
+import { pixelDefaults } from "./pixel-defaults";
+
+export type PixelButtonProps = {
+    label?: string;
+    waveDuration?: number;
+    onClick?: () => void;
+};
+
+export default function PixelButton({
+    label = pixelDefaults.label,
+    waveDuration = pixelDefaults.waveDuration,
+    onClick,
+}: PixelButtonProps) {
     const [wave, setWave] = useState<number | null>(null);
     const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
-    const play = () => {
-        if (timer.current) clearInterval(timer.current);
+    useEffect(() => () => clearInterval(timer.current ?? undefined), []);
 
+    const play = (event: React.MouseEvent<HTMLButtonElement>) => {
+        onClick?.();
+        clearInterval(timer.current ?? undefined);
+        if (
+            event.currentTarget.ownerDocument.defaultView?.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches
+        ) {
+            setWave(null);
+            return;
+        }
+
+        const step = (51 * 20) / Math.max(20, waveDuration);
         let x = -3;
         setWave(x);
-
-        timer.current = setInterval(() => {
-            x += 0.55;
-            setWave(x);
-
-            if (x > 48) {
-                clearInterval(timer.current!);
+        const activeTimer = setInterval(() => {
+            x += step;
+            if (x >= 48) {
+                clearInterval(activeTimer);
                 timer.current = null;
                 setWave(null);
+            } else {
+                setWave(x);
             }
         }, 20);
+        timer.current = activeTimer;
     };
 
     return (
-        <div className="flex min-h-full items-center justify-center bg-[#fcfdff]">
+        <div className="flex min-h-full w-full min-w-0 items-center justify-center bg-[#fcfdff] [container-type:inline-size]">
             <button
+                type="button"
+                data-pixel-button
+                data-wave-active={wave !== null}
                 onClick={play}
                 className="
-        relative h-[130px] w-[400px] overflow-hidden rounded-[30px]
+        relative h-[130px] w-[400px] shrink-0 [zoom:min(1,calc((100cqw_-_48px)/400px))] overflow-hidden rounded-[30px]
         bg-[#4c83e6]
         shadow-[0_30px_60px_-24px_rgba(0,0,0,.35),0_12px_24px_-16px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.35),inset_0_-2px_4px_rgba(0,0,0,.12)]
         transition-transform duration-150
         ease-[cubic-bezier(.23,1,.32,1)]
-        active:scale-[.97]
+        motion-safe:active:scale-[.97]
       "
             >
                 <div className="pointer-events-none absolute inset-[1px] rounded-[39px] ring-1 ring-white/15" />
@@ -107,8 +134,8 @@ export default function PixelButton() {
 
                 <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-white/30" />
 
-                <span className="relative z-10 text-[34px] font-bold tracking-[-1.4px] text-white drop-shadow-[0_2px_2px_rgba(28,73,160,.5)]">
-                    Get started
+                <span className="relative z-10 mx-6 block truncate text-[34px] font-bold tracking-[-1.4px] text-white drop-shadow-[0_2px_2px_rgba(28,73,160,.5)]">
+                    {label}
                 </span>
             </button>
         </div>

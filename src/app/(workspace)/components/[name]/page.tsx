@@ -13,6 +13,7 @@ import { ComponentExample } from "../component-example";
 import { CameraControlPanelPreview } from "./camera-control-panel-preview";
 import { ProfileCardPreview } from "./profile-card-preview";
 import { NFTCardPreview } from "./nft-card-preview";
+import { PixelButtonPreview } from "./pixel-button-preview";
 import { CodeBlock } from "./code-block";
 import { CopyComponentPreview } from "./copy-component-preview";
 import { componentNotes } from "./component-notes";
@@ -145,6 +146,8 @@ export default async function ComponentPage({ params }: Props) {
                     <ProfileCardPreview name={name} code={sourceBlocks} />
                 ) : name === "nft-card" ? (
                     <NFTCardPreview name={name} code={sourceBlocks} />
+                ) : name === "pixel-button" ? (
+                    <PixelButtonPreview name={name} code={sourceBlocks} />
                 ) : (
                     <DetailTabs
                         label="Component example"

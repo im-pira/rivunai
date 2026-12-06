@@ -333,6 +333,27 @@
                     "target": "@components/rivunai/nft-card/nft-artwork.ts"
                 }
             ]
+        },
+        {
+            "name": "pixel-button",
+            "type": "registry:component",
+            "title": "Pixel Button",
+            "description": "A tactile blue button with a pixel shimmer that sweeps across it on activation.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires React and Tailwind CSS v4. Wire an action through onClick.",
+            "files": [
+                {
+                    "path": "src/registry/pixel-button/pixel-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/pixel-button/pixel-button.tsx"
+                },
+                {
+                    "path": "src/registry/pixel-button/pixel-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/pixel-button/pixel-defaults.ts"
+                }
+            ]
         }
     ]
 }
