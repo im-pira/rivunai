@@ -24,7 +24,17 @@ export function groupComponents(items: CatalogItem[]) {
 }
 
 export function searchComponents(items: CatalogItem[], query: string) {
-    const terms = query.trim().toLowerCase().split(/\s+/);
+    const normalized = query.trim().toLowerCase();
+    const categoryMatches = items.filter((item) =>
+        item.categories.some(
+            (category) =>
+                category === normalized ||
+                categoryTitle(category).toLowerCase() === normalized,
+        ),
+    );
+    if (categoryMatches.length) return categoryMatches;
+
+    const terms = normalized.split(/\s+/);
     return items.filter((item) => {
         const searchable = [
             item.name,
