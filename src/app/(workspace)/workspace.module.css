@@ -328,6 +328,14 @@
         monospace;
 }
 
+.sidebar .count {
+    min-height: 0;
+    justify-items: end;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+}
+
 .category {
     cursor: pointer;
     list-style: none;
