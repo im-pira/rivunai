@@ -110,11 +110,14 @@ location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 
 Retro Skeuomo was installed from the local `/r/retro-skeuomo.json` endpoint
-with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
-React projects using Tailwind CSS v4. Both builds passed, and Chrome verified
-track navigation and play/pause with the hosted iTunes preview. The registry
-ships source code and the original remote media URLs. Review the provider’s
-media usage terms before publicly redistributing the demo.
+with `pnpm dlx shadcn@4.23.1 add` in fresh projects created with
+create-next-app 16.4.6 (Next.js 16.4.6, React 19.3.0, Tailwind CSS 4.3.3) and
+create-vite (Vite 8.4.1, React 19.3.1, Tailwind CSS 4.3.5). Both production
+builds passed, and headless Chrome at 1440px and 390px verified play, pause,
+next, previous and automatic advance at the end of a track. Its sample
+playlist is three short original loops that `loops.ts` renders as WAV data
+URIs, with covers drawn as inline SVG. It needs no network access or media
+files. Pass your own tracks by editing `tracks.ts`.
 
 Pixel Button was installed from the local `/r/pixel-button.json` endpoint
 with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
