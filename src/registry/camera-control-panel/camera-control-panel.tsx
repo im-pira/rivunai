@@ -40,7 +40,7 @@ export default function CameraControlPanel({
 
     return (
         <div className="relative isolate flex min-h-full w-full min-w-0 items-center justify-center bg-[#eeeeee] [container-type:inline-size]">
-            <div className="relative h-[285px] w-[620px] shrink-0 [zoom:min(1,calc((100cqw_-_36px)/620px))]">
+            <div className="relative h-[285px] w-[620px] shrink-0 [zoom:min(var(--camera-preview-max-scale,1),calc((100cqw_-_36px)/620px))]">
                 <div className="absolute -left-[30px] top-[14px] h-[255px] w-[175px] rounded-[90px] bg-black/18 blur-[52px]" />
                 <div className="absolute bottom-[-40px] left-[20px] h-[90px] w-[575px] rounded-full bg-black/18 blur-[52px]" />
                 <div className="absolute inset-[5px] rounded-[62px] bg-black/10 blur-[40px]" />

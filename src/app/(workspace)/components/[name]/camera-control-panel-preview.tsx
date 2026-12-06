@@ -70,11 +70,13 @@ export function CameraControlPanelPreview({
                 </>
             }
         >
-            <CameraControlPanelExample
-                lensValue={lensValue}
-                onLensChange={setLensValue}
-                running={running}
-            />
+            <div className="grid min-h-full [--camera-preview-max-scale:0.92]">
+                <CameraControlPanelExample
+                    lensValue={lensValue}
+                    onLensChange={setLensValue}
+                    running={running}
+                />
+            </div>
         </ComponentPreview>
     );
 }
