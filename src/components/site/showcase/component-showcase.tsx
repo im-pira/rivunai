@@ -10,7 +10,7 @@ const columns = [
         { scene: "knob", name: "Knob", height: 255 },
         { scene: "copy", name: "Copy Component", height: 140 },
         { scene: "wallet", name: "Wallet Holder", height: 315 },
-        { scene: "retro-skeuomo", name: "Retro Skeuomo", height: 190 },
+        { scene: "heatmap", name: "GitHub Heatmap", height: 185 },
     ],
     [
         { scene: "nft", name: "NFT Card", height: 248 },
@@ -22,7 +22,6 @@ const columns = [
         { scene: "keyboard", name: "Keyboard", height: 185 },
         { scene: "location", name: "Location Tracking", height: 305 },
         { scene: "camera", name: "Camera Control Panel", height: 236 },
-        { scene: "heatmap", name: "GitHub Heatmap", height: 185 },
     ],
 ] satisfies Preview[][];
 

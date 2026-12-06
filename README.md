@@ -88,7 +88,7 @@ payloads before replacing the existing output.
 
 ### Distribution verification
 
-The full 13-component audit used four fresh React 19.2 projects with
+The earlier 13-component audit used four fresh React 19.2 projects with
 Tailwind CSS 4.3.3. For each of Next.js 16.4.6 and Vite 8.4.1, one project
 installed every item through `pnpm dlx shadcn@4.23.1 add` using the local
 registry. A separate project used the documented manual source targets and
@@ -109,12 +109,9 @@ dial rotation and embedded font, heatmap year selection and corner radius, and t
 location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 
-Retro Skeuomo was installed from the local `/r/retro-skeuomo.json` endpoint
-with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
-React projects using Tailwind CSS v4. Both builds passed, and Chrome verified
-track navigation and play/pause with the hosted iTunes preview. The registry
-ships source code and the original remote media URLs. Review the provider’s
-media usage terms before publicly redistributing the demo.
+Retro Skeuomo is not published. Its source remains in `src/registry/` while
+the sample playlist is replaced. See
+[HIDDEN.md](src/registry/retro-skeuomo/HIDDEN.md).
 
 Pixel Button was installed from the local `/r/pixel-button.json` endpoint
 with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
@@ -124,9 +121,9 @@ verified the pixel wave and click callback.
 NFT Card was installed from the local `/r/nft-card.json` endpoint with
 `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1 React
 projects using Tailwind CSS v4. Both production builds passed, and Chrome
-verified the embedded artwork and View asset callback. The original showcase
-artwork needs redistribution rights verification before public release.
-Use `artworkSrc` to supply your own image.
+verified the embedded artwork and View asset callback. The artwork is an
+SVG drawn in code since that check, and was not reinstalled. Use `artworkSrc`
+to supply your own image.
 
 Profile Card was installed from the local `/r/profile-card.json` endpoint
 with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
