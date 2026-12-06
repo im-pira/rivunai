@@ -48,7 +48,7 @@ export default function WalletHolder({
     return (
         <div className="rivunai-wallet flex min-h-full w-full min-w-0 items-center justify-center bg-[#2f382f] [container-type:inline-size]">
             <div
-                className="rivunai-wallet-fit shrink-0 pt-[102px] pb-2"
+                className="rivunai-wallet-fit shrink-0 pt-[102px] pb-[var(--wallet-bottom-clearance,0.5rem)]"
                 style={
                     {
                         "--wallet-animation-duration": `${animationDuration}ms`,

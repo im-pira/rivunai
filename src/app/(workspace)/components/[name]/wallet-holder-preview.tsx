@@ -12,6 +12,7 @@ const replaySteps = [
     { selector: 'button[aria-label="Gold card"]', delay: 100 },
     { selector: 'button[aria-label="Gold card"]', delay: 1240 },
     { selector: 'button[aria-label="Red card"]', delay: 2380 },
+    { selector: 'button[aria-label="Red card"]', delay: 3520 },
 ];
 
 export function WalletHolderPreview({
@@ -75,7 +76,7 @@ export function WalletHolderPreview({
                 </>
             }
         >
-            <div className="grid min-h-full [--wallet-height-scale:calc((100dvh_-_12px)/395px)]">
+            <div className={styles.walletPreview}>
                 <WalletHolderExample {...settings} />
             </div>
         </ComponentPreview>

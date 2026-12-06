@@ -290,6 +290,15 @@
     overflow: clip;
 }
 
+.walletPreview {
+    /* Reserve the lift clearance on both sides of the resting wallet. */
+    --wallet-bottom-clearance: 102px;
+    --wallet-full-width: 500px;
+    --wallet-height-scale: calc((100dvh - 12px) / 489px);
+    display: grid;
+    min-height: 100%;
+}
+
 .locationPreview {
     --location-composer-padding: 0.75rem;
     --location-picker-max-height: max(8.75rem, calc(100dvh - 11rem));
