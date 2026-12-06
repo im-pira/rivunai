@@ -132,7 +132,7 @@ export default function NFTCard({
                             style={{
                                 transitionDuration: `${revealDuration}ms`,
                             }}
-                            className="absolute inset-x-0 bottom-0 translate-y-[110%] opacity-0 transition-[transform,opacity] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:translate-y-0 group-data-[demo-active]:translate-y-0 group-hover:opacity-100 group-data-[demo-active]:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-data-[revealed=true]:translate-y-0 group-data-[revealed=true]:opacity-100 group-data-[demo-pressed]:translate-y-0 group-data-[demo-pressed]:opacity-100 motion-reduce:transition-none"
+                            className="absolute inset-x-0 bottom-0 invisible translate-y-[110%] opacity-0 transition-[transform,opacity,visibility] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:translate-y-0 group-data-[demo-active]:translate-y-0 group-hover:opacity-100 group-hover:visible group-data-[demo-active]:opacity-100 group-data-[demo-active]:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-data-[revealed=true]:translate-y-0 group-data-[revealed=true]:opacity-100 group-data-[revealed=true]:visible group-data-[demo-pressed]:translate-y-0 group-data-[demo-pressed]:opacity-100 group-data-[demo-pressed]:visible motion-reduce:transition-none"
                         >
                             <div className="absolute inset-x-0 bottom-0 h-[90px] bg-gradient-to-t from-black/80 via-black/45 to-transparent" />
 

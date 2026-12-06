@@ -88,6 +88,19 @@ payloads before replacing the existing output.
 
 ### Distribution verification
 
+The full 13-component audit used four fresh React 19.2 projects with
+Tailwind CSS 4.3.3. For each of Next.js 16.4.6 and Vite 8.4.1, one project
+installed every item through `pnpm dlx shadcn@4.23.1 add` using the local
+registry. A separate project used the documented manual source targets and
+declared dependency ranges. All four production builds passed and rendered
+all 13 components in Chrome.
+
+The audit also matched generated file content to canonical source and checked
+declared dependencies against imports. In Rivunai, Chrome exercised the CLI and
+manual instructions, customization and reset controls, and replay on each
+detail page. Responsive checks covered desktop, the 375px mobile preview, and
+page widths of 320, 375, 390, and 430px.
+
 Copy Component, Keyboard, Knob, GitHub Heatmap, and Location Tracking were
 installed with `pnpm dlx shadcn@4.23.1 add <local registry item URL>` in fresh
 Next.js 16.4.6 and Vite 8.4.1 React projects with Tailwind CSS v4. Both builds
