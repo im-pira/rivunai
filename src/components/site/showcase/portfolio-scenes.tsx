@@ -6,7 +6,7 @@ import GithubHeatmap from "@/examples/github-heatmap";
 import Keyboard from "@/registry/keyboard/keyboard";
 import Knob from "@/registry/knob/knob";
 import LocationTracking from "@/registry/location-tracking/location-tracking";
-import NftCard from "./experiments/nft-card/nft-card";
+import NftCard from "@/registry/nft-card/nft-card";
 import RetroSkeuomo from "./experiments/retro-skeuomo/retro-skeuomo";
 import ProfileCard from "@/registry/profile-card/profile-card";
 import SwitchButton from "@/registry/switch-button/switch-button";

@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 const examples: Record<string, ComponentType> = {
+    "nft-card": dynamic(() => import("@/examples/nft-card")),
     "profile-card": dynamic(() => import("@/examples/profile-card")),
     "camera-control-panel": dynamic(
         () => import("@/examples/camera-control-panel"),

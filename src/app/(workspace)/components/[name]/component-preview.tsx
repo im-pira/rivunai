@@ -64,7 +64,7 @@ export function ComponentPreview({
         if (!replay || !preview || !replaySteps.length) return;
 
         let timer: number;
-        const released: { control: HTMLButtonElement; timer: number }[] = [];
+        const released: { control: HTMLElement; timer: number }[] = [];
 
         function queueStep(index: number) {
             const step = replaySteps[index];
@@ -74,10 +74,10 @@ export function ComponentPreview({
             let retries = 0;
             function playStep() {
                 if (canvas.current !== preview) return;
-                const control = preview?.querySelector<HTMLButtonElement>(
+                const control = preview?.querySelector<HTMLElement>(
                     step.selector,
                 );
-                if (!control || control.disabled) {
+                if (!control || control.matches(":disabled")) {
                     if (retries++ < 20) timer = window.setTimeout(playStep, 50);
                     return;
                 }

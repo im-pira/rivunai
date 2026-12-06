@@ -307,6 +307,32 @@
                     "target": "@components/rivunai/profile-card/profile-portrait.ts"
                 }
             ]
+        },
+        {
+            "name": "nft-card",
+            "type": "registry:component",
+            "title": "NFT Card",
+            "description": "A collectible card with pointer tilt, an animated artwork reveal, and an ownership breakdown.",
+            "categories": ["interactive"],
+            "dependencies": [],
+            "docs": "Requires React and Tailwind CSS v4. Market figures are display values. Connect your own data source and asset action when integrating.",
+            "files": [
+                {
+                    "path": "src/registry/nft-card/nft-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/nft-card/nft-card.tsx"
+                },
+                {
+                    "path": "src/registry/nft-card/nft-defaults.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/nft-card/nft-defaults.ts"
+                },
+                {
+                    "path": "src/registry/nft-card/nft-artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/nft-card/nft-artwork.ts"
+                }
+            ]
         }
     ]
 }

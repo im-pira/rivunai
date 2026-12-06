@@ -1,3 +1,5 @@
+import { nftDefaults } from "@/registry/nft-card/nft-defaults";
+import type { NFTCardProps } from "@/registry/nft-card/nft-card";
 import { profileDefaults } from "@/registry/profile-card/profile-defaults";
 import type { ProfileCardProps } from "@/registry/profile-card/profile-card";
 import { cameraDefaults } from "@/registry/camera-control-panel/camera-defaults";
@@ -233,6 +235,29 @@ const profileProps = {
     },
 } satisfies Record<keyof ProfileCardProps, PropNote>;
 
+const nftProps = {
+    marketValue: {
+        type: "number",
+        defaultValue: nftDefaults.marketValue,
+        description: "Displayed market value in ETH.",
+    },
+    ownership: {
+        type: "number",
+        defaultValue: nftDefaults.ownership,
+        description:
+            "Primary ownership percentage from 0 to 100. The remaining share is calculated automatically.",
+    },
+    artworkSrc: {
+        type: "string",
+        defaultValue: "Embedded sample artwork",
+        description: "Image URL for the collectible portrait.",
+    },
+    onViewAsset: {
+        type: "() => void",
+        description: "Runs when View asset is activated.",
+    },
+} satisfies Record<keyof NFTCardProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -277,6 +302,12 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "nft-card": {
+        useCases: [
+            "Present collectible artwork, a display price, and an ownership breakdown.",
+        ],
+        props: nftProps,
     },
     "profile-card": {
         useCases: [

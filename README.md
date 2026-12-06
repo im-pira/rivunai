@@ -96,6 +96,13 @@ dial rotation and embedded font, heatmap year selection and corner radius, and t
 location attachment draft. These checks used the local registry. Location
 Tracking provides a schematic map and a draft callback for the host application.
 
+NFT Card was installed from the local `/r/nft-card.json` endpoint with
+`pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1 React
+projects using Tailwind CSS v4. Both production builds passed, and Chrome
+verified the embedded artwork and View asset callback. The original showcase
+artwork needs redistribution rights verification before public release.
+Use `artworkSrc` to supply your own image.
+
 Profile Card was installed from the local `/r/profile-card.json` endpoint
 with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
 React projects using Tailwind CSS v4. Both production builds passed, and
