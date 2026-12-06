@@ -1,6 +1,5 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- The original remote badge is framework independent. */
 import { retroDefaults } from "./retro-defaults";
 import { Controls } from "./components/controls";
 import { Display } from "./components/display";
@@ -82,23 +81,6 @@ export default function RetroSkeuomo({
                 </div>
 
                 <audio {...audioProps} preload="metadata" />
-                <div className="absolute inset-x-0 top-full mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-neutral-500">
-                    <span>Previews provided courtesy of iTunes</span>
-                    <a
-                        href={track.store}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Get ${track.title} on iTunes`}
-                    >
-                        <img
-                            src="https://tools.applemediaservices.com/api/badges/get-it-on-itunes/badge/en-us?size=250x83"
-                            alt="Get it on iTunes"
-                            width={90}
-                            height={30}
-                            className="h-[30px] w-auto"
-                        />
-                    </a>
-                </div>
             </div>
         </div>
     );

@@ -362,7 +362,7 @@
             "description": "A brushed-metal audio player with a retro display, real playback, and tactile transport controls.",
             "categories": ["interactive"],
             "dependencies": [],
-            "docs": "Requires React and Tailwind CSS v4. The included sample playlist streams from iTunes. Playback and artwork require network access.",
+            "docs": "Requires React and Tailwind CSS v4. The included sample playlist is three original loops rendered in code and drawn covers, so playback needs no network access.",
             "files": [
                 {
                     "path": "src/registry/retro-skeuomo/retro-skeuomo.tsx",
@@ -373,6 +373,11 @@
                     "path": "src/registry/retro-skeuomo/retro-defaults.ts",
                     "type": "registry:file",
                     "target": "@components/rivunai/retro-skeuomo/retro-defaults.ts"
+                },
+                {
+                    "path": "src/registry/retro-skeuomo/loops.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/retro-skeuomo/loops.ts"
                 },
                 {
                     "path": "src/registry/retro-skeuomo/tracks.ts",
