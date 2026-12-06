@@ -17,6 +17,10 @@ export function usePlayback(
     useEffect(() => {
         const audio = audioRef.current;
         const request = playRequest.current;
+        // Inline sources can finish loading metadata before hydration.
+        if (audio && audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
+            setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
+        }
         return () => {
             request.id++;
             audio?.pause();

@@ -28,14 +28,14 @@ export default function WalletHolder({
             top: "top-[31px]",
             type: "card-gold",
             z: "z-10",
-            brand: "visa",
+            brand: "northwind",
             metal: "bg-[linear-gradient(135deg,#9f7618_0%,#c79f36_22%,#8d6513_48%,#d5b754_72%,#76510d_100%)]",
         },
         {
             top: "top-[83px]",
             type: "card-red",
             z: "z-20",
-            brand: "mastercard",
+            brand: "lumen",
             metal: "bg-[linear-gradient(135deg,#5d0712_0%,#861522_22%,#4c0710_48%,#9e2432_72%,#3b050b_100%)]",
         },
     ];
@@ -105,34 +105,34 @@ shadow-[0_24px_38px_rgba(0,0,0,.42),0_10px_18px_rgba(0,0,0,.22),inset_0_0_0_3px_
                                 <span className="h-6 w-2 rounded-r-full border-r border-white/25" />
                             </div>
 
-                            {card.brand === "visa" ? (
+                            {card.brand === "northwind" ? (
                                 <>
-                                    <div className="pointer-events-none absolute right-5 top-4 text-[25px] font-black italic tracking-[-2px] text-[#f3ead0]">
-                                        VISA
+                                    <div className="pointer-events-none absolute right-5 top-4 text-[19px] font-black italic tracking-[-1px] text-[#f3ead0]">
+                                        NORTHWIND
                                     </div>
 
                                     <div className="pointer-events-none absolute bottom-5 left-5 text-left text-[#f2ead7]/75">
                                         <p className="text-[9px] tracking-[2px]">
-                                            SIGNATURE
+                                            PREMIER
                                         </p>
                                         <p className="mt-2 text-[13px] tracking-[2.5px]">
-                                            4532&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;8921
+                                            9301&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;8921
                                         </p>
                                     </div>
                                 </>
                             ) : (
                                 <>
-                                    <div className="pointer-events-none absolute right-5 top-5 flex items-center">
-                                        <span className="h-7 w-7 rounded-full bg-[#eb001b]/85" />
-                                        <span className="-ml-3 h-7 w-7 rounded-full bg-[#f79e1b]/75" />
+                                    <div className="pointer-events-none absolute right-5 top-5 flex items-center gap-1.5 text-[16px] font-semibold tracking-[3px] text-white/85">
+                                        <span className="size-3.5 rotate-45 rounded-[3px] border-2 border-white/80" />
+                                        LUMEN
                                     </div>
 
                                     <div className="pointer-events-none absolute bottom-5 left-5 text-left text-white/70">
                                         <p className="text-[9px] tracking-[2px]">
-                                            WORLD ELITE
+                                            PRIVATE
                                         </p>
                                         <p className="mt-2 text-[13px] tracking-[2.5px]">
-                                            5412&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;7318
+                                            9127&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;7318
                                         </p>
                                     </div>
                                 </>

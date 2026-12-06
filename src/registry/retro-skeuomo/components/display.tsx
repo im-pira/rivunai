@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- Track artwork uses the provider’s original URL. */
+/* eslint-disable @next/next/no-img-element -- Track artwork is an inline data URI. */
 import { useEffect, useState } from "react";
 import type { Track } from "../tracks";
 

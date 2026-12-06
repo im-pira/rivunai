@@ -1,1 +1,1 @@
-export const profileDefaults = { handle: "@drake", online: true };
+export const profileDefaults = { handle: "@mira.vale", online: true };
