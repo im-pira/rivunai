@@ -247,6 +247,18 @@ const nftProps = {
         description:
             "Primary ownership percentage from 0 to 100. The remaining share is calculated automatically.",
     },
+    tiltIntensity: {
+        type: "number",
+        defaultValue: nftDefaults.tiltIntensity,
+        description:
+            "Total tilt range in degrees across each axis. Zero disables the tilt.",
+    },
+    revealDuration: {
+        type: "number",
+        defaultValue: nftDefaults.revealDuration,
+        description:
+            "Duration of the artwork overlay transition in milliseconds.",
+    },
     artworkSrc: {
         type: "string",
         defaultValue: "Embedded sample artwork",

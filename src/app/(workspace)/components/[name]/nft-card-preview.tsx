@@ -5,9 +5,15 @@ import NFTCardExample from "@/examples/nft-card";
 import { nftDefaults } from "@/registry/nft-card/nft-defaults";
 import { ComponentPreview } from "./component-preview";
 
-const maxMarketValue = 5;
+const maxTilt = 14;
+const minRevealDuration = 150;
+const maxRevealDuration = 1500;
 const replaySteps = [
-    { selector: "[data-demo-nft-art]", delay: 100, pressDuration: 1600 },
+    {
+        selector: "[data-demo-nft-art]",
+        delay: 100,
+        pressDuration: maxRevealDuration + 500,
+    },
 ];
 
 export function NFTCardPreview({
@@ -28,43 +34,45 @@ export function NFTCardPreview({
             customization={
                 <>
                     <label>
-                        Market value{" "}
-                        <output>{settings.marketValue.toFixed(2)} ETH</output>
+                        Tilt intensity{" "}
+                        <output>{settings.tiltIntensity}°</output>
                         <input
                             type="range"
                             min={0}
-                            max={maxMarketValue}
-                            step={0.05}
-                            value={settings.marketValue}
+                            max={maxTilt}
+                            step={1}
+                            value={settings.tiltIntensity}
                             style={
                                 {
-                                    "--range-fill": `${(settings.marketValue / maxMarketValue) * 100}%`,
+                                    "--range-fill": `${(settings.tiltIntensity / maxTilt) * 100}%`,
                                 } as CSSProperties
                             }
                             onChange={(event) =>
                                 setSettings({
                                     ...settings,
-                                    marketValue: event.target.valueAsNumber,
+                                    tiltIntensity: event.target.valueAsNumber,
                                 })
                             }
                         />
                     </label>
                     <label>
-                        Ownership share <output>{settings.ownership}%</output>
+                        Artwork reveal duration{" "}
+                        <output>{settings.revealDuration}ms</output>
                         <input
                             type="range"
-                            min={0}
-                            max={100}
-                            value={settings.ownership}
+                            min={minRevealDuration}
+                            max={maxRevealDuration}
+                            step={50}
+                            value={settings.revealDuration}
                             style={
                                 {
-                                    "--range-fill": `${settings.ownership}%`,
+                                    "--range-fill": `${((settings.revealDuration - minRevealDuration) / (maxRevealDuration - minRevealDuration)) * 100}%`,
                                 } as CSSProperties
                             }
                             onChange={(event) =>
                                 setSettings({
                                     ...settings,
-                                    ownership: event.target.valueAsNumber,
+                                    revealDuration: event.target.valueAsNumber,
                                 })
                             }
                         />
