@@ -4,7 +4,7 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import PixelButtonExample from "@/examples/pixel-button";
 import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
 import { ComponentPreview } from "./component-preview";
-import styles from "./detail.module.css";
+import { AccentPicker } from "./accent-picker";
 
 const minDuration = 600;
 const maxDuration = 3000;
@@ -27,21 +27,13 @@ export function PixelButtonPreview({
             onReset={() => setSettings(pixelDefaults)}
             customization={
                 <>
-                    <label>
-                        Button label
-                        <input
-                            className={styles.customizeInput}
-                            type="text"
-                            maxLength={30}
-                            value={settings.label}
-                            onChange={(event) =>
-                                setSettings({
-                                    ...settings,
-                                    label: event.target.value,
-                                })
-                            }
-                        />
-                    </label>
+                    <AccentPicker
+                        label="Button color"
+                        value={settings.color}
+                        onChange={(color) =>
+                            setSettings({ ...settings, color })
+                        }
+                    />
                     <label>
                         Wave duration <output>{settings.waveDuration}ms</output>
                         <input

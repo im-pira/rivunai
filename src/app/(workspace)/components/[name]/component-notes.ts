@@ -280,6 +280,12 @@ const pixelProps = {
         defaultValue: pixelDefaults.label,
         description: "Text displayed on the button.",
     },
+    color: {
+        type: "string",
+        defaultValue: pixelDefaults.color,
+        description:
+            "Base CSS color used to tint the button, pixel grid, and wave.",
+    },
     waveDuration: {
         type: "number",
         defaultValue: pixelDefaults.waveDuration,
