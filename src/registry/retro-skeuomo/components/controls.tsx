@@ -24,6 +24,8 @@ const metalButton = `
 
     active:scale-[0.97]
     active:brightness-90
+    data-[demo-pressed]:brightness-90
+    motion-safe:data-[demo-pressed]:scale-[0.97]
     active:shadow-[0_0_0_0.5px_#00000060,inset_0_1px_2px_#00000050,0_1px_2px_#00000040]
 `;
 

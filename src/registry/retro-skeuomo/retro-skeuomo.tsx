@@ -1,11 +1,22 @@
-import Image from "next/image";
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- The original remote badge is framework independent. */
+import { retroDefaults } from "./retro-defaults";
 import { Controls } from "./components/controls";
 import { Display } from "./components/display";
 import { Speaker } from "./components/speaker";
 import { tracks } from "./tracks";
 import { usePlayback } from "./use-playback";
 
-export default function RetroSkeuomo() {
+export type RetroSkeuomoProps = {
+    volume?: number;
+    displayBrightness?: number;
+};
+
+export default function RetroSkeuomo({
+    volume = retroDefaults.volume,
+    displayBrightness = retroDefaults.displayBrightness,
+}: RetroSkeuomoProps) {
     const {
         track,
         playing,
@@ -15,11 +26,11 @@ export default function RetroSkeuomo() {
         toggle,
         step,
         audioProps,
-    } = usePlayback(tracks);
+    } = usePlayback(tracks, volume);
 
     return (
-        <div className="flex min-h-full items-center justify-center bg-[#f3f3f3] px-3">
-            <div className="relative w-full max-w-[450px]">
+        <div className="flex min-h-full w-full min-w-0 items-center justify-center bg-[#f3f3f3] [container-type:inline-size]">
+            <div className="relative w-[450px] shrink-0 [zoom:min(1,calc((100cqw_-_24px)/450px))]">
                 <div
                     className="
                     relative w-full rounded-full p-[10px]
@@ -37,7 +48,7 @@ export default function RetroSkeuomo() {
                     <div
                         className="
                         relative isolate flex items-center justify-between gap-3
-                        overflow-hidden rounded-full px-6 py-4 max-[440px]:px-4
+                        overflow-hidden rounded-full px-6 py-4
                         bg-[linear-gradient(165deg,#454642_0%,#3b3c38_35%,#353632_70%,#30312e_100%)]
                         shadow-[inset_0_3px_6px_#00000080,inset_0_1px_1px_#00000060,inset_0_-1px_2px_#ffffff25,0_1px_2px_#ffffff80]
                     "
@@ -59,6 +70,7 @@ export default function RetroSkeuomo() {
                             elapsed={elapsed}
                             duration={duration}
                             error={error}
+                            brightness={displayBrightness}
                         />
                         <Controls
                             playing={playing}
@@ -78,8 +90,7 @@ export default function RetroSkeuomo() {
                         rel="noreferrer"
                         aria-label={`Get ${track.title} on iTunes`}
                     >
-                        <Image
-                            unoptimized
+                        <img
                             src="https://tools.applemediaservices.com/api/badges/get-it-on-itunes/badge/en-us?size=250x83"
                             alt="Get it on iTunes"
                             width={90}

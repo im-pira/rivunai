@@ -1,4 +1,4 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- Track artwork uses the provider’s original URL. */
 import { useEffect, useState } from "react";
 import type { Track } from "../tracks";
 
@@ -45,8 +45,7 @@ function Artwork({ track }: { track: Track }) {
             {failed ? (
                 <span aria-hidden="true">♫</span>
             ) : (
-                <Image
-                    unoptimized
+                <img
                     className="size-full object-cover [image-rendering:pixelated]"
                     src={track.artwork}
                     alt=""
@@ -65,15 +64,19 @@ export function Display({
     elapsed,
     duration,
     error,
+    brightness,
 }: {
     track: Track;
     playing: boolean;
     elapsed: number;
     duration: number;
     error: boolean;
+    brightness: number;
 }) {
     return (
         <div
+            data-retro-display
+            style={{ filter: `brightness(${brightness})` }}
             className="
             relative isolate h-[66px] min-w-0 flex-1 overflow-hidden rounded-[5px] p-2
             bg-[linear-gradient(145deg,#1c1e1b,#111310)] font-mono text-[9px] text-[#b8c2ad]

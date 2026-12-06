@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { Track } from "./tracks";
 
-export function usePlayback(tracks: readonly [Track, ...Track[]]) {
+export function usePlayback(
+    tracks: readonly [Track, ...Track[]],
+    volume: number,
+) {
     const audioRef = useRef<HTMLAudioElement>(null);
     const activeIndex = useRef(0);
     const playRequest = useRef({ id: 0 });
@@ -19,6 +22,11 @@ export function usePlayback(tracks: readonly [Track, ...Track[]]) {
             audio?.pause();
         };
     }, []);
+
+    useEffect(() => {
+        const audio = audioRef.current;
+        if (audio) audio.volume = Math.min(1, Math.max(0, volume));
+    }, [volume]);
 
     function play(audio: HTMLAudioElement) {
         const request = ++playRequest.current.id;

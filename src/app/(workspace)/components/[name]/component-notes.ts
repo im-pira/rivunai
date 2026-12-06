@@ -1,3 +1,5 @@
+import { retroDefaults } from "@/registry/retro-skeuomo/retro-defaults";
+import type { RetroSkeuomoProps } from "@/registry/retro-skeuomo/retro-skeuomo";
 import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
 import type { PixelButtonProps } from "@/registry/pixel-button/pixel-button";
 import { nftDefaults } from "@/registry/nft-card/nft-defaults";
@@ -289,6 +291,20 @@ const pixelProps = {
     },
 } satisfies Record<keyof PixelButtonProps, PropNote>;
 
+const retroProps = {
+    volume: {
+        type: "number",
+        defaultValue: retroDefaults.volume,
+        description: "Playback volume, from 0 (silent) to 1 (full volume).",
+    },
+    displayBrightness: {
+        type: "number",
+        defaultValue: retroDefaults.displayBrightness,
+        description:
+            "Display brightness multiplier. The original brightness is 1.",
+    },
+} satisfies Record<keyof RetroSkeuomoProps, PropNote>;
+
 export const componentNotes: Record<
     string,
     {
@@ -333,6 +349,10 @@ export const componentNotes: Record<
             "Compare recorded repository commits or public GitHub contribution counts by date.",
         ],
         props: heatmapProps,
+    },
+    "retro-skeuomo": {
+        useCases: ["Play short tracks in a hardware-inspired music preview."],
+        props: retroProps,
     },
     "pixel-button": {
         useCases: [

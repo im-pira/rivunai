@@ -11,10 +11,7 @@ const holes = [1, 7, 14, 21].flatMap((count, ring) =>
 
 export function Speaker() {
     return (
-        <div
-            className="relative size-16 shrink-0 max-[440px]:size-9"
-            aria-hidden="true"
-        >
+        <div className="relative size-16 shrink-0" aria-hidden="true">
             {holes.map((position, index) => (
                 <span
                     key={index}
