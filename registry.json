@@ -1,7 +1,7 @@
 {
     "$schema": "https://ui.shadcn.com/schema/registry.json",
     "name": "rivunai",
-    "homepage": "https://github.com/im-pira/rivunai",
+    "homepage": "https://rivunai.vercel.app",
     "items": [
         {
             "name": "delete-button",

@@ -4,8 +4,8 @@ import { ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { assistantPrompt } from "@/lib/site";
 import config from "../../../../../components.json";
-import project from "../../../../../package.json";
 import registry from "../../../../../registry.json";
 import { Workspace } from "../workspace";
 import styles from "../../workspace.module.css";
@@ -43,7 +43,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const item = registry.items.find((entry) => entry.name === name);
     if (!item) notFound();
 
-    return { title: `${item.title} · Rivunai`, description: item.description };
+    return {
+        title: item.title,
+        description: item.description,
+        alternates: { canonical: `/components/${item.name}` },
+    };
 }
 
 export default async function ComponentPage({ params }: Props) {
@@ -114,11 +118,7 @@ export default async function ComponentPage({ params }: Props) {
                     <h1>{item.title}</h1>
                     <p>{item.description}</p>
                 </div>
-                <DetailActions
-                    name={item.name}
-                    title={item.title}
-                    description={item.description}
-                />
+                <DetailActions prompt={assistantPrompt(item)} />
             </div>
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
@@ -177,10 +177,11 @@ export default async function ComponentPage({ params }: Props) {
             </section>
             <section id="installation" className={styles.section}>
                 <h2>Installation</h2>
-                <p className={detail.prerequisites}>{item.docs}</p>
+                <p className={detail.prerequisites}>
+                    {item.docs} <Link href="/docs">Set up your project</Link>.
+                </p>
                 <InstallationPanel
                     name={item.name}
-                    cli={project.devDependencies.shadcn}
                     dependencies={item.dependencies}
                     files={files}
                 />
