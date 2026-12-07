@@ -12,10 +12,34 @@ import {
 import styles from "./package-manager-select.module.css";
 
 export const packageManagers = [
-    { id: "npm", label: "npm", run: "npx", add: "npm install" },
-    { id: "pnpm", label: "pnpm", run: "pnpm dlx", add: "pnpm add" },
-    { id: "yarn", label: "Yarn", run: "yarn dlx", add: "yarn add" },
-    { id: "bun", label: "Bun", run: "bunx", add: "bun add" },
+    {
+        id: "npm",
+        label: "npm",
+        run: "npx",
+        add: "npm install",
+        dev: "npm run dev",
+    },
+    {
+        id: "pnpm",
+        label: "pnpm",
+        run: "pnpm dlx",
+        add: "pnpm add",
+        dev: "pnpm dev",
+    },
+    {
+        id: "yarn",
+        label: "Yarn",
+        run: "yarn dlx",
+        add: "yarn add",
+        dev: "yarn dev",
+    },
+    {
+        id: "bun",
+        label: "Bun",
+        run: "bunx",
+        add: "bun add",
+        dev: "bun run dev",
+    },
 ] as const;
 
 type PackageManager = (typeof packageManagers)[number];
