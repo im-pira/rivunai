@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { DeveloperPrinciples } from "@/components/site/developer-principles";
 import { HeroAgentStrip } from "@/components/site/hero-agent-strip";
@@ -9,6 +10,8 @@ import { SiteClosing } from "@/components/site/site-closing";
 import { SiteFaq } from "@/components/site/site-faq";
 import { SiteNavbar } from "@/components/site/site-navbar";
 import navbarStyles from "@/components/site/site-navbar.module.css";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
     return (
