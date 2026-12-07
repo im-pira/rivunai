@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
 import { cache } from "react";
-import project from "../../../../package.json";
+import { assistantPrompt, registryItemUrl, shadcnPackage } from "@/lib/site";
 import registry from "../../../../registry.json";
 import { InstallationSection } from "./installation-section";
 
@@ -33,8 +33,6 @@ export const getInstallationContent = cache(
         if (!exportName)
             throw new Error(`Expected a named default export in ${sourcePath}`);
 
-        const manifestFilename = "registry.json";
-
         return {
             source,
             sourcePath,
@@ -42,12 +40,9 @@ export const getInstallationContent = cache(
             componentName: item.title,
             exportName,
             dependencies: item.dependencies,
-            buildCommand: `${project.packageManager.split("@")[0]} registry:build`,
-            catalogPath: `public/r/${manifestFilename}`,
-            registryName: registry.name,
-            manifestFilename,
-            manifest: JSON.stringify(registry, null, 4),
-            itemCount: registry.items.length,
+            files: item.files.map(({ path }) => basename(path)),
+            command: `npx ${shadcnPackage} add ${registryItemUrl(item.name)}`,
+            prompt: assistantPrompt(item),
         };
     },
 );

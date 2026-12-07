@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { MakingTag } from "../making-tag";
 import { InstallationDemo } from "./installation-demo";
 import {
     installationStages,
@@ -133,8 +135,8 @@ export function InstallationSection({
                             Install your way.
                         </h2>
                         <p>
-                            Explore four simulated workflows. The public
-                            component catalog is planned.
+                            Simulated walkthroughs. The{" "}
+                            <Link href="/docs">docs</Link> have the real steps.
                         </p>
                     </header>
                     <div className={styles.stageLayout} ref={stageLayout}>
@@ -175,7 +177,12 @@ export function InstallationSection({
                                         data-active={active === index}
                                         aria-hidden={active !== index}
                                     >
-                                        <h3>{stage.headline}</h3>
+                                        <h3>
+                                            {stage.headline}{" "}
+                                            {stage.kind === "mcp" && (
+                                                <MakingTag />
+                                            )}
+                                        </h3>
                                         <p>{stage.description}</p>
                                     </div>
                                 ))}

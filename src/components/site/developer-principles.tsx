@@ -1,14 +1,15 @@
-import project from "../../../package.json";
+import { shadcnPackage } from "@/lib/site";
 import { DeveloperBento } from "./developer-bento";
 import { getInstallationContent } from "./installation/installation-content";
 import styles from "./developer-principles.module.css";
 
+const commands = ["npx", "pnpm dlx", "bunx"].map((manager) => ({
+    manager,
+    script: `${shadcnPackage} init -d`,
+}));
+
 export async function DeveloperPrinciples() {
     const { source, filename } = await getInstallationContent();
-    const manager = project.packageManager.split("@")[0];
-    const commands = (["registry:build", "lint", "typecheck"] as const)
-        .filter((script) => script in project.scripts)
-        .map((script) => ({ manager, script }));
 
     return (
         <section

@@ -4,7 +4,7 @@ export const installationStages = [
         title: "AI Assistant",
         headline: "Start with a prompt.",
         description:
-            "See how an assistant could find the component, check its dependencies, and wire it into your app.",
+            "Copy a component’s prompt into Claude Code and let it install and wire it up.",
         window: "Workspace assistant",
         action: "Send prompt",
     },
@@ -12,9 +12,8 @@ export const installationStages = [
         kind: "terminal",
         title: "CLI Installation",
         headline: "Build from the terminal.",
-        description:
-            "Follow the shadcn registry build from source manifest to generated catalog.",
-        window: "Registry terminal",
+        description: "One shadcn command adds the files and dependencies.",
+        window: "Terminal",
         action: "Run command",
     },
     {
@@ -30,10 +29,9 @@ export const installationStages = [
         kind: "mcp",
         title: "MCP Integration",
         headline: "Find components in your editor.",
-        description:
-            "Preview how a future MCP integration could surface Rivunai components inside your coding client.",
-        window: "MCP · Planned",
-        action: "Inspect manifest",
+        description: "Component discovery through MCP is not available yet.",
+        window: "MCP",
+        action: "",
     },
 ] as const;
 
@@ -44,10 +42,7 @@ export type InstallationContent = {
     componentName: string;
     exportName: string;
     dependencies: string[];
-    buildCommand: string;
-    catalogPath: string;
-    registryName: string;
-    manifestFilename: string;
-    manifest: string;
-    itemCount: number;
+    files: string[];
+    command: string;
+    prompt: string;
 };

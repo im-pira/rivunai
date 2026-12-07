@@ -87,29 +87,10 @@
     color: var(--foreground);
 }
 
-.actions .secondary {
-    width: var(--button-size);
-    height: var(--button-size);
-    padding: 0;
-    border-color: #27282a;
-    background: #0d0e0f;
-    color: #b7b8bb;
-}
-
-.secondary svg {
-    flex: none;
-}
-
 @media (hover: hover) and (pointer: fine) {
     .actions .primary:hover {
         border-color: #424448;
         background-color: #1a1b1d;
-    }
-
-    .actions .secondary:hover {
-        border-color: #383a3d;
-        background-color: #171819;
-        color: var(--foreground);
     }
 }
 
@@ -171,12 +152,6 @@
     color: var(--foreground);
 }
 
-.planned {
-    color: #a79e86;
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 0.5625rem;
-}
-
 .closing a:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
@@ -202,7 +177,7 @@
     }
 
     .links {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 

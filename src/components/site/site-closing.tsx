@@ -2,50 +2,34 @@ import Link from "next/link";
 import { ClosingSilk } from "./closing-silk";
 import { FooterWordmark } from "./footer-wordmark";
 import { Logo } from "./logo";
+import { MakingTag } from "./making-tag";
 import styles from "./site-closing.module.css";
 
-const repository = "https://github.com/im-pira/rivunai";
-
-type FooterLink = { label: string; href?: string; planned?: boolean };
+type FooterLink = { label: string; href?: string; making?: boolean };
 
 const groups: { title: string; links: FooterLink[] }[] = [
     {
         title: "Explore",
         links: [
-            { label: "Components", href: "#component-previews" },
-            { label: "Categories", planned: true },
+            { label: "Components", href: "/components" },
             { label: "Showcase", href: "#showcase-heading" },
         ],
     },
     {
         title: "Developers",
         links: [
-            {
-                label: "Documentation",
-                href: `${repository}/blob/main/README.md`,
-            },
-            { label: "Installation", href: "#installation-guide" },
-            { label: "CLI", href: "#installation-terminal" },
-            { label: "MCP", href: "#installation-mcp", planned: true },
+            { label: "Getting Started", href: "/docs" },
+            { label: "CLI", href: "/docs/cli" },
+            { label: "Manual", href: "/docs/manual" },
+            { label: "AI Assistant", href: "/docs/ai-assistant" },
+            { label: "MCP", href: "/docs/mcp", making: true },
         ],
     },
     {
         title: "Resources",
         links: [
-            { label: "GitHub", href: repository },
-            { label: "Changelog", planned: true },
+            { label: "Changelog", making: true },
             { label: "License", href: "/license" },
-        ],
-    },
-    {
-        title: "Community",
-        links: [
-            { label: "Contribute", href: `${repository}/blob/main/AGENTS.md` },
-            { label: "Report an issue", href: `${repository}/issues/new` },
-            {
-                label: "Request a component",
-                href: `${repository}/issues/new?title=Component%20request%3A%20`,
-            },
         ],
     },
 ];
@@ -60,24 +44,9 @@ export function SiteClosing() {
                         Build something worth interacting with.
                     </h2>
                     <div className={styles.actions}>
-                        <a href="#showcase-heading" className={styles.primary}>
+                        <Link href="/components" className={styles.primary}>
                             Explore Components
-                        </a>
-                        <a
-                            href={repository}
-                            className={styles.secondary}
-                            aria-label="Rivunai on GitHub"
-                        >
-                            <svg
-                                aria-hidden="true"
-                                width="13"
-                                height="13"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                            >
-                                <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-                            </svg>
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -105,18 +74,14 @@ export function SiteClosing() {
                         <div key={title}>
                             <h3>{title}</h3>
                             <ul>
-                                {links.map(({ label, href, planned }) => (
+                                {links.map(({ label, href, making }) => (
                                     <li key={label}>
                                         {href ? (
                                             <a href={href}>{label}</a>
                                         ) : (
                                             <span>{label}</span>
                                         )}
-                                        {planned && (
-                                            <small className={styles.planned}>
-                                                Planned
-                                            </small>
-                                        )}
+                                        {making && <MakingTag />}
                                     </li>
                                 ))}
                             </ul>
