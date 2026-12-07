@@ -222,7 +222,7 @@
             "description": "A leather wallet with two interactive cards and an animated metallic balance display.",
             "categories": ["interactive"],
             "dependencies": [],
-            "docs": "Requires React and Tailwind CSS v4. The leather texture is embedded. The displayed cards and balance are illustrative.",
+            "docs": "Requires React and Tailwind CSS v4. The leather texture is embedded. The displayed cards and balance are illustrative. The included Doppio One font is distributed under the SIL Open Font License 1.1.",
             "files": [
                 {
                     "path": "src/registry/wallet-holder/wallet-holder.tsx",
@@ -243,6 +243,16 @@
                     "path": "src/registry/wallet-holder/wallet-leather.css",
                     "type": "registry:file",
                     "target": "@components/rivunai/wallet-holder/wallet-leather.css"
+                },
+                {
+                    "path": "src/registry/wallet-holder/doppio-one.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/wallet-holder/doppio-one.css"
+                },
+                {
+                    "path": "src/registry/wallet-holder/doppio-one-ofl.txt",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/wallet-holder/doppio-one-ofl.txt"
                 }
             ]
         },

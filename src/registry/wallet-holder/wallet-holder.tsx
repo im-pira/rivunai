@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import "./wallet-holder.css";
 import "./wallet-leather.css";
+import "./doppio-one.css";
 import { walletDefaults } from "./wallet-defaults";
 
 export type WalletHolderProps = {
