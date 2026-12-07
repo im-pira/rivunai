@@ -122,7 +122,9 @@ shadcn 4.23.1 and Node.js 22:
   without console errors.
 - **Other package managers:** Delete Button added to a fresh Vite project with
   npm, Yarn 4, and Bun.
-- **Manual:** MANUAL_RESULT
+- **Manual:** the documented steps followed in new Next.js and Vite projects for
+  Knob, Wallet Holder, Location Tracking, and Delete Button. Both builds passed
+  and the components rendered.
 - **AI Assistant:** the copied prompt run in Claude Code, in a Next.js project
   with `components.json` and a Vite project without it. Both builds passed.
 - **MCP:** not set up or tested.
