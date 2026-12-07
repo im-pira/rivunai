@@ -22,9 +22,7 @@
 
 .brand,
 .headerNav,
-.headerActions,
-.action,
-.searchTrigger {
+.headerActions {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -35,9 +33,7 @@
     font-weight: 550;
 }
 
-.headerNav a,
-.action,
-.searchTrigger {
+.headerNav a {
     min-height: 2rem;
     padding-inline: 0.75rem;
     border-radius: 999px;
@@ -58,207 +54,6 @@
 
 .headerActions {
     margin-inline-start: auto;
-}
-
-.action,
-.searchTrigger {
-    justify-content: center;
-    background: var(--surface);
-}
-
-.searchTrigger,
-.action:not(:disabled) {
-    cursor: pointer;
-}
-
-.searchTrigger {
-    color: var(--muted-foreground);
-}
-
-.searchTrigger kbd {
-    border-radius: 0.25rem;
-    padding: 0.125rem 0.25rem;
-    background: var(--surface-raised);
-    font:
-        0.6875rem var(--font-geist-mono),
-        monospace;
-}
-
-.action:not(:disabled):hover,
-.searchTrigger:hover {
-    background: var(--surface-hover);
-    color: var(--foreground);
-}
-
-.action:disabled {
-    opacity: 0.55;
-}
-
-.pro {
-    background: var(--accent);
-    color: var(--accent-foreground);
-}
-
-.searchDialog {
-    --search-top: max(1rem, calc(44dvh - 3.5rem));
-    position: fixed;
-    inset: var(--search-top) 0 auto;
-    width: min(33rem, calc(100% - 2rem));
-    max-height: calc(100dvh - var(--search-top) - 1rem);
-    margin-inline: auto;
-    overflow: auto;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-panel);
-    background: var(--background);
-    color: var(--foreground);
-    transform-origin: top center;
-}
-
-.searchDialog::backdrop {
-    background: rgb(0 0 0 / 52%);
-    backdrop-filter: blur(12px);
-}
-
-.dialogField {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 3.25rem;
-    padding-inline: 0.875rem;
-    color: var(--muted-foreground);
-}
-
-.dialogField:focus-within > svg {
-    color: var(--foreground);
-}
-
-.dialogField input {
-    flex: 1;
-    min-width: 0;
-    padding-block: 0.625rem;
-    appearance: none;
-    border: 0;
-    outline: none;
-    background: transparent;
-    color: var(--foreground);
-    font-size: 1rem;
-}
-
-.dialogField input::-webkit-search-cancel-button {
-    appearance: none;
-}
-
-.dialogField input::placeholder,
-.noResults {
-    color: var(--muted-foreground);
-}
-
-.searchEscape {
-    display: grid;
-    min-width: 1.875rem;
-    min-height: 1.5rem;
-    place-items: center;
-    border: 1px solid var(--workspace-line);
-    border-radius: 0.3125rem;
-    color: var(--muted-foreground);
-    cursor: pointer;
-}
-
-.searchEscape kbd {
-    font:
-        0.625rem var(--font-geist-mono),
-        monospace;
-}
-
-.searchEscape:hover {
-    color: var(--foreground);
-}
-
-.searchEscape:focus-visible {
-    outline: 1px solid var(--focus-ring);
-    outline-offset: 2px;
-}
-
-.searchResults,
-.noResults {
-    border-top: 1px solid var(--workspace-line);
-}
-
-.searchResults {
-    padding: 0.375rem;
-}
-
-.searchResults a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 2.75rem;
-    gap: 0.625rem;
-    padding: 0.5rem 0.625rem;
-    border-radius: var(--radius-control);
-    font-size: 0.8125rem;
-}
-
-.searchResults a:hover,
-.searchResults a[aria-selected="true"] {
-    background: var(--surface);
-}
-
-.searchResults a > svg {
-    flex: none;
-    color: var(--muted-foreground);
-}
-
-.searchResults small {
-    display: block;
-    margin-block-start: 0.125rem;
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
-}
-
-.noResults {
-    padding: 0.875rem;
-    font-size: 0.8125rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .searchDialog[data-animate] {
-        opacity: 0;
-        transform: scale(0.96);
-        transition:
-            opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-            transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
-            display 200ms allow-discrete,
-            overlay 200ms allow-discrete;
-    }
-
-    .searchDialog[data-animate][open] {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    .searchDialog[data-animate]::backdrop {
-        opacity: 0;
-        transition:
-            opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-            display 200ms allow-discrete,
-            overlay 200ms allow-discrete;
-    }
-
-    .searchDialog[data-animate][open]::backdrop {
-        opacity: 1;
-    }
-
-    @starting-style {
-        .searchDialog[data-animate][open] {
-            opacity: 0;
-            transform: scale(0.96);
-        }
-
-        .searchDialog[data-animate][open]::backdrop {
-            opacity: 0;
-        }
-    }
 }
 
 .columns {
@@ -701,15 +496,6 @@
         flex-wrap: wrap;
     }
 
-    .headerActions {
-        flex-wrap: wrap;
-    }
-
-    .searchTrigger > span,
-    .headerActions > a > span {
-        display: none;
-    }
-
     .contents {
         grid-row: 2;
     }
@@ -723,8 +509,6 @@
 @media (prefers-reduced-motion: no-preference) {
     .cardLink,
     .headerNav a,
-    .action,
-    .searchTrigger,
     .sideLink,
     .tree a {
         transition:

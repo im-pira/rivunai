@@ -6,10 +6,7 @@ import styles from "./workspace.module.css";
 export default function WorkspaceLayout({ children }: { children: ReactNode }) {
     return (
         <div className={styles.workspace} data-route-fade>
-            <WorkspaceNavbar
-                items={registry.items}
-                repository={registry.homepage}
-            />
+            <WorkspaceNavbar items={registry.items} />
             {children}
         </div>
     );

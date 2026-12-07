@@ -1,7 +1,11 @@
 import { BookOpen, ChevronRight, Folder, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
+import {
+    categoryTitle,
+    groupComponents,
+    type CatalogItem,
+} from "@/lib/catalog";
 import { MakingTag } from "@/components/site/making-tag";
 import { docsPages } from "../docs/pages";
 import { FavouriteComponents } from "./favourite-components";
