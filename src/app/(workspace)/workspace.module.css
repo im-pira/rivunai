@@ -590,3 +590,14 @@
         cursor: grabbing;
     }
 }
+
+@media (max-width: 22rem) {
+    .header,
+    .headerNav {
+        gap: 0.25rem;
+    }
+
+    .headerNav a {
+        padding-inline: 0.5rem;
+    }
+}
