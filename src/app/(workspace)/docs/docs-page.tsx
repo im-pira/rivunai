@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { MakingTag } from "@/components/site/making-tag";
 import registry from "../../../../registry.json";
 import { Workspace } from "../components/workspace";
 import styles from "../workspace.module.css";
@@ -11,11 +12,13 @@ export type DocsSection = { id: string; title: string; content: ReactNode };
 export function DocsPage({
     path,
     title,
+    making = false,
     intro,
     sections,
 }: {
     path: string;
-    title: ReactNode;
+    title: string;
+    making?: boolean;
     intro: ReactNode;
     sections: DocsSection[];
 }) {
@@ -32,7 +35,9 @@ export function DocsPage({
                 <span aria-current="page">{title}</span>
             </nav>
             <div className={styles.heading}>
-                <h1>{title}</h1>
+                <h1>
+                    {title} {making && <MakingTag />}
+                </h1>
                 <p>{intro}</p>
             </div>
             {sections.map(({ id, title, content }) => (

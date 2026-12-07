@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MakingTag } from "@/components/site/making-tag";
 import { DocsPage } from "../docs-page";
 
 export const metadata: Metadata = {
@@ -13,11 +12,8 @@ export default function McpPage() {
     return (
         <DocsPage
             path="/docs/mcp"
-            title={
-                <>
-                    MCP <MakingTag />
-                </>
-            }
+            title="MCP"
+            making
             intro="Finding and installing Rivunai components through MCP is not available yet."
             sections={[
                 {
