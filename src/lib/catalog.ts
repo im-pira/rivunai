@@ -1,4 +1,4 @@
-import type registry from "../../../../registry.json";
+import type registry from "../../registry.json";
 
 export type CatalogItem = (typeof registry.items)[number];
 

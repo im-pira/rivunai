@@ -1,40 +1,208 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MakingTag } from "@/components/site/making-tag";
+import { registryItemUrl, shadcnPackage } from "@/lib/site";
 import registry from "../../../../registry.json";
-import { Workspace } from "../components/workspace";
+import { CodeBlock } from "../components/[name]/code-block";
 import styles from "../workspace.module.css";
+import { DocsPage } from "./docs-page";
+import { PackageCommands } from "./package-commands";
+import { docsPages } from "./pages";
 
-export const metadata: Metadata = { title: "Documentation · Rivunai" };
+export const metadata: Metadata = {
+    title: "Getting Started",
+    description: "Set up Next.js or Vite and add your first Rivunai component.",
+    alternates: { canonical: "/docs" },
+};
 
-export default function DocsPage() {
+const viteConfig = `import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+    plugins: [react(), tailwindcss()],
+    resolve: {
+        alias: {
+            "@": path.resolve(import.meta.dirname, "./src"),
+        },
+    },
+});`;
+
+const tsconfig = `{
+    "compilerOptions": {
+        "paths": { "@/*": ["./src/*"] }
+    },
+    "files": [],
+    "references": [
+        { "path": "./tsconfig.app.json" },
+        { "path": "./tsconfig.node.json" }
+    ]
+}`;
+
+const usage = `import DeleteButton from "@/components/rivunai/delete-button/delete-button";
+
+export default function Page() {
+    return <DeleteButton />;
+}`;
+
+export default function GettingStartedPage() {
     return (
-        <Workspace
-            items={registry.items}
-            sections={[{ id: "installation", title: "Installation" }]}
-        >
-            <div className={styles.heading}>
-                <h1>Documentation</h1>
-                <p>
-                    Install Rivunai components into your React project and
-                    customize the source in your own codebase.
-                </p>
-            </div>
-            <section id="installation" className={styles.section}>
-                <h2>Installation</h2>
-                <p>
-                    Open a component to find its setup requirements, shadcn CLI
-                    command, source, and usage example.
-                </p>
-                <ul className={styles.docsLinks}>
-                    {registry.items.map(({ name, title }) => (
-                        <li key={name}>
-                            <Link href={`/components/${name}#installation`}>
-                                {title}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-        </Workspace>
+        <DocsPage
+            path="/docs"
+            title="Getting Started"
+            intro="Rivunai components are source files you copy into your own React project. Set up the project once, then add what you need."
+            sections={[
+                {
+                    id: "requirements",
+                    title: "Requirements",
+                    content: (
+                        <>
+                            <ul>
+                                <li>Node.js 20.19 or later</li>
+                                <li>React 19</li>
+                                <li>Tailwind CSS v4</li>
+                                <li>
+                                    The <code>@/</code> import alias
+                                </li>
+                            </ul>
+                            <p>
+                                Verified with Next.js and Vite. Already have all
+                                four? Skip to <a href="#shadcn">shadcn setup</a>
+                                .
+                            </p>
+                        </>
+                    ),
+                },
+                {
+                    id: "nextjs",
+                    title: "Next.js",
+                    content: (
+                        <>
+                            <p>
+                                These options configure Tailwind CSS and the
+                                alias for you.
+                            </p>
+                            <CodeBlock
+                                label="Terminal"
+                                source={`pnpm create next-app@latest my-app --ts --tailwind --app --src-dir --import-alias "@/*"`}
+                            />
+                        </>
+                    ),
+                },
+                {
+                    id: "vite",
+                    title: "Vite",
+                    content: (
+                        <>
+                            <p>Create a React and TypeScript project.</p>
+                            <CodeBlock
+                                label="Terminal"
+                                source={`pnpm create vite@latest my-app --template react-ts\ncd my-app`}
+                            />
+                            <h3>Add Tailwind CSS</h3>
+                            <PackageCommands command="{add} tailwindcss @tailwindcss/vite" />
+                            <p>
+                                Replace the contents of{" "}
+                                <code>src/index.css</code>.
+                            </p>
+                            <CodeBlock
+                                label="src/index.css"
+                                source={`@import "tailwindcss";`}
+                            />
+                            <h3>Add the @ alias</h3>
+                            <CodeBlock
+                                label="vite.config.ts"
+                                source={viteConfig}
+                            />
+                            <CodeBlock
+                                label="tsconfig.json"
+                                source={tsconfig}
+                            />
+                            <p>
+                                Add the same <code>paths</code> line inside{" "}
+                                <code>compilerOptions</code> in{" "}
+                                <code>tsconfig.app.json</code>.
+                            </p>
+                        </>
+                    ),
+                },
+                {
+                    id: "shadcn",
+                    title: "shadcn setup",
+                    content: (
+                        <>
+                            <p>
+                                The CLI reads <code>components.json</code> to
+                                decide where files go. Skip this if your project
+                                has one.
+                            </p>
+                            <PackageCommands
+                                command={`{run} ${shadcnPackage} init -d`}
+                            />
+                            <p>
+                                This writes <code>components.json</code>, adds
+                                shadcn’s Button and utility files, installs
+                                their packages, and updates your global CSS.
+                                Commit your work first if you want to review the
+                                changes. Yarn commands need Yarn 2 or later.
+                            </p>
+                        </>
+                    ),
+                },
+                {
+                    id: "first-component",
+                    title: "Your first component",
+                    content: (
+                        <>
+                            <PackageCommands
+                                command={`{run} ${shadcnPackage} add ${registryItemUrl("delete-button")}`}
+                            />
+                            <p>
+                                Render it from <code>src/app/page.tsx</code> in
+                                Next.js, or <code>src/App.tsx</code> in Vite.
+                            </p>
+                            <CodeBlock label="Usage" source={usage} />
+                            <p>
+                                In the Next.js App Router, put{" "}
+                                <code>&quot;use client&quot;</code> at the top
+                                of any file that passes a callback such as{" "}
+                                <code>onConfirm</code>.
+                            </p>
+                        </>
+                    ),
+                },
+                {
+                    id: "methods",
+                    title: "Ways to install",
+                    content: (
+                        <ul>
+                            {docsPages.slice(1).map((page) => (
+                                <li key={page.href}>
+                                    <Link href={page.href}>{page.title}</Link>:{" "}
+                                    {page.description}{" "}
+                                    {page.making && <MakingTag />}
+                                </li>
+                            ))}
+                        </ul>
+                    ),
+                },
+                {
+                    id: "components",
+                    title: "Components",
+                    content: (
+                        <ul className={styles.dependencies}>
+                            {registry.items.map(({ name, title }) => (
+                                <li key={name}>
+                                    <Link href={`/components/${name}`}>
+                                        {title}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    ),
+                },
+            ]}
+        />
     );
 }

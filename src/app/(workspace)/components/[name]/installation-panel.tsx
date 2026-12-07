@@ -1,34 +1,25 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
+import { registryItemUrl, shadcnPackage } from "@/lib/site";
 import { CodeBlock } from "./code-block";
 import { DetailTabs } from "./detail-tabs";
 import {
     PackageManagerSelect,
-    packageManagers,
+    usePackageManager,
 } from "./package-manager-select";
 import styles from "./detail.module.css";
 
-const subscribe = () => () => {};
-const browserOrigin = () => window.location.origin;
-const serverOrigin = () => "";
-
 export function InstallationPanel({
     name,
-    cli,
     dependencies,
     files,
 }: {
     name: string;
-    cli: string;
     dependencies: string[];
     files: { filename: string; target: string; source: string }[];
 }) {
-    const [manager, setManager] = useState<(typeof packageManagers)[number]>(
-        packageManagers[1],
-    );
-    const origin = useSyncExternalStore(subscribe, browserOrigin, serverOrigin);
-    const path = `/r/${name}.json`;
+    const [manager, setManager] = usePackageManager();
 
     return (
         <div className={styles.installation}>
@@ -41,12 +32,15 @@ export function InstallationPanel({
                         content: (
                             <div className={styles.panelBody}>
                                 <p>
-                                    Run this in a project configured with
-                                    shadcn.
+                                    Run this in a project{" "}
+                                    <Link href="/docs#shadcn">
+                                        configured with shadcn
+                                    </Link>
+                                    .
                                 </p>
                                 <CodeBlock
                                     label={manager.id}
-                                    source={`${manager.run} shadcn@${cli} add ${origin}${path}`}
+                                    source={`${manager.run} ${shadcnPackage} add ${registryItemUrl(name)}`}
                                 />
                             </div>
                         ),
@@ -58,18 +52,23 @@ export function InstallationPanel({
                                 {dependencies.length > 0 && (
                                     <CodeBlock
                                         label="Install dependencies"
-                                        source={`${manager.add} ${dependencies.join(" ")}`}
+                                        source={`${manager.add} ${dependencies.map((dependency) => `"${dependency}"`).join(" ")}`}
                                     />
                                 )}
                                 <p>
-                                    Copy the source into your project. Resolve
-                                    the target directory using your configured
-                                    alias.
+                                    Create each file at the path shown, then add
+                                    the usage example. Without a src directory,
+                                    drop the leading src/.
                                 </p>
                                 {files.map(({ filename, target, source }) => (
                                     <CodeBlock
                                         key={filename}
-                                        label={target || filename}
+                                        label={
+                                            target?.replace(
+                                                /^@components\//,
+                                                "src/components/",
+                                            ) || filename
+                                        }
                                         source={source}
                                     />
                                 ))}

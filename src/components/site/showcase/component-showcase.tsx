@@ -7,22 +7,67 @@ import styles from "./component-showcase.module.css";
 // height adjustments to share a baseline.
 const columns = [
     [
-        { scene: "knob", name: "Knob", height: 255 },
-        { scene: "copy", name: "Copy Component", height: 140 },
-        { scene: "wallet", name: "Wallet Holder", height: 315 },
-        { scene: "retro-skeuomo", name: "Retro Skeuomo", height: 190 },
+        { scene: "knob", name: "Knob", slug: "knob", height: 255 },
+        {
+            scene: "copy",
+            name: "Copy Component",
+            slug: "copy-component",
+            height: 140,
+        },
+        {
+            scene: "wallet",
+            name: "Wallet Holder",
+            slug: "wallet-holder",
+            height: 315,
+        },
+        {
+            scene: "retro-skeuomo",
+            name: "Retro Skeuomo",
+            slug: "retro-skeuomo",
+            height: 190,
+        },
     ],
     [
-        { scene: "nft", name: "NFT Card", height: 248 },
-        { scene: "profile", name: "Profile Card", height: 285 },
-        { scene: "delete", name: "Delete Button", height: 160 },
-        { scene: "switch", name: "Switch Button", height: 206 },
+        { scene: "nft", name: "NFT Card", slug: "nft-card", height: 248 },
+        {
+            scene: "profile",
+            name: "Profile Card",
+            slug: "profile-card",
+            height: 285,
+        },
+        {
+            scene: "delete",
+            name: "Delete Button",
+            slug: "delete-button",
+            height: 160,
+        },
+        {
+            scene: "switch",
+            name: "Switch Button",
+            slug: "switch-button",
+            height: 206,
+        },
     ],
     [
-        { scene: "keyboard", name: "Keyboard", height: 185 },
-        { scene: "location", name: "Location Tracking", height: 305 },
-        { scene: "camera", name: "Camera Control Panel", height: 236 },
-        { scene: "heatmap", name: "GitHub Heatmap", height: 185 },
+        { scene: "keyboard", name: "Keyboard", slug: "keyboard", height: 185 },
+        {
+            scene: "location",
+            name: "Location Tracking",
+            slug: "location-tracking",
+            height: 305,
+        },
+        {
+            scene: "camera",
+            name: "Camera Control Panel",
+            slug: "camera-control-panel",
+            height: 236,
+        },
+        {
+            scene: "heatmap",
+            name: "GitHub Heatmap",
+            slug: "github-heatmap",
+            height: 185,
+        },
     ],
 ] satisfies Preview[][];
 

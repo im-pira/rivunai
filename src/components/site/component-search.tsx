@@ -9,10 +9,17 @@ import {
     useState,
     type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { searchComponents, type CatalogItem } from "./components/catalog";
-import styles from "./workspace.module.css";
+import { searchComponents, type CatalogItem } from "@/lib/catalog";
+import styles from "./component-search.module.css";
 
-export function WorkspaceSearch({ items }: { items: CatalogItem[] }) {
+export function ComponentSearch({
+    items,
+    compact = false,
+}: {
+    items: CatalogItem[];
+    /** The shorter trigger used in the landing page navbar. */
+    compact?: boolean;
+}) {
     const id = useId();
     const dialog = useRef<HTMLDialogElement>(null);
     const input = useRef<HTMLInputElement>(null);
@@ -70,14 +77,18 @@ export function WorkspaceSearch({ items }: { items: CatalogItem[] }) {
         <>
             <button
                 type="button"
-                className={styles.searchTrigger}
+                className={
+                    compact
+                        ? `${styles.trigger} ${styles.compact}`
+                        : styles.trigger
+                }
                 aria-label="Search components"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Meta+K Control+K"
                 onClick={(event) => openSearch(event.detail > 0)}
             >
                 <Search size={15} aria-hidden="true" />
-                <span>Search components</span>
+                <span>{compact ? "Search" : "Search components"}</span>
                 <kbd aria-hidden="true">⌘K</kbd>
             </button>
             <dialog

@@ -1,0 +1,56 @@
+.section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+.section h2 {
+    margin: 0;
+}
+
+.section > p,
+.section > ul,
+.section > ol {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.section > ul,
+.section > ol {
+    display: grid;
+    gap: 0.25rem;
+    padding-inline-start: 1.25rem;
+}
+
+.section > ul {
+    list-style: disc;
+}
+
+.section > ol {
+    list-style: decimal;
+}
+
+.section :is(p, li) a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.section :is(p, li) > code {
+    color: var(--foreground);
+    overflow-wrap: anywhere;
+}
+
+.section h3 {
+    margin-block-start: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.commands {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+}

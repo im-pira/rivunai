@@ -676,6 +676,11 @@
     font-size: 0.75rem;
 }
 
+.prose {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .code code {
     font-size: inherit;
 }
@@ -691,6 +696,13 @@
 }
 .code [data-token="symbol"] {
     color: var(--demo-code-symbol);
+}
+
+.panelBody > p a,
+.prerequisites a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
 .prerequisites {

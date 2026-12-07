@@ -261,6 +261,29 @@
     color: #cbb2fc;
 }
 
+.intro a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+.wrapped {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.making {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--background);
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
 .windowBody {
     display: grid;
     min-width: 0;
@@ -292,9 +315,10 @@
 
 .input {
     display: flex;
+    min-width: 0;
     gap: 0.375rem;
     color: var(--foreground);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .action {
@@ -320,10 +344,6 @@
     margin-right: 0.25rem;
     color: #a8d6bd;
     font-weight: 500;
-}
-
-.output [data-state="unavailable"] {
-    color: #edc596;
 }
 
 .output code,

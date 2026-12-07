@@ -8,7 +8,7 @@ import {
     groupComponents,
     searchComponents,
     type CatalogItem,
-} from "./catalog";
+} from "@/lib/catalog";
 import { ComponentExample } from "./component-example";
 import { Workspace } from "./workspace";
 import styles from "../workspace.module.css";
