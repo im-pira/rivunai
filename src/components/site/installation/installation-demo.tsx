@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { HighlightedSource } from "../highlighted-source";
+import { MakingTag } from "../making-tag";
 import DeleteButton from "@/registry/delete-button/delete-button";
 import {
     installationStages,
@@ -14,7 +15,7 @@ function WorkflowDetails({
     stage,
     content,
 }: {
-    stage: Stage;
+    stage: Exclude<Stage, { kind: "mcp" }>;
     content: InstallationContent;
 }) {
     const {
@@ -23,10 +24,8 @@ function WorkflowDetails({
         filename,
         exportName,
         dependencies,
-        catalogPath,
-        manifest,
-        manifestFilename,
-        itemCount,
+        files,
+        prompt,
     } = content;
     const file = <code title={sourcePath}>{filename}</code>;
 
@@ -35,27 +34,15 @@ function WorkflowDetails({
             return (
                 <>
                     <p>
-                        <strong data-state="unavailable">
-                            Simulated assistant
-                        </strong>{" "}
-                        No Rivunai assistant integration is connected.
+                        <strong>Copy Prompt</strong> Find it on every component
+                        page.
                     </p>
                     <p>
-                        <strong>Local source</strong> {file}
-                    </p>
-                    <p>
-                        <strong>Registry dependencies</strong>{" "}
-                        {dependencies.join(", ")}. The preview uses Tailwind
-                        CSS.
-                    </p>
-                    <p>
-                        <strong>Local render</strong> The preview runs{" "}
-                        <code>{`<${exportName} />`}</code> from the source
-                        below.
+                        <strong>Tested with</strong> Claude Code.
                     </p>
                     <HighlightedSource
-                        className={styles.source}
-                        source={source}
+                        className={`${styles.source} ${styles.wrapped}`}
+                        source={prompt}
                     />
                 </>
             );
@@ -63,33 +50,10 @@ function WorkflowDetails({
             return (
                 <>
                     <p>
-                        <strong>Registry build</strong> Run this project script
-                        from the Rivunai checkout.
+                        <strong>Files</strong> {files.join(", ")}
                     </p>
                     <p>
-                        <strong>Catalog output</strong>{" "}
-                        <code>{catalogPath}</code> · {itemCount}{" "}
-                        {itemCount === 1 ? "item" : "items"}
-                    </p>
-                    <HighlightedSource
-                        className={styles.source}
-                        source={manifest}
-                    />
-                </>
-            );
-        case "editor":
-            return (
-                <>
-                    <p>
-                        <strong>Copy source</strong> Add {file} to your project.
-                    </p>
-                    <p>
-                        <strong>Registry dependencies</strong>{" "}
-                        {dependencies.join(", ")}.
-                    </p>
-                    <p>
-                        <strong>Import and render</strong> Import the default
-                        export <code>{exportName}</code> from the copied file.
+                        <strong>Dependencies</strong> {dependencies.join(", ")}
                     </p>
                     <HighlightedSource
                         className={styles.source}
@@ -97,24 +61,23 @@ function WorkflowDetails({
                     />
                 </>
             );
-        case "mcp":
+        case "editor":
             return (
                 <>
                     <p>
-                        <strong>Local manifest</strong>{" "}
-                        <code>{manifestFilename}</code> · {itemCount}{" "}
-                        {itemCount === 1 ? "item" : "items"}
+                        <strong>Copy source</strong> Add {files.join(" and ")}{" "}
+                        to your project.
                     </p>
                     <p>
-                        <strong data-state="unavailable">
-                            Planned integration
-                        </strong>{" "}
-                        Rivunai has no MCP server. This walkthrough displays the
-                        local manifest without making a tool call.
+                        <strong>Dependencies</strong> {dependencies.join(", ")}
+                    </p>
+                    <p>
+                        <strong>Import and render</strong> Import the default
+                        export <code>{exportName}</code> from {file}.
                     </p>
                     <HighlightedSource
                         className={styles.source}
-                        source={manifest}
+                        source={source}
                     />
                 </>
             );
@@ -133,10 +96,10 @@ function DemoScene({
     content: InstallationContent;
 }) {
     const input = {
-        assistant: `Find ${content.componentName} and add it to my app.`,
-        terminal: content.buildCommand,
+        assistant: `Add Rivunai’s ${content.componentName} to my app.`,
+        terminal: content.command,
         editor: `Copy ${content.filename} into your app.`,
-        mcp: `Inspect the ${content.registryName} registry manifest.`,
+        mcp: "",
     }[stage.kind];
     const preview = useRef<HTMLDivElement>(null);
 
@@ -181,61 +144,73 @@ function DemoScene({
                     </span>
                     {stage.window}
                 </span>
-                <span className={styles.windowLabel}>Simulation</span>
-            </div>
-            <div
-                className={styles.windowBody}
-                style={{ "--cycle": `${cycleMs}ms` } as CSSProperties}
-            >
-                <div className={styles.prompt}>
-                    <code className={styles.input}>
-                        <span aria-hidden="true" className={styles.promptMark}>
-                            {stage.kind === "terminal" ? "$" : "›"}
-                        </span>
-                        <span
-                            className={styles.typed}
-                            style={
-                                {
-                                    "--characters": input.length,
-                                } as CSSProperties
-                            }
-                        >
-                            {input}
-                        </span>
-                    </code>
-                    <span className={styles.action}>
-                        {stage.action} <span aria-hidden="true">↵</span>
-                    </span>
-                </div>
-                <div className={styles.output}>
-                    <WorkflowDetails stage={stage} content={content} />
-                </div>
-                {active && (
-                    <div className={styles.result} ref={preview}>
-                        <span className={styles.resultLabel}>
-                            {content.componentName} · Local preview
-                        </span>
-                        <div className={styles.previewViewport}>
-                            <div className={styles.previewStage}>
-                                <DeleteButton />
-                            </div>
-                            <svg
-                                aria-hidden="true"
-                                className={styles.cursor}
-                                viewBox="0 0 24 24"
-                                width="20"
-                                height="20"
-                                fill="#fff"
-                                stroke="#111"
-                                strokeWidth="1.25"
-                                strokeLinejoin="round"
-                            >
-                                <path d="m5 3 13 10-6 1-3 6z" />
-                            </svg>
-                        </div>
-                    </div>
+                {stage.kind !== "mcp" && (
+                    <span className={styles.windowLabel}>Simulation</span>
                 )}
             </div>
+            {stage.kind === "mcp" ? (
+                <div className={styles.making}>
+                    <MakingTag />
+                    <p>MCP support for Rivunai is not available yet.</p>
+                </div>
+            ) : (
+                <div
+                    className={styles.windowBody}
+                    style={{ "--cycle": `${cycleMs}ms` } as CSSProperties}
+                >
+                    <div className={styles.prompt}>
+                        <code className={styles.input}>
+                            <span
+                                aria-hidden="true"
+                                className={styles.promptMark}
+                            >
+                                {stage.kind === "terminal" ? "$" : "›"}
+                            </span>
+                            <span
+                                className={styles.typed}
+                                style={
+                                    {
+                                        "--characters": input.length,
+                                    } as CSSProperties
+                                }
+                            >
+                                {input}
+                            </span>
+                        </code>
+                        <span className={styles.action}>
+                            {stage.action} <span aria-hidden="true">↵</span>
+                        </span>
+                    </div>
+                    <div className={styles.output}>
+                        <WorkflowDetails stage={stage} content={content} />
+                    </div>
+                    {active && (
+                        <div className={styles.result} ref={preview}>
+                            <span className={styles.resultLabel}>
+                                {content.componentName} · Local preview
+                            </span>
+                            <div className={styles.previewViewport}>
+                                <div className={styles.previewStage}>
+                                    <DeleteButton />
+                                </div>
+                                <svg
+                                    aria-hidden="true"
+                                    className={styles.cursor}
+                                    viewBox="0 0 24 24"
+                                    width="20"
+                                    height="20"
+                                    fill="#fff"
+                                    stroke="#111"
+                                    strokeWidth="1.25"
+                                    strokeLinejoin="round"
+                                >
+                                    <path d="m5 3 13 10-6 1-3 6z" />
+                                </svg>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

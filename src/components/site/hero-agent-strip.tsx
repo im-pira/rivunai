@@ -22,7 +22,8 @@ export function HeroAgentStrip() {
                 Built for your AI-powered workflow.
             </h2>
             <p className="mt-1 text-[11px] text-muted-foreground">
-                Planned integrations
+                Copy Prompt is tested with Claude Code. Other tools are in the
+                making.
             </p>
             <ul className="mx-auto mt-5 grid w-fit max-w-full grid-cols-3 gap-x-5 gap-y-4 sm:grid-cols-6 sm:gap-x-6 lg:gap-x-9">
                 {agents.map(({ name, mark }) => (

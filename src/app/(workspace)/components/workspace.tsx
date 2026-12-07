@@ -1,7 +1,13 @@
-import { ChevronRight, Folder, LayoutGrid } from "lucide-react";
+import { BookOpen, ChevronRight, Folder, LayoutGrid } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { categoryTitle, groupComponents, type CatalogItem } from "./catalog";
+import {
+    categoryTitle,
+    groupComponents,
+    type CatalogItem,
+} from "@/lib/catalog";
+import { MakingTag } from "@/components/site/making-tag";
+import { docsPages } from "../docs/pages";
 import { FavouriteComponents } from "./favourite-components";
 import { SectionContents } from "./section-contents";
 import styles from "../workspace.module.css";
@@ -11,6 +17,7 @@ export function Workspace({
     current,
     gallery = false,
     trackSections = false,
+    docs,
     sections,
     children,
 }: {
@@ -18,6 +25,8 @@ export function Workspace({
     current?: string;
     gallery?: boolean;
     trackSections?: boolean;
+    /** Path of the current documentation page. */
+    docs?: string;
     sections: { id: string; title: string }[];
     children: ReactNode;
 }) {
@@ -25,6 +34,35 @@ export function Workspace({
         <div className={styles.columns}>
             <aside className={styles.sidebar}>
                 <nav aria-label="Component library">
+                    {docs && (
+                        <details open>
+                            <summary className={styles.category}>
+                                <ChevronRight size={13} aria-hidden="true" />
+                                <BookOpen size={15} aria-hidden="true" />
+                                <span>Documentation</span>
+                                <span className={styles.count}>
+                                    {docsPages.length}
+                                </span>
+                            </summary>
+                            <ul className={styles.tree}>
+                                {docsPages.map(({ href, title, making }) => (
+                                    <li key={href}>
+                                        <Link
+                                            href={href}
+                                            aria-current={
+                                                docs === href
+                                                    ? "page"
+                                                    : undefined
+                                            }
+                                        >
+                                            {title}
+                                            {making && <MakingTag />}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    )}
                     <Link
                         href="/components"
                         aria-current={gallery ? "page" : undefined}

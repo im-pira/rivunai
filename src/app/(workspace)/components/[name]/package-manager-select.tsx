@@ -2,7 +2,13 @@
 
 import { Check, ChevronDown } from "lucide-react";
 import Image from "next/image";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import {
+    useId,
+    useRef,
+    useState,
+    useSyncExternalStore,
+    type KeyboardEvent,
+} from "react";
 import styles from "./package-manager-select.module.css";
 
 export const packageManagers = [
@@ -13,6 +19,29 @@ export const packageManagers = [
 ] as const;
 
 type PackageManager = (typeof packageManagers)[number];
+
+// One choice shared by every command on the page.
+const changes = new EventTarget();
+let selected: PackageManager = packageManagers[1];
+
+function subscribe(notify: () => void) {
+    changes.addEventListener("change", notify);
+    return () => changes.removeEventListener("change", notify);
+}
+
+function select(manager: PackageManager) {
+    selected = manager;
+    changes.dispatchEvent(new Event("change"));
+}
+
+export function usePackageManager() {
+    const manager = useSyncExternalStore(
+        subscribe,
+        () => selected,
+        () => packageManagers[1],
+    );
+    return [manager, select] as const;
+}
 
 export function PackageManagerSelect({
     value,

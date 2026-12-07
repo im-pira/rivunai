@@ -140,7 +140,7 @@ const heatmapProps = {
     datasets: {
         type: "readonly HeatmapDataset[]",
         description:
-            "Activity sources with labels, links, units, and year-indexed counts by ISO date.",
+            "Required. Activity sources with labels, links, units, and year-indexed counts by ISO date.",
     },
     defaultPalette: {
         type: "keyof typeof heatmapPalettes",
@@ -202,7 +202,7 @@ const walletProps = {
 const cameraProps = {
     running: {
         type: "boolean",
-        defaultValue: String(cameraDefaults.running),
+        defaultValue: cameraDefaults.running,
         description: "Plays or pauses the exposure meter.",
     },
     lensValue: {
@@ -224,7 +224,7 @@ const profileProps = {
     },
     online: {
         type: "boolean",
-        defaultValue: String(profileDefaults.online),
+        defaultValue: profileDefaults.online,
         description:
             "Shows the green presence dot when online and a neutral dot when offline.",
     },

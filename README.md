@@ -1,6 +1,30 @@
 # Rivunai
 
-Rivunai is an open-source animated React component library in development.
+Animated React components distributed as source files through a shadcn
+registry. MIT licensed.
+
+Live site: <https://rivunai.vercel.app>
+
+## Install a component
+
+Your project needs React 19, Tailwind CSS v4, and the `@/` import alias. See
+[Getting Started](https://rivunai.vercel.app/docs) for Next.js and Vite setup.
+
+```sh
+npx shadcn@4.23.1 init -d   # only if the project has no components.json
+npx shadcn@4.23.1 add https://rivunai.vercel.app/r/delete-button.json
+```
+
+| Method                                                       | Status        |
+| ------------------------------------------------------------ | ------------- |
+| [CLI](https://rivunai.vercel.app/docs/cli)                   | Available     |
+| [Manual](https://rivunai.vercel.app/docs/manual)             | Available     |
+| [AI Assistant](https://rivunai.vercel.app/docs/ai-assistant) | Available     |
+| MCP                                                          | In the making |
+
+AI Assistant means the Copy Prompt button on each component page, tested with
+Claude Code only. A machine-readable summary is served at
+[/llms.txt](https://rivunai.vercel.app/llms.txt).
 
 ## Local development
 
@@ -16,8 +40,8 @@ Open [localhost:3000](http://localhost:3000) to view the app.
 ## Brand identity
 
 Rivunai uses a temporary white logo traced from the supplied reference. The
-website favicon and reusable `Logo` component share the same SVG. Verify usage
-rights for the reference and traced logo before public launch.
+website favicon and reusable `Logo` component share the same SVG. Usage rights
+for the reference and traced logo are not yet verified.
 
 ## Design tokens
 
@@ -67,7 +91,9 @@ same family and size as code blocks and inherits the surrounding line height.
 
 ## Component registry
 
-The root [registry.json](registry.json) is the shadcn manifest.
+The root [registry.json](registry.json) is the shadcn manifest. Its `homepage`
+field is the single place the public URL is set. Pages, commands, prompts,
+metadata, and `llms.txt` read it through [src/lib/site.ts](src/lib/site.ts).
 [Distributable source](src/registry/) lives under `src/registry/<item-name>/`,
 with supporting files alongside each item.
 
@@ -88,86 +114,30 @@ payloads before replacing the existing output.
 
 ### Distribution verification
 
-The full 13-component audit used four fresh React 19.2 projects with
-Tailwind CSS 4.3.3. For each of Next.js 16.4.6 and Vite 8.4.1, one project
-installed every item through `pnpm dlx shadcn@4.23.1 add` using the local
-registry. A separate project used the documented manual source targets and
-declared dependency ranges. All four production builds passed and rendered
-all 13 components in Chrome.
+Tested against `https://rivunai.vercel.app` on 7 December 2026 with
+shadcn 4.23.1 and Node.js 22:
 
-The audit also matched generated file content to canonical source and checked
-declared dependencies against imports. In Rivunai, Chrome exercised the CLI and
-manual instructions, customization and reset controls, and replay on each
-detail page. Responsive checks covered desktop, the 375px mobile preview, and
-page widths of 320, 375, 390, and 430px.
+- **CLI:** all 13 components added with `pnpm dlx` to fresh Next.js 16.5.1 and
+  Vite 8 projects. Both production builds passed and all 13 rendered in Chrome
+  without console errors.
+- **Other package managers:** Delete Button added to a fresh Vite project with
+  npm, Yarn 4, and Bun.
+- **Manual:** the documented steps followed in new Next.js and Vite projects for
+  Knob, Wallet Holder, Location Tracking, and Delete Button. Both builds passed
+  and the components rendered.
+- **AI Assistant:** the copied prompt run in Claude Code, in a Next.js project
+  with `components.json` and a Vite project without it. Both builds passed.
+- **MCP:** not set up or tested.
 
-Copy Component, Keyboard, Knob, GitHub Heatmap, and Location Tracking were
-installed with `pnpm dlx shadcn@4.23.1 add <local registry item URL>` in fresh
-Next.js 16.4.6 and Vite 8.4.1 React projects with Tailwind CSS v4. Both builds
-passed for each item. Chrome verified the clipboard confirmation, key sounds,
-dial rotation and embedded font, heatmap year selection and corner radius, and the
-location attachment draft. These checks used the local registry. Location
-Tracking provides a schematic map and a draft callback for the host application.
+NFT Card and Camera Control Panel use code-drawn artwork, and Retro Skeuomo
+uses original loops. The Profile Card sample portrait comes from the original
+showcase and its redistribution rights are not yet verified. Replace it with
+`portraitSrc`.
 
-Retro Skeuomo was installed from the local `/r/retro-skeuomo.json` endpoint
-with `pnpm dlx shadcn@4.23.1 add` in fresh projects created with
-create-next-app 16.4.6 (Next.js 16.4.6, React 19.3.0, Tailwind CSS 4.3.3) and
-create-vite (Vite 8.4.1, React 19.3.1, Tailwind CSS 4.3.5). Both production
-builds passed, and headless Chrome at 1440px and 390px verified play, pause,
-next, previous and automatic advance at the end of a track. Its sample
-playlist is three short original loops that `loops.ts` renders as WAV data
-URIs, with covers drawn as inline SVG. It needs no network access or media
-files. Pass your own tracks by editing `tracks.ts`.
-
-Pixel Button was installed from the local `/r/pixel-button.json` endpoint
-with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
-React projects using Tailwind CSS v4. Both builds passed, and Chrome
-verified the pixel wave and click callback.
-
-NFT Card was installed from the local `/r/nft-card.json` endpoint with
-`pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1 React
-projects using Tailwind CSS v4. Both production builds passed, and Chrome
-verified the embedded artwork and View asset callback. The original showcase
-artwork needs redistribution rights verification before public release.
-Use `artworkSrc` to supply your own image.
-
-Profile Card was installed from the local `/r/profile-card.json` endpoint
-with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
-React projects using Tailwind CSS v4. Both production builds passed, and
-Chrome verified the portrait, animated frame, and member callback. The
-embedded portrait comes from the original showcase. Its redistribution
-rights still need verification before public release. Use `portraitSrc` to
-supply your own image.
-
-Camera Control Panel was installed from the local
-`/r/camera-control-panel.json` endpoint with `pnpm dlx shadcn@4.23.1 add`
-in fresh Next.js 16.4.6 and Vite 8.4.1 React projects using Tailwind CSS v4.
-Both builds passed. Chrome verified the animated iris, mode selector,
-exposure lock, lens dial, and embedded preview image.
-
-Wallet Holder was installed from the local `/r/wallet-holder.json` endpoint
-with `pnpm dlx shadcn@4.23.1 add` in fresh Next.js 16.4.6 and Vite 8.4.1
-React projects using Tailwind CSS v4. Both production builds passed, and
-Chrome verified both card animations and the embedded leather texture.
-
-Switch Button's two source files were installed from the local
-`/r/switch-button.json` endpoint with `pnpm dlx shadcn@4.23.1 add` in fresh
-Next.js 16.4.6 and Vite 8.4.1 React projects using Tailwind CSS v4. Both
-production builds passed, and Chrome verified the original dimensions,
-material styling, and 650 ms thumb transition. The switch adds no npm
-dependencies to the consumer project.
-
-Delete Button is the first published registry item. shadcn CLI 4.23.1 installed
-it and its Lucide dependency from the local `/r/delete-button.json` endpoint into
-fresh Next.js 16.4.6 and Vite 8.4.1 React projects configured with Tailwind CSS
-v4. Both production builds passed. Headless Chrome verified the installed
-button's styling, expansion, cancel action, animated confirmation, and reset.
-
-shadcn CLI 4.23.1 installed the temporary `test-button` from Rivunai's local
-`/r/test-button.json` endpoint into separate Next.js 16.4.6 and Vite 8.4.1 React
-projects. Both production builds passed. The button appeared in Next.js's
-prerendered HTML and in the Vite production preview's DOM in headless Chrome.
-The temporary projects and button were removed after verification.
+Fonts bundled with Knob (Manrope) and Wallet Holder (Doppio One) are licensed
+under the SIL Open Font License 1.1, with the notice installed beside them.
+Wallet Holder embeds Google Fonts' Latin and Latin Extended files unmodified,
+because "Doppio" is a Reserved Font Name.
 
 ## Checks
 

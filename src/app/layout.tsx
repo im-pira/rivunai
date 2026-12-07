@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
+import { siteDescription, siteUrl } from "@/lib/site";
 import { RouteFade } from "./route-fade";
 
 const geist = Geist({
@@ -16,8 +17,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Rivunai",
-    description: "An open-source animated React component library.",
+    metadataBase: new URL(siteUrl),
+    title: {
+        default: "Rivunai · Animated React components",
+        template: "%s · Rivunai",
+    },
+    description: siteDescription,
+    openGraph: { type: "website", siteName: "Rivunai" },
+    twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

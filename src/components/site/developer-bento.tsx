@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HighlightedSource } from "./highlighted-source";
 import demoStyles from "./installation/installation.module.css";
@@ -94,14 +95,14 @@ export function DeveloperBento({
                     <div className={styles.bar}>
                         <span className={styles.fileType}>TSX</span>
                         <code>{filename}</code>
-                        <a href="https://github.com/im-pira/rivunai">
+                        <Link href="/components/delete-button#installation">
                             MIT · View source
                             <ArrowUpRight
                                 size={14}
                                 strokeWidth={1.75}
                                 aria-hidden="true"
                             />
-                        </a>
+                        </Link>
                     </div>
                     <div className={styles.editorCode}>
                         <HighlightedSource
@@ -115,9 +116,8 @@ export function DeveloperBento({
             <article className={styles.compatibility}>
                 <h3>Fits your React setup.</h3>
                 <p>
-                    Registry installation and production builds were verified in
-                    Next.js and Vite with a temporary test component. The public
-                    catalog is in development.
+                    Every component installs with the CLI and builds in fresh
+                    Next.js and Vite projects.
                 </p>
                 <div className={styles.topology}>
                     {frameworks.map(({ name, asset }) => (
@@ -182,8 +182,8 @@ export function DeveloperBento({
             <article className={styles.developer}>
                 <h3>Work the way you already do.</h3>
                 <p>
-                    Generate the registry and run project checks with Rivunai’s
-                    pnpm scripts.
+                    Set up with npm, pnpm, Bun, or Yarn 2+, then add the
+                    components you need.
                 </p>
                 <div className={styles.terminal}>
                     <div className={styles.bar}>
@@ -192,7 +192,7 @@ export function DeveloperBento({
                     <div className={styles.commandLog}>
                         {commands.map(({ manager, script }, index) => (
                             <code
-                                key={script}
+                                key={manager}
                                 style={
                                     {
                                         "--command-index": index,

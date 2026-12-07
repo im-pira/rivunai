@@ -7,6 +7,7 @@ import {
     type CSSProperties,
     type FocusEvent,
 } from "react";
+import Link from "next/link";
 import { PortfolioPreview, type PortfolioScene } from "./portfolio-scenes";
 import { findPreviewAction } from "./preview-actions";
 import styles from "./component-showcase.module.css";
@@ -14,6 +15,7 @@ import styles from "./component-showcase.module.css";
 export type Preview = {
     name: string;
     scene: PortfolioScene;
+    slug: string;
     height: number;
 };
 
@@ -235,9 +237,9 @@ export function ComponentPreview({
                 </span>
             </div>
             <h3 className="text-xs font-medium">
-                <a
-                    href={`#${id}`}
-                    aria-label={`Jump to ${preview.name} preview`}
+                <Link
+                    href={`/components/${preview.slug}`}
+                    aria-label={`Open ${preview.name}`}
                     className={styles.footer}
                 >
                     {preview.name}
@@ -253,7 +255,7 @@ export function ComponentPreview({
                     >
                         <path d="m4.5 2.75 3.25 3.25-3.25 3.25" />
                     </svg>
-                </a>
+                </Link>
             </h3>
         </article>
     );

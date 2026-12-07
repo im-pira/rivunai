@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import Link from "next/link";
 import styles from "./hero-content.module.css";
 
 const pixelFont = localFont({
@@ -16,7 +17,8 @@ export function HeroContent() {
         <div
             className={`${styles.content} mx-auto flex w-full max-w-4xl flex-col items-center text-center translate-y-11 sm:row-start-2 lg:translate-y-[calc(2.75rem-clamp(0rem,100svh-38rem,7rem))]`}
         >
-            <p
+            <Link
+                href="/docs"
                 className={`${styles.pill} inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1 text-xs leading-5 sm:gap-2.5 sm:px-4 sm:text-[13px]`}
             >
                 <span className="shrink-0 text-white">Open source</span>
@@ -36,7 +38,7 @@ export function HeroContent() {
                 >
                     <path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" />
                 </svg>
-            </p>
+            </Link>
 
             <h1
                 className={`${pixelFont.variable} ${styles.heading} mt-7 max-w-4xl text-display text-balance sm:mt-8 lg:max-w-none lg:whitespace-nowrap`}
@@ -50,16 +52,14 @@ export function HeroContent() {
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-9">
-                <button
-                    type="button"
-                    disabled
+                <Link
+                    href="/components"
                     className={`${actionClass} ${styles.primaryAction} bg-white text-black hover:bg-neutral-200`}
                 >
                     Explore components
-                </button>
-                <button
-                    type="button"
-                    disabled
+                </Link>
+                <Link
+                    href="/docs"
                     className={`${actionClass} ${styles.secondaryAction} border border-border bg-surface text-foreground hover:bg-surface-hover`}
                 >
                     Get started
@@ -75,7 +75,7 @@ export function HeroContent() {
                     >
                         <path d="M3 8h9m-3.5-3.5L12 8l-3.5 3.5" />
                     </svg>
-                </button>
+                </Link>
             </div>
         </div>
     );
