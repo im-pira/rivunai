@@ -7,7 +7,7 @@ import {
 } from "../components/[name]/package-manager-select";
 import styles from "./docs.module.css";
 
-/** `{run}` and `{add}` are replaced with the chosen package manager's. */
+/** `{run}`, `{add}`, and `{dev}` follow the chosen package manager. */
 export function PackageCommands({ command }: { command: string }) {
     const [manager, setManager] = usePackageManager();
 
@@ -18,7 +18,8 @@ export function PackageCommands({ command }: { command: string }) {
                 label={manager.id}
                 source={command
                     .replaceAll("{run}", manager.run)
-                    .replaceAll("{add}", manager.add)}
+                    .replaceAll("{add}", manager.add)
+                    .replaceAll("{dev}", manager.dev)}
             />
         </div>
     );

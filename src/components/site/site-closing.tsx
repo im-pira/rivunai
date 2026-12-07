@@ -62,8 +62,8 @@ export function SiteClosing() {
                         <span>Rivunai</span>
                     </Link>
                     <p className={styles.description}>
-                        Open-source React components with motion and interaction
-                        built in.
+                        MIT-licensed React components with motion and
+                        interaction built in.
                     </p>
                     <p className={styles.copyright}>
                         © 2026 Rivunai contributors
