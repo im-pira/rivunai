@@ -21,7 +21,7 @@ export function HeroContent() {
                 href="/docs"
                 className={`${styles.pill} inline-flex min-h-8 items-center gap-2 rounded-full px-3.5 py-1 text-xs leading-5 sm:gap-2.5 sm:px-4 sm:text-[13px]`}
             >
-                <span className="shrink-0 text-white">Open source</span>
+                <span className="shrink-0 text-white">Free to use</span>
                 <span aria-hidden="true" className="opacity-65">
                     ·
                 </span>
