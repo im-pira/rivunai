@@ -40,6 +40,9 @@ const tsconfig = `{
     ]
 }`;
 
+const addCommand = `{run} ${shadcnPackage} add ${registryItemUrl("delete-button")}`;
+const finishCommands = `{run} ${shadcnPackage} init -d\n${addCommand}\n{dev}`;
+
 const usage = `import DeleteButton from "@/components/rivunai/delete-button/delete-button";
 
 export default function Page() {
@@ -87,6 +90,21 @@ export default function GettingStartedPage() {
                                 label="Terminal"
                                 source={`pnpm create next-app@latest my-app --ts --tailwind --app --src-dir --import-alias "@/*"`}
                             />
+                            <h3>Set up, add a component, and run</h3>
+                            <p>
+                                Enter the project folder, run shadcn init, add a
+                                component, and start the dev server.
+                            </p>
+                            <PackageCommands
+                                command={`cd my-app\n${finishCommands}`}
+                            />
+                            <p>
+                                Then{" "}
+                                <a href="#first-component">
+                                    render the component
+                                </a>{" "}
+                                and open <code>http://localhost:3000</code>.
+                            </p>
                         </>
                     ),
                 },
@@ -95,10 +113,13 @@ export default function GettingStartedPage() {
                     title: "Vite",
                     content: (
                         <>
-                            <p>Create a React and TypeScript project.</p>
+                            <p>
+                                Create a React and TypeScript project and enter
+                                its folder.
+                            </p>
                             <CodeBlock
                                 label="Terminal"
-                                source={`pnpm create vite@latest my-app --template react-ts\ncd my-app`}
+                                source={`pnpm create vite@latest my-app --template react-ts --no-interactive\ncd my-app`}
                             />
                             <h3>Add Tailwind CSS</h3>
                             <PackageCommands command="{add} tailwindcss @tailwindcss/vite" />
@@ -124,6 +145,19 @@ export default function GettingStartedPage() {
                                 <code>compilerOptions</code> in{" "}
                                 <code>tsconfig.app.json</code>.
                             </p>
+                            <h3>Set up, add a component, and run</h3>
+                            <p>
+                                From the <code>my-app</code> folder, run shadcn
+                                init, add a component, and start the dev server.
+                            </p>
+                            <PackageCommands command={finishCommands} />
+                            <p>
+                                Then{" "}
+                                <a href="#first-component">
+                                    render the component
+                                </a>{" "}
+                                and open <code>http://localhost:5173</code>.
+                            </p>
                         </>
                     ),
                 },
@@ -133,9 +167,10 @@ export default function GettingStartedPage() {
                     content: (
                         <>
                             <p>
-                                The CLI reads <code>components.json</code> to
-                                decide where files go. Skip this if your project
-                                has one.
+                                Run this inside your project folder. The CLI
+                                reads <code>components.json</code> to decide
+                                where files go. Skip this if your project has
+                                one.
                             </p>
                             <PackageCommands
                                 command={`{run} ${shadcnPackage} init -d`}
@@ -155,14 +190,14 @@ export default function GettingStartedPage() {
                     title: "Your first component",
                     content: (
                         <>
-                            <PackageCommands
-                                command={`{run} ${shadcnPackage} add ${registryItemUrl("delete-button")}`}
-                            />
+                            <PackageCommands command={addCommand} />
                             <p>
                                 Render it from <code>src/app/page.tsx</code> in
                                 Next.js, or <code>src/App.tsx</code> in Vite.
                             </p>
                             <CodeBlock label="Usage" source={usage} />
+                            <p>Start the dev server if it isn’t running.</p>
+                            <PackageCommands command="{dev}" />
                             <p>
                                 In the Next.js App Router, put{" "}
                                 <code>&quot;use client&quot;</code> at the top

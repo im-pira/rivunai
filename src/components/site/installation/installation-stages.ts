@@ -23,7 +23,7 @@ export const installationStages = [
         description:
             "Copy the component into a React project with Tailwind CSS, then import it and make it your own.",
         window: "Source editor",
-        action: "Open source",
+        action: "View source",
     },
     {
         kind: "mcp",

@@ -22,7 +22,7 @@ export default function Home() {
             <AnnouncementBar>
                 Animated React components{" "}
                 <span className="text-muted-foreground">
-                    · Open source, built for modern interfaces.
+                    · MIT licensed, built for modern interfaces.
                 </span>
             </AnnouncementBar>
 
