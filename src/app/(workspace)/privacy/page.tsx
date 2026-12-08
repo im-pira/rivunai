@@ -114,6 +114,19 @@ export default function PrivacyPage() {
                         </p>
                     ),
                 },
+                {
+                    id: "contact",
+                    title: "Contact",
+                    content: (
+                        <p>
+                            Questions about your data? Email{" "}
+                            <a href="mailto:heyluna1811@gmail.com">
+                                heyluna1811@gmail.com
+                            </a>
+                            .
+                        </p>
+                    ),
+                },
             ]}
         />
     );
