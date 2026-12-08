@@ -56,6 +56,66 @@
     margin-inline-start: auto;
 }
 
+.signIn {
+    display: inline-flex;
+    min-width: 2rem;
+    min-height: 2rem;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--foreground);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.signIn:hover {
+    background: var(--surface-hover);
+}
+
+.signIn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.signIn svg {
+    display: none;
+}
+
+/* Narrow phones: keep the header on one row beside the account button. */
+@media (max-width: 27rem) {
+    .headerNav {
+        gap: 0;
+    }
+
+    .headerNav a {
+        padding-inline: 0.5rem;
+    }
+
+    .signIn {
+        padding-inline: 0;
+    }
+
+    .signIn svg {
+        display: block;
+    }
+
+    .signIn span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+@media (max-width: 22rem) {
+    .brand span {
+        display: none;
+    }
+}
+
 .columns {
     display: grid;
     grid-template-columns: 14rem minmax(0, 58rem) minmax(9rem, 1fr);

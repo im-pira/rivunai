@@ -38,6 +38,31 @@ pnpm dev
 
 Open [localhost:3000](http://localhost:3000) to view the app.
 
+### Sign in
+
+Sign in with GitHub or Google is optional; the site works without any of this.
+To use it locally, create a Postgres database and its tables:
+
+```sh
+createdb rivunai_test
+psql -d rivunai_test -v ON_ERROR_STOP=1 -f db/schema.sql
+```
+
+Then set these in `.env.local`, which Git ignores:
+
+| Name                   | Value                                              |
+| ---------------------- | -------------------------------------------------- |
+| `DATABASE_URL`         | The database's connection string                   |
+| `BETTER_AUTH_URL`      | The site's address, such as http://localhost:3000  |
+| `BETTER_AUTH_SECRET`   | A random value, for example `openssl rand -hex 32` |
+| `GITHUB_CLIENT_ID`     | From a GitHub OAuth app                            |
+| `GITHUB_CLIENT_SECRET` | From the same app                                  |
+| `GOOGLE_CLIENT_ID`     | From a Google OAuth web client                     |
+| `GOOGLE_CLIENT_SECRET` | From the same client                               |
+
+The callback addresses are `/api/auth/callback/github` and
+`/api/auth/callback/google` on the same site address.
+
 ## Design tokens
 
 The website defaults to dark. Set `data-theme="light"` or `data-theme="dark"` on

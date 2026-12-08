@@ -26,7 +26,12 @@ export default function ChangelogPage() {
                             </strong>
                         </p>
                         <p>{entry.description}</p>
-                        <CodeBlock label="Terminal" source={entry.command} />
+                        {entry.command && (
+                            <CodeBlock
+                                label="Terminal"
+                                source={entry.command}
+                            />
+                        )}
                         <ul>
                             {entry.changes.map((change, index) => (
                                 <li key={index}>{change}</li>

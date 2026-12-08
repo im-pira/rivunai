@@ -38,7 +38,7 @@ const questions = [
         id: "pro",
         tone: "#ff954f",
         question: "Is there a Pro plan or sign-in?",
-        answer: "Not yet. Pro and sign-in are in the making. Every component on this site is free to use under the license.",
+        answer: "You can sign in with GitHub or Google to save your favourites to your account. It’s optional, and the Privacy page says what’s stored. Pro is still in the making. Every component on this site is free to use under the license.",
     },
 ];
 
