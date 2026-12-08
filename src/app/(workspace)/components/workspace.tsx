@@ -6,7 +6,6 @@ import {
     groupComponents,
     type CatalogItem,
 } from "@/lib/catalog";
-import { MakingTag } from "@/components/site/making-tag";
 import { docsPages } from "../docs/pages";
 import { FavouriteComponents } from "./favourite-components";
 import { SectionContents } from "./section-contents";
@@ -45,7 +44,7 @@ export function Workspace({
                                 </span>
                             </summary>
                             <ul className={styles.tree}>
-                                {docsPages.map(({ href, title, making }) => (
+                                {docsPages.map(({ href, title }) => (
                                     <li key={href}>
                                         <Link
                                             href={href}
@@ -56,7 +55,6 @@ export function Workspace({
                                             }
                                         >
                                             {title}
-                                            {making && <MakingTag />}
                                         </Link>
                                     </li>
                                 ))}

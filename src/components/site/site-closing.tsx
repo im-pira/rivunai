@@ -22,7 +22,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
             { label: "CLI", href: "/docs/cli" },
             { label: "Manual", href: "/docs/manual" },
             { label: "AI Assistant", href: "/docs/ai-assistant" },
-            { label: "MCP", href: "/docs/mcp", making: true },
+            { label: "MCP", href: "/docs/mcp" },
         ],
     },
     {

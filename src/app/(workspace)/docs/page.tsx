@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MakingTag } from "@/components/site/making-tag";
 import { registryItemUrl, shadcnPackage } from "@/lib/site";
 import registry from "../../../../registry.json";
 import { CodeBlock } from "../components/[name]/code-block";
@@ -215,8 +214,7 @@ export default function GettingStartedPage() {
                             {docsPages.slice(1).map((page) => (
                                 <li key={page.href}>
                                     <Link href={page.href}>{page.title}</Link>:{" "}
-                                    {page.description}{" "}
-                                    {page.making && <MakingTag />}
+                                    {page.description}
                                 </li>
                             ))}
                         </ul>

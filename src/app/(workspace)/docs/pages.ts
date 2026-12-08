@@ -2,7 +2,6 @@ export const docsPages: {
     href: string;
     title: string;
     description: string;
-    making?: boolean;
 }[] = [
     {
         href: "/docs",
@@ -27,7 +26,6 @@ export const docsPages: {
     {
         href: "/docs/mcp",
         title: "MCP",
-        description: "Component discovery inside your coding client.",
-        making: true,
+        description: "Find and install components from Claude Code.",
     },
 ];
