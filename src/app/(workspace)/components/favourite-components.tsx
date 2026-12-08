@@ -4,8 +4,8 @@ import { ChevronRight, Heart, X } from "lucide-react";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import styles from "../workspace.module.css";
+import { setFavourite, useFavourites } from "@/hooks/use-favourites";
 import type { CatalogItem } from "@/lib/catalog";
-import { setFavourite, useFavourites } from "./favourites";
 
 const disclosureChanges = new EventTarget();
 let expanded = false;

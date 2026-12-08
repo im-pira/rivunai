@@ -8,7 +8,7 @@ import {
     useSpring,
 } from "motion/react";
 import { useEffect, useState } from "react";
-import { setFavourite, useFavourites } from "../favourites";
+import { setFavourite, useFavourites } from "@/hooks/use-favourites";
 import styles from "./detail.module.css";
 
 const rays = [

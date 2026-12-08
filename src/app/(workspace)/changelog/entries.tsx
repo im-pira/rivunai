@@ -7,12 +7,31 @@ type Entry = {
     title: string;
     summary: string;
     description: ReactNode;
-    command: string;
+    command?: string;
     changes: ReactNode[];
 };
 
 // Add new entries at the top.
 export const changelog: Entry[] = [
+    {
+        id: "sign-in",
+        title: "December 2026 - Sign in and saved favourites",
+        summary: "Keep your favourite components on every device.",
+        description: (
+            <>
+                Sign in with GitHub or Google from the navbar. It’s optional:
+                browsing and installing work the same without it.
+            </>
+        ),
+        changes: [
+            "Favourites are saved to your account. The ones already in your browser come with you.",
+            "Sign out or delete your account from the menu under your picture.",
+            <>
+                A <Link href="/privacy">Privacy page</Link> says what is stored
+                and why.
+            </>,
+        ],
+    },
     {
         id: "mcp-search-logo",
         title: "December 2026 - MCP, search and a new logo",

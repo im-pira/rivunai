@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         "",
         "/components",
         "/changelog",
+        "/privacy",
         ...registry.items.map(({ name }) => `/components/${name}`),
         ...docsPages.map(({ href }) => href),
     ].map((path) => ({ url: `${siteUrl}${path}` }));

@@ -29,6 +29,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
         links: [
             { label: "Changelog", href: "/changelog" },
             { label: "License", href: "/license" },
+            { label: "Privacy", href: "/privacy" },
         ],
     },
 ];
