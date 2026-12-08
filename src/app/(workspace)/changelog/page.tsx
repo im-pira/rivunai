@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CodeBlock } from "../components/[name]/code-block";
 import { DocsPage } from "../docs/docs-page";
 import { changelog } from "./entries";
 
@@ -8,26 +9,30 @@ export const metadata: Metadata = {
     alternates: { canonical: "/changelog" },
 };
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-    dateStyle: "long",
-    timeZone: "UTC",
-});
-
 export default function ChangelogPage() {
     return (
         <DocsPage
             path="/changelog"
             title="Changelog"
             intro="What’s new in Rivunai, newest first."
-            sections={changelog.map(({ date, changes }) => ({
-                id: date,
-                title: dateFormat.format(new Date(date)),
+            sections={changelog.map((entry) => ({
+                id: entry.id,
+                title: entry.title,
                 content: (
-                    <ul>
-                        {changes.map((change) => (
-                            <li key={change}>{change}</li>
-                        ))}
-                    </ul>
+                    <>
+                        <p>
+                            <strong className="font-medium text-foreground">
+                                {entry.summary}
+                            </strong>
+                        </p>
+                        <p>{entry.description}</p>
+                        <CodeBlock label="Terminal" source={entry.command} />
+                        <ul>
+                            {entry.changes.map((change, index) => (
+                                <li key={index}>{change}</li>
+                            ))}
+                        </ul>
+                    </>
                 ),
             }))}
         />
