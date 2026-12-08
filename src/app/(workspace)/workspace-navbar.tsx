@@ -1,7 +1,9 @@
 "use client";
 
+import { UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AccountControl } from "@/components/site/account/account-control";
 import { Logo } from "@/components/site/logo";
 import type { CatalogItem } from "@/lib/catalog";
 import { ComponentSearch } from "@/components/site/component-search";
@@ -44,6 +46,17 @@ export function WorkspaceNavbar({ items }: { items: CatalogItem[] }) {
             </nav>
             <div className={styles.headerActions}>
                 <ComponentSearch items={items} />
+                <AccountControl
+                    items={items}
+                    avatarSize={32}
+                    signInClassName={styles.signIn}
+                    signInLabel={
+                        <>
+                            <UserRound size={15} aria-hidden="true" />
+                            <span>Sign in</span>
+                        </>
+                    }
+                />
             </div>
         </header>
     );

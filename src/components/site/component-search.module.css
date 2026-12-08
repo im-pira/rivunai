@@ -33,6 +33,16 @@
     }
 }
 
+@media (max-width: 27rem) {
+    .trigger {
+        padding-inline: 0.5625rem;
+    }
+
+    .trigger kbd {
+        display: none;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .trigger {
         transition:

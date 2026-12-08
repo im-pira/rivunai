@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AccountControl } from "./account/account-control";
 import { Logo } from "./logo";
 import registry from "../../../registry.json";
 import { NavbarSearch } from "./navbar-search";
@@ -72,7 +73,7 @@ export function SiteNavbar() {
                         </ul>
 
                         <div
-                            className={`${styles.trailing} col-start-2 row-start-1 flex items-center gap-2 sm:col-start-3`}
+                            className={`${styles.trailing} relative col-start-2 row-start-1 flex items-center gap-2 sm:col-start-3`}
                         >
                             <NavbarSearch items={registry.items} />
                             <UnreadyAction
@@ -90,12 +91,14 @@ export function SiteNavbar() {
                                 </svg>
                                 <span className="hidden sm:inline">Star</span>
                             </UnreadyAction>
-                            <UnreadyAction
-                                wrapperClassName="hidden lg:flex"
-                                className={`${actionPillClass} inline-flex cursor-pointer whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150`}
-                            >
-                                Sign in
-                            </UnreadyAction>
+                            {/* On phones it sits under the search, beside the links. */}
+                            <div className="flex max-sm:absolute max-sm:top-[calc(100%+0.375rem)] max-sm:right-0">
+                                <AccountControl
+                                    items={registry.items}
+                                    avatarSize={36}
+                                    signInClassName={`${actionPillClass} inline-flex cursor-pointer touch-manipulation whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-safe:transition-colors motion-safe:duration-150`}
+                                />
+                            </div>
                             <span
                                 aria-hidden="true"
                                 className="hidden h-4 w-px shrink-0 bg-border lg:block"

@@ -1,0 +1,251 @@
+.waiting {
+    visibility: hidden;
+}
+
+.account {
+    position: relative;
+    display: flex;
+    flex: none;
+}
+
+.avatar {
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-raised);
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    display: grid;
+    width: min(16rem, calc(100vw - 2rem));
+    max-height: min(28rem, calc(100dvh - 7rem));
+    overflow-y: auto;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    text-align: left;
+}
+
+.person {
+    display: grid;
+    min-width: 0;
+    margin-bottom: 0.25rem;
+    padding: 0.5rem 0.625rem 0.625rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.person > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.person strong {
+    font-weight: 500;
+}
+
+.person span,
+.menu p {
+    color: var(--muted-foreground);
+}
+
+.menu button,
+.menu a {
+    display: flex;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.625rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+}
+
+.menu button:hover,
+.menu a:hover {
+    background: var(--surface-hover);
+}
+
+.menu button svg {
+    color: var(--muted-foreground);
+}
+
+.menu button[aria-expanded="true"] svg {
+    rotate: 90deg;
+}
+
+.menu ul,
+.menu > p {
+    padding-left: 0.75rem;
+}
+
+.menu > p {
+    padding-block: 0.375rem;
+    padding-inline: 1.375rem 0.625rem;
+}
+
+.menu ul a {
+    color: var(--muted-foreground);
+}
+
+.menu .danger,
+.menu .error,
+.panel .error,
+.confirm .danger {
+    color: var(--destructive);
+}
+
+.dialog {
+    position: fixed;
+    inset: 0;
+    width: min(22rem, calc(100% - 2rem));
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-align: left;
+    white-space: normal;
+    /* The landing header lets clicks pass through it; the dialog must not. */
+    pointer-events: auto;
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 52%);
+    backdrop-filter: blur(12px);
+}
+
+.panel {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem;
+}
+
+.panel h2 {
+    padding-right: 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.panel p {
+    line-height: 1.5;
+}
+
+.panel h2 + p,
+.panel .privacy {
+    color: var(--muted-foreground);
+}
+
+.panel .error {
+    color: var(--destructive);
+}
+
+.privacy {
+    font-size: 0.75rem;
+}
+
+.privacy a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--muted-foreground);
+    cursor: pointer;
+}
+
+.close:hover {
+    background: var(--surface-hover);
+    color: var(--foreground);
+}
+
+.providers {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 0.25rem;
+}
+
+.providers button,
+.confirm button {
+    display: flex;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+.providers button {
+    border: 1px solid var(--border);
+}
+
+.providers button:hover,
+.confirm button:hover {
+    background: var(--surface-hover);
+}
+
+.providers button:disabled,
+.confirm button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.providers svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.confirm {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+}
+
+.account button:focus-visible,
+.account a:focus-visible,
+.dialog button:focus-visible,
+.dialog a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
