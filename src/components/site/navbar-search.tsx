@@ -47,7 +47,14 @@ export function NavbarSearch({ items }: { items: CatalogItem[] }) {
                 return;
 
             event.preventDefault();
-            open(false);
+            if (event.repeat) return;
+
+            if (expanded) {
+                close();
+                trigger.current?.focus();
+            } else {
+                open(true);
+            }
         }
 
         window.addEventListener("keydown", openWithShortcut);
