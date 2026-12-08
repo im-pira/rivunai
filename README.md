@@ -15,14 +15,15 @@ npx shadcn@4.23.1 init -d   # only if the project has no components.json
 npx shadcn@4.23.1 add https://rivunai.vercel.app/r/delete-button.json
 ```
 
-| Method                                                       | Status        |
-| ------------------------------------------------------------ | ------------- |
-| [CLI](https://rivunai.vercel.app/docs/cli)                   | Available     |
-| [Manual](https://rivunai.vercel.app/docs/manual)             | Available     |
-| [AI Assistant](https://rivunai.vercel.app/docs/ai-assistant) | Available     |
-| MCP                                                          | In the making |
+| Method                                                       | Status    |
+| ------------------------------------------------------------ | --------- |
+| [CLI](https://rivunai.vercel.app/docs/cli)                   | Available |
+| [Manual](https://rivunai.vercel.app/docs/manual)             | Available |
+| [AI Assistant](https://rivunai.vercel.app/docs/ai-assistant) | Available |
+| [MCP](https://rivunai.vercel.app/docs/mcp)                   | Available |
 
 AI Assistant means the Copy Prompt button on each component page, tested with
+Claude Code only. MCP uses the official shadcn MCP server, also tested with
 Claude Code only. A machine-readable summary is served at
 [/llms.txt](https://rivunai.vercel.app/llms.txt).
 
@@ -36,12 +37,6 @@ pnpm dev
 ```
 
 Open [localhost:3000](http://localhost:3000) to view the app.
-
-## Brand identity
-
-Rivunai uses a temporary white logo traced from the supplied reference. The
-website favicon and reusable `Logo` component share the same SVG. Usage rights
-for the reference and traced logo are not yet verified.
 
 ## Design tokens
 
@@ -127,7 +122,11 @@ shadcn 4.23.1 and Node.js 22:
   and the components rendered.
 - **AI Assistant:** the copied prompt run in Claude Code, in a Next.js project
   with `components.json` and a Vite project without it. Both builds passed.
-- **MCP:** not set up or tested.
+- **MCP** (8 December 2026): Claude Code 2.1.168 with the official shadcn MCP
+  server (`shadcn@latest`, then 4.24.1), set up with shadcn 4.23.1 and pnpm in
+  fresh Next.js 16.5.1 projects. Listing, searching, and installing Delete
+  Button worked, and the installed button built and worked in Chrome. Other
+  clients, package managers, and Vite were not tested.
 
 NFT Card and Camera Control Panel use code-drawn artwork, and Retro Skeuomo
 uses original loops. The Profile Card sample portrait comes from the original
