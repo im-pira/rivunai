@@ -8,7 +8,7 @@ import { DocsPage } from "../docs-page";
 export const metadata: Metadata = {
     title: "AI Assistant installation",
     description:
-        "Install a Rivunai component by pasting a prompt into Claude Code.",
+        "Install a Rivunai component by pasting a prompt into your AI coding assistant.",
     alternates: { canonical: "/docs/ai-assistant" },
 };
 
@@ -19,7 +19,7 @@ export default function AssistantPage() {
         <DocsPage
             path="/docs/ai-assistant"
             title="AI Assistant"
-            intro="Every component page has a Copy Prompt button. Paste the prompt into your coding assistant and it does the installation."
+            intro="Every component page has a Copy Prompt button. The prompt is plain text you can paste into your AI coding assistant. Only Claude Code has been tested so far."
             sections={[
                 {
                     id: "steps",
@@ -27,8 +27,8 @@ export default function AssistantPage() {
                     content: (
                         <ol>
                             <li>
-                                Open your React project in Claude Code. Set it
-                                up as in{" "}
+                                Open your React project in your AI coding
+                                assistant. Set it up as in{" "}
                                 <Link href="/docs">Getting Started</Link>.
                             </li>
                             <li>
@@ -61,8 +61,9 @@ export default function AssistantPage() {
                     title: "What was tested",
                     content: (
                         <p>
-                            The prompt was run in Claude Code. Other assistants
-                            have not been tested.
+                            The prompt is plain text, so you can paste it into
+                            other assistants, but only Claude Code has been
+                            tested so far.
                         </p>
                     ),
                 },
