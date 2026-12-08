@@ -272,18 +272,6 @@
     overflow-wrap: anywhere;
 }
 
-.making {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 0.5rem;
-    padding: 1rem;
-    background: var(--background);
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
-    text-align: center;
-}
-
 .windowBody {
     display: grid;
     min-width: 0;

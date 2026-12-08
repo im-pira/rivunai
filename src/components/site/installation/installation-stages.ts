@@ -29,9 +29,10 @@ export const installationStages = [
         kind: "mcp",
         title: "MCP Integration",
         headline: "Find components in your editor.",
-        description: "Component discovery through MCP is not available yet.",
-        window: "MCP",
-        action: "",
+        description:
+            "The shadcn MCP server finds and installs components. Tested with Claude Code only.",
+        window: "Claude Code · MCP",
+        action: "Send prompt",
     },
 ] as const;
 

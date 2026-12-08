@@ -28,3 +28,13 @@ export function assistantPrompt(item: {
         `4. Run the project’s build and report the result.`,
     ].join("\n");
 }
+
+// The MCP steps below were run in Claude Code with the official shadcn server.
+export const mcpInitCommand = `pnpm dlx ${shadcnPackage} mcp init --client claude`;
+
+export const mcpRegistryConfig = `"registries": {
+    "@rivunai": "${siteUrl}/r/{name}.json"
+}`;
+
+export const mcpInstallPrompt =
+    "Add the delete-button component from the rivunai registry to my project, render it on the home page, then run the build and fix any errors.";

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { MakingTag } from "../making-tag";
 import { InstallationDemo } from "./installation-demo";
 import {
     installationStages,
@@ -177,12 +176,7 @@ export function InstallationSection({
                                         data-active={active === index}
                                         aria-hidden={active !== index}
                                     >
-                                        <h3>
-                                            {stage.headline}{" "}
-                                            {stage.kind === "mcp" && (
-                                                <MakingTag />
-                                            )}
-                                        </h3>
+                                        <h3>{stage.headline}</h3>
                                         <p>{stage.description}</p>
                                     </div>
                                 ))}
