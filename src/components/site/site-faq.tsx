@@ -20,7 +20,7 @@ const questions = [
         id: "ai-agents",
         tone: "#b77bff",
         question: "Can my coding agent install components for me?",
-        answer: "Yes. Copy Prompt on a component page was tested with Claude Code. The shadcn MCP server can also list, search, and install components, tested with Claude Code only. Other assistants haven’t been tested.",
+        answer: "Yes. Copy Prompt on a component page gives you plain text you can paste into other assistants, but only Claude Code has been tested so far. The shadcn MCP server can also list, search, and install components, tested with Claude Code only.",
     },
     {
         id: "license",
