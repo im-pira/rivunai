@@ -8,22 +8,11 @@ import {
     useRef,
     useState,
     type KeyboardEvent as ReactKeyboardEvent,
-    type ReactNode,
 } from "react";
 import { searchComponents, type CatalogItem } from "@/lib/catalog";
 import styles from "./component-search.module.css";
 
-export function ComponentSearch({
-    items,
-    trigger,
-    alwaysAnimate = false,
-}: {
-    items: CatalogItem[];
-    /** Replaces the default look of the button that opens the popup. */
-    trigger?: { className: string; content: ReactNode };
-    /** Also animate when opened from the keyboard. */
-    alwaysAnimate?: boolean;
-}) {
+export function ComponentSearch({ items }: { items: CatalogItem[] }) {
     const id = useId();
     const dialog = useRef<HTMLDialogElement>(null);
     const input = useRef<HTMLInputElement>(null);
@@ -52,12 +41,12 @@ export function ComponentSearch({
             )
                 return;
             event.preventDefault();
-            openSearch(alwaysAnimate);
+            openSearch(false);
         }
 
         window.addEventListener("keydown", openWithShortcut);
         return () => window.removeEventListener("keydown", openWithShortcut);
-    }, [alwaysAnimate]);
+    }, []);
 
     function navigateResults(event: ReactKeyboardEvent<HTMLInputElement>) {
         if (event.nativeEvent.isComposing || !results.length) return;
@@ -81,21 +70,15 @@ export function ComponentSearch({
         <>
             <button
                 type="button"
-                className={trigger?.className ?? styles.trigger}
+                className={styles.trigger}
                 aria-label="Search components"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Meta+K Control+K"
-                onClick={(event) =>
-                    openSearch(alwaysAnimate || event.detail > 0)
-                }
+                onClick={(event) => openSearch(event.detail > 0)}
             >
-                {trigger?.content ?? (
-                    <>
-                        <Search size={15} aria-hidden="true" />
-                        <span>Search components</span>
-                        <kbd aria-hidden="true">⌘K</kbd>
-                    </>
-                )}
+                <Search size={15} aria-hidden="true" />
+                <span>Search components</span>
+                <kbd aria-hidden="true">⌘K</kbd>
             </button>
             <dialog
                 ref={dialog}
