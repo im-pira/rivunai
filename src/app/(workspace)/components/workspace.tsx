@@ -11,6 +11,14 @@ import { FavouriteComponents } from "./favourite-components";
 import { SectionContents } from "./section-contents";
 import styles from "../workspace.module.css";
 
+// Changelog sits in the sidebar only: it is not a way to install.
+const [gettingStarted, ...guides] = docsPages;
+const sidebarPages = [
+    gettingStarted,
+    { href: "/changelog", title: "Changelog" },
+    ...guides,
+];
+
 export function Workspace({
     items,
     current,
@@ -40,11 +48,11 @@ export function Workspace({
                                 <BookOpen size={15} aria-hidden="true" />
                                 <span>Documentation</span>
                                 <span className={styles.count}>
-                                    {docsPages.length}
+                                    {sidebarPages.length}
                                 </span>
                             </summary>
                             <ul className={styles.tree}>
-                                {docsPages.map(({ href, title }) => (
+                                {sidebarPages.map(({ href, title }) => (
                                     <li key={href}>
                                         <Link
                                             href={href}
