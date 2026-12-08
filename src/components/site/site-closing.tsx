@@ -2,10 +2,9 @@ import Link from "next/link";
 import { ClosingSilk } from "./closing-silk";
 import { FooterWordmark } from "./footer-wordmark";
 import { Logo } from "./logo";
-import { MakingTag } from "./making-tag";
 import styles from "./site-closing.module.css";
 
-type FooterLink = { label: string; href?: string; making?: boolean };
+type FooterLink = { label: string; href: string };
 
 const groups: { title: string; links: FooterLink[] }[] = [
     {
@@ -28,7 +27,7 @@ const groups: { title: string; links: FooterLink[] }[] = [
     {
         title: "Resources",
         links: [
-            { label: "Changelog", making: true },
+            { label: "Changelog", href: "/changelog" },
             { label: "License", href: "/license" },
         ],
     },
@@ -74,14 +73,9 @@ export function SiteClosing() {
                         <div key={title}>
                             <h3>{title}</h3>
                             <ul>
-                                {links.map(({ label, href, making }) => (
+                                {links.map(({ label, href }) => (
                                     <li key={label}>
-                                        {href ? (
-                                            <a href={href}>{label}</a>
-                                        ) : (
-                                            <span>{label}</span>
-                                        )}
-                                        {making && <MakingTag />}
+                                        <a href={href}>{label}</a>
                                     </li>
                                 ))}
                             </ul>

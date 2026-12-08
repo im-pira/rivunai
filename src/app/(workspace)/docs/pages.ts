@@ -21,7 +21,7 @@ export const docsPages: {
     {
         href: "/docs/ai-assistant",
         title: "AI Assistant",
-        description: "Hand a ready-made prompt to Claude Code.",
+        description: "Paste a ready-made prompt into your coding assistant.",
     },
     {
         href: "/docs/mcp",
