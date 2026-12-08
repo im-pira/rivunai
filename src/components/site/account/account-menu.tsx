@@ -12,15 +12,15 @@ import styles from "./account.module.css";
 
 type User = { name: string; email: string; image?: string | null };
 
-function Avatar({ user, size }: { user: User; size: number }) {
+function Avatar({ user }: { user: User }) {
     const [failed, setFailed] = useState(false);
 
     return user.image && !failed ? (
         <Image
             alt=""
             src={user.image}
-            width={size}
-            height={size}
+            width={30}
+            height={30}
             unoptimized
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
@@ -35,12 +35,10 @@ function Avatar({ user, size }: { user: User; size: number }) {
 export function AccountMenu({
     user,
     items,
-    avatarSize,
     onSignInAgain,
 }: {
     user: User;
     items: CatalogItem[];
-    avatarSize: number;
     onSignInAgain: () => void;
 }) {
     const panelId = useId();
@@ -86,8 +84,7 @@ export function AccountMenu({
             <button
                 ref={trigger}
                 type="button"
-                className={styles.avatar}
-                style={{ width: avatarSize, height: avatarSize }}
+                className={`${styles.picture} ${styles.avatar}`}
                 aria-label="Your account"
                 aria-expanded={open}
                 aria-controls={panelId}
@@ -97,13 +94,18 @@ export function AccountMenu({
                     setOpen(!open);
                 }}
             >
-                <Avatar key={user.image} user={user} size={avatarSize} />
+                <Avatar key={user.image} user={user} />
             </button>
             {open && (
                 <div id={panelId} className={styles.menu}>
                     <div className={styles.person}>
-                        <strong>{user.name}</strong>
-                        <span>{user.email}</span>
+                        <span className={styles.picture}>
+                            <Avatar key={user.image} user={user} />
+                        </span>
+                        <div>
+                            <strong>{user.name}</strong>
+                            <span>{user.email}</span>
+                        </div>
                     </div>
                     <button
                         type="button"

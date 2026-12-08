@@ -8,19 +8,29 @@
     flex: none;
 }
 
-.avatar {
+.picture {
     display: grid;
+    width: 30px;
+    height: 30px;
+    flex: none;
     overflow: hidden;
     place-items: center;
     border: 1px solid var(--border);
-    border-radius: 50%;
+    border-radius: 8px;
     background: var(--surface-raised);
     color: var(--foreground);
     font-size: 0.8125rem;
+}
+
+.avatar {
     cursor: pointer;
 }
 
-.avatar img {
+.avatar:hover {
+    border-color: color-mix(in srgb, var(--foreground) 24%, var(--border));
+}
+
+.picture img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -46,14 +56,21 @@
 }
 
 .person {
-    display: grid;
+    display: flex;
     min-width: 0;
+    align-items: center;
+    gap: 0.625rem;
     margin-bottom: 0.25rem;
     padding: 0.5rem 0.625rem 0.625rem;
     border-bottom: 1px solid var(--border);
 }
 
-.person > * {
+.person > div {
+    display: grid;
+    min-width: 0;
+}
+
+.person > div > * {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -63,7 +80,7 @@
     font-weight: 500;
 }
 
-.person span,
+.person > div > span,
 .menu p {
     color: var(--muted-foreground);
 }
@@ -248,4 +265,16 @@
 .dialog a:focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+}
+
+/* The picture shows keyboard focus on its own border instead of a ring. */
+.account .avatar:focus-visible {
+    border-color: var(--focus-ring);
+    outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .avatar {
+        transition: border-color 150ms ease;
+    }
 }

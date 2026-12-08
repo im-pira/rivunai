@@ -26,12 +26,10 @@ function errorMessage(code: string | null) {
 export function AccountControl({
     items,
     signInClassName,
-    avatarSize,
     signInLabel = "Sign in",
 }: {
     items: CatalogItem[];
     signInClassName: string;
-    avatarSize: number;
     signInLabel?: ReactNode;
 }) {
     const { data: session, isPending } = authClient.useSession();
@@ -65,7 +63,6 @@ export function AccountControl({
                 <AccountMenu
                     user={session.user}
                     items={items}
-                    avatarSize={avatarSize}
                     onSignInAgain={() => dialog.current?.open()}
                 />
             ) : (

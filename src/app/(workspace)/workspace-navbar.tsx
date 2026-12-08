@@ -48,7 +48,6 @@ export function WorkspaceNavbar({ items }: { items: CatalogItem[] }) {
                 <ComponentSearch items={items} />
                 <AccountControl
                     items={items}
-                    avatarSize={32}
                     signInClassName={styles.signIn}
                     signInLabel={
                         <>
