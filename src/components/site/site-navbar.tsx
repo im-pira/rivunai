@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "./logo";
 import registry from "../../../registry.json";
-import { ComponentSearch } from "./component-search";
+import { HeroSearch } from "./hero-search";
 import styles from "./site-navbar.module.css";
 
 export function SiteNavbar() {
@@ -69,7 +69,7 @@ export function SiteNavbar() {
                         <div
                             className={`${styles.trailing} col-start-2 row-start-1 flex items-center gap-2 sm:col-start-3`}
                         >
-                            <ComponentSearch items={registry.items} compact />
+                            <HeroSearch items={registry.items} />
                         </div>
                     </nav>
                 </div>

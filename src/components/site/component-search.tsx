@@ -12,14 +12,7 @@ import {
 import { searchComponents, type CatalogItem } from "@/lib/catalog";
 import styles from "./component-search.module.css";
 
-export function ComponentSearch({
-    items,
-    compact = false,
-}: {
-    items: CatalogItem[];
-    /** The shorter trigger used in the landing page navbar. */
-    compact?: boolean;
-}) {
+export function ComponentSearch({ items }: { items: CatalogItem[] }) {
     const id = useId();
     const dialog = useRef<HTMLDialogElement>(null);
     const input = useRef<HTMLInputElement>(null);
@@ -77,18 +70,14 @@ export function ComponentSearch({
         <>
             <button
                 type="button"
-                className={
-                    compact
-                        ? `${styles.trigger} ${styles.compact}`
-                        : styles.trigger
-                }
+                className={styles.trigger}
                 aria-label="Search components"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Meta+K Control+K"
                 onClick={(event) => openSearch(event.detail > 0)}
             >
                 <Search size={15} aria-hidden="true" />
-                <span>{compact ? "Search" : "Search components"}</span>
+                <span>Search components</span>
                 <kbd aria-hidden="true">⌘K</kbd>
             </button>
             <dialog
