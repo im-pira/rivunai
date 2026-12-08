@@ -10,9 +10,10 @@ import SwitchButton from "@/registry/switch-button/switch-button";
 import styles from "./developer-principles.module.css";
 
 const finishes = [
-    { name: "Silver", color: "#d8d9dd" },
-    { name: "Amber", color: "#ffc461" },
-    { name: "Violet", color: "#b991ff" },
+    // Silver is the original finish, so it adds no tint.
+    { name: "Silver", color: "#d8d9dd", tint: "transparent" },
+    { name: "Amber", color: "#ffc461", tint: "#ffc461" },
+    { name: "Violet", color: "#b991ff", tint: "#b991ff" },
 ] as const;
 
 const frameworks = [
@@ -151,7 +152,7 @@ export function DeveloperBento({
                         className={styles.switchPreview}
                         style={
                             {
-                                "--finish": finishes[finish].color,
+                                "--finish": finishes[finish].tint,
                             } as CSSProperties
                         }
                     >
