@@ -8,7 +8,9 @@ import {
     groupComponents,
     type CatalogItem,
 } from "@/lib/catalog";
+import { FavouriteButton } from "./[name]/favourite-button";
 import { ComponentExample } from "./component-example";
+import { FitPreview } from "./fit-preview";
 import { Workspace } from "./workspace";
 import styles from "../workspace.module.css";
 
@@ -27,7 +29,7 @@ export function Gallery({ items }: { items: CatalogItem[] }) {
         <Workspace gallery items={items} sections={[]}>
             <div className={styles.galleryHeading}>
                 <h1>Components</h1>
-                <span className={styles.galleryCount}>{items.length}</span>
+                <span className={styles.plainCount}>{items.length}</span>
             </div>
             <p className={styles.galleryIntro}>
                 Browse the collection and try each component live.
@@ -65,27 +67,35 @@ export function Gallery({ items }: { items: CatalogItem[] }) {
                 >
                     <h2>
                         {categoryTitle(category)}{" "}
-                        <span className={styles.count}>{entries.length}</span>
+                        <span className={styles.plainCount}>
+                            {entries.length}
+                        </span>
                     </h2>
                     <div className={styles.gallery}>
                         {entries.map((item) => (
                             <article key={item.name} className={styles.card}>
-                                <div className={styles.canvas}>
+                                <FitPreview>
                                     <ComponentExample name={item.name} />
-                                </div>
-                                <Link
-                                    href={`/components/${item.name}`}
-                                    className={styles.cardLink}
-                                >
-                                    <div>
-                                        <h3>{item.title}</h3>
-                                        <p>{item.description}</p>
-                                    </div>
-                                    <ArrowUpRight
-                                        size={16}
-                                        aria-hidden="true"
+                                </FitPreview>
+                                <div className={styles.cardFooter}>
+                                    <Link
+                                        href={`/components/${item.name}`}
+                                        className={styles.cardLink}
+                                    >
+                                        <div>
+                                            <h3>{item.title}</h3>
+                                            <p>{item.description}</p>
+                                        </div>
+                                        <ArrowUpRight
+                                            size={16}
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                    <FavouriteButton
+                                        name={item.name}
+                                        label={`Favourite ${item.title}`}
                                     />
-                                </Link>
+                                </div>
                             </article>
                         ))}
                     </div>

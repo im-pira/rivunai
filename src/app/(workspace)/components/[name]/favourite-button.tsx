@@ -21,7 +21,13 @@ const rays = [
 ];
 const burstTransition = { duration: 0.28, ease: [0.23, 1, 0.32, 1] as const };
 
-export function FavouriteButton({ name }: { name: string }) {
+export function FavouriteButton({
+    name,
+    label = "Favourite component",
+}: {
+    name: string;
+    label?: string;
+}) {
     const favourite = useFavourites().includes(name);
     const reduceMotion = useReducedMotion();
     const [burst, setBurst] = useState(0);
@@ -46,7 +52,7 @@ export function FavouriteButton({ name }: { name: string }) {
         <button
             type="button"
             className={`${styles.iconButton} ${styles.favouriteButton}`}
-            aria-label="Favourite component"
+            aria-label={label}
             aria-pressed={favourite}
             title={favourite ? "Remove from favourites" : "Add to favourites"}
             onClick={toggle}

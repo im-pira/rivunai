@@ -357,7 +357,11 @@
     letter-spacing: -0.04em;
 }
 
-.galleryCount {
+.section h2:has(> .plainCount) {
+    align-items: baseline;
+}
+
+.plainCount {
     color: var(--muted-foreground);
     font:
         400 0.8125rem var(--font-geist-mono),
@@ -438,6 +442,8 @@
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--border);
@@ -445,23 +451,59 @@
     background: var(--surface);
 }
 
+/* One dark frame and one height for every preview. The stage is laid out at a
+   fixed width, then scaled down to fit. */
 .canvas {
-    display: grid;
-    min-height: 10.75rem;
+    position: relative;
+    flex: none;
+    height: 11rem;
+    overflow: hidden;
     isolation: isolate;
+    background: #0a0a0a;
+}
+
+.stage {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    width: 20rem;
+    min-height: 10.75rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+    transform: translate(-50%, -50%) scale(var(--fit-scale, 1));
+}
+
+.canvas:not([data-ready]) .stage {
+    visibility: hidden;
+}
+
+.cardFooter {
+    display: flex;
+    flex: 1;
+    align-items: start;
+    border-top: 1px solid var(--workspace-line);
+}
+
+.cardFooter:hover {
+    background: var(--surface-raised);
+}
+
+.cardFooter > button {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin: 0.5rem 0.5rem 0 0;
 }
 
 .cardLink {
     display: flex;
+    flex: 1;
+    min-width: 0;
     align-items: start;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.75rem 0.875rem;
-    border-top: 1px solid var(--workspace-line);
-}
-
-.cardLink:hover {
-    background: var(--surface-raised);
+    padding: 0.75rem 0.5rem 0.75rem 0.875rem;
 }
 
 .cardLink:focus-visible {
@@ -631,7 +673,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .cardLink,
+    .cardFooter,
     .headerNav a,
     .sideLink,
     .tree a {
