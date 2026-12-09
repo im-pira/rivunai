@@ -336,38 +336,84 @@
 }
 
 .heading p,
-.section > p,
-.empty {
+.section > p {
     margin-block-start: 0.625rem;
     color: var(--muted-foreground);
     font-size: 0.875rem;
     line-height: 1.6;
 }
 
-.search {
+/* All Components: a compact header, filter chips, and the full width. */
+.galleryHeading {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.625rem;
-    max-width: 28rem;
-    margin-block-start: 1.5rem;
+}
+
+.galleryHeading h1 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 550;
+    letter-spacing: -0.04em;
+}
+
+.galleryCount {
+    color: var(--muted-foreground);
+    font:
+        400 0.8125rem var(--font-geist-mono),
+        monospace;
+}
+
+.galleryIntro {
+    margin-block-start: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+}
+
+.filters button {
+    min-height: 2rem;
     padding-inline: 0.75rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--surface);
+    border-radius: 999px;
     color: var(--muted-foreground);
-}
-
-.search:focus-within {
-    border-color: var(--focus-ring);
-}
-
-.search input {
-    flex: 1;
-    min-width: 0;
-    min-height: 2.5rem;
-    outline: none;
-    color: var(--foreground);
     font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.filters button[aria-pressed="true"] {
+    border-color: var(--foreground);
+    background: var(--surface-raised);
+    color: var(--foreground);
+}
+
+.filters button:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.columns[data-wide] {
+    grid-template-columns: 14rem minmax(0, 1fr);
+}
+
+.columns[data-wide] .main {
+    padding-block-start: 1.25rem;
+}
+
+.columns[data-wide] .section {
+    margin-block-start: 1.25rem;
 }
 
 .section {
@@ -493,6 +539,15 @@
 }
 
 @media (max-width: 65rem) {
+    .columns[data-wide] {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .columns[data-wide] .main {
+        grid-row: 1;
+    }
+
     .columns {
         grid-template-columns: 12rem minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1fr);
@@ -535,6 +590,15 @@
 }
 
 @media (max-width: 42rem) {
+    .columns[data-wide] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .columns[data-wide] .main {
+        grid-row: 2;
+    }
+
     .columns {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto minmax(0, 1fr);

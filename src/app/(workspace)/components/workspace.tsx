@@ -38,7 +38,7 @@ export function Workspace({
     children: ReactNode;
 }) {
     return (
-        <div className={styles.columns}>
+        <div className={styles.columns} data-wide={gallery || undefined}>
             <aside className={styles.sidebar}>
                 <nav aria-label="Component library">
                     {docs && (

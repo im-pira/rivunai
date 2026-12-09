@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import {
     categoryTitle,
     groupComponents,
-    searchComponents,
     type CatalogItem,
 } from "@/lib/catalog";
 import { ComponentExample } from "./component-example";
@@ -14,40 +13,50 @@ import { Workspace } from "./workspace";
 import styles from "../workspace.module.css";
 
 export function Gallery({ items }: { items: CatalogItem[] }) {
-    const [query, setQuery] = useState("");
-    const matches = searchComponents(items, query);
-    const groups = groupComponents(matches);
+    const [filter, setFilter] = useState<string | null>(null);
+    const allGroups = groupComponents(items);
+    const groups = allGroups.filter(
+        ([category]) => !filter || category === filter,
+    );
+    const shown = groups.reduce(
+        (total, [, entries]) => total + entries.length,
+        0,
+    );
 
     return (
-        <Workspace
-            gallery
-            items={items}
-            sections={groups.map(([category]) => ({
-                id: `category-${category}`,
-                title: categoryTitle(category),
-            }))}
-        >
-            <div className={styles.heading}>
-                <h1>All Components</h1>
-                <p>Browse the collection and try each component live.</p>
+        <Workspace gallery items={items} sections={[]}>
+            <div className={styles.galleryHeading}>
+                <h1>Components</h1>
+                <span className={styles.galleryCount}>{items.length}</span>
             </div>
-            <label className={styles.search}>
-                <Search size={16} aria-hidden="true" />
-                <input
-                    type="search"
-                    aria-label="Search components"
-                    placeholder="Search components"
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                />
-            </label>
-            <p className="sr-only" role="status">
-                {matches.length}{" "}
-                {matches.length === 1 ? "component" : "components"}
+            <p className={styles.galleryIntro}>
+                Browse the collection and try each component live.
             </p>
-            {groups.length === 0 && (
-                <p className={styles.empty}>No components found.</p>
-            )}
+            <div
+                role="group"
+                aria-label="Filter components"
+                className={styles.filters}
+            >
+                {[
+                    [null, "All"],
+                    ...allGroups.map(([category]) => [
+                        category,
+                        categoryTitle(category),
+                    ]),
+                ].map(([category, label]) => (
+                    <button
+                        key={category ?? "all"}
+                        type="button"
+                        aria-pressed={filter === category}
+                        onClick={() => setFilter(category)}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </div>
+            <p className="sr-only" role="status">
+                {shown} {shown === 1 ? "component" : "components"}
+            </p>
             {groups.map(([category, entries]) => (
                 <section
                     key={category}
