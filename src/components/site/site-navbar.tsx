@@ -76,10 +76,12 @@ export function SiteNavbar() {
                             className={`${styles.trailing} relative col-start-2 row-start-1 flex items-center gap-2 sm:col-start-3`}
                         >
                             <NavbarSearch items={registry.items} />
-                            <UnreadyAction
-                                wrapperClassName="flex"
-                                aria-label="Star Rivunai on GitHub"
-                                className={`${actionPillClass} flex min-w-9 cursor-pointer touch-manipulation gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-active`}
+                            <a
+                                href="https://github.com/im-pira/rivunai"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Star Rivunai on GitHub (opens in a new tab)"
+                                className={`${actionPillClass} ${styles.starLink} flex min-w-9 touch-manipulation gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring active:bg-surface-active`}
                             >
                                 <svg
                                     aria-hidden="true"
@@ -90,7 +92,7 @@ export function SiteNavbar() {
                                     <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
                                 </svg>
                                 <span className="hidden sm:inline">Star</span>
-                            </UnreadyAction>
+                            </a>
                             {/* On phones it sits under the search, beside the links. */}
                             <div className="flex items-center max-sm:absolute max-sm:top-[calc(100%+0.375rem)] max-sm:right-0 max-sm:h-9">
                                 <AccountControl
