@@ -1,8 +1,8 @@
 import {
-    ChevronRight,
-    Clipboard,
+    ArrowRight,
+    Files,
+    MessageSquareCode,
     Plug,
-    Sparkles,
     Terminal,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -50,8 +50,8 @@ const finishCommands = `{run} ${shadcnPackage} init -d\n${addCommand}\n{dev}`;
 
 const installMethodIcons = new Map([
     ["/docs/cli", Terminal],
-    ["/docs/manual", Clipboard],
-    ["/docs/ai-assistant", Sparkles],
+    ["/docs/manual", Files],
+    ["/docs/ai-assistant", MessageSquareCode],
     ["/docs/mcp", Plug],
 ]);
 
@@ -235,7 +235,8 @@ export default function GettingStartedPage() {
                                         >
                                             {Icon && (
                                                 <Icon
-                                                    size={18}
+                                                    size={15}
+                                                    strokeWidth={1.65}
                                                     aria-hidden="true"
                                                 />
                                             )}
@@ -253,8 +254,12 @@ export default function GettingStartedPage() {
                                                 </span>
                                                 <span>{page.description}</span>
                                             </span>
-                                            <ChevronRight
-                                                size={16}
+                                            <ArrowRight
+                                                className={
+                                                    styles.installMethodArrow
+                                                }
+                                                size={14}
+                                                strokeWidth={1.65}
                                                 aria-hidden="true"
                                             />
                                         </Link>
