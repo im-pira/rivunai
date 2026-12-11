@@ -12,13 +12,18 @@ import {
 import { searchComponents, type CatalogItem } from "@/lib/catalog";
 import styles from "./component-search.module.css";
 
+const SUGGESTION_COUNT = 4;
+
 export function ComponentSearch({ items }: { items: CatalogItem[] }) {
     const id = useId();
     const dialog = useRef<HTMLDialogElement>(null);
     const input = useRef<HTMLInputElement>(null);
     const [query, setQuery] = useState("");
     const [selected, setSelected] = useState(0);
-    const results = searchComponents(items, query);
+    const suggesting = !query.trim();
+    const results = suggesting
+        ? items.slice(0, SUGGESTION_COUNT)
+        : searchComponents(items, query);
     const current = results[selected];
     const listId = `${id}-results`;
 
@@ -121,41 +126,56 @@ export function ComponentSearch({ items }: { items: CatalogItem[] }) {
                             <kbd>Esc</kbd>
                         </button>
                     </div>
-                    <ul
-                        id={listId}
-                        role="listbox"
-                        aria-label="Matching components"
-                        className={styles.searchResults}
+                    <div
+                        className={styles.resultsPanel}
                         hidden={!results.length}
                     >
-                        {results.map((item, index) => (
-                            <li key={item.name} role="presentation">
-                                <Link
-                                    id={`${id}-${item.name}`}
-                                    href={`/components/${item.name}`}
-                                    role="option"
-                                    tabIndex={-1}
-                                    aria-selected={index === selected}
-                                    onPointerMove={(event) => {
-                                        if (event.pointerType === "mouse")
-                                            setSelected(index);
-                                    }}
-                                    onNavigate={() => dialog.current?.close()}
-                                >
-                                    <span>
-                                        {item.title}
-                                        <small>{item.description}</small>
-                                    </span>
-                                    {index === selected && (
-                                        <CornerDownLeft
-                                            size={14}
-                                            aria-hidden="true"
-                                        />
-                                    )}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                        {suggesting && (
+                            <p className={styles.suggestionsLabel}>
+                                Suggestions
+                            </p>
+                        )}
+                        <ul
+                            id={listId}
+                            role="listbox"
+                            aria-label={
+                                suggesting
+                                    ? "Suggested components"
+                                    : "Matching components"
+                            }
+                            className={styles.searchResults}
+                        >
+                            {results.map((item, index) => (
+                                <li key={item.name} role="presentation">
+                                    <Link
+                                        id={`${id}-${item.name}`}
+                                        href={`/components/${item.name}`}
+                                        role="option"
+                                        tabIndex={-1}
+                                        aria-selected={index === selected}
+                                        onPointerMove={(event) => {
+                                            if (event.pointerType === "mouse")
+                                                setSelected(index);
+                                        }}
+                                        onNavigate={() =>
+                                            dialog.current?.close()
+                                        }
+                                    >
+                                        <span>
+                                            {item.title}
+                                            <small>{item.description}</small>
+                                        </span>
+                                        {index === selected && (
+                                            <CornerDownLeft
+                                                size={14}
+                                                aria-hidden="true"
+                                            />
+                                        )}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                     {!results.length && (
                         <p className={styles.noResults} role="status">
                             No components found.

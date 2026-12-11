@@ -44,24 +44,44 @@ export const packageManagers = [
 
 type PackageManager = (typeof packageManagers)[number];
 
-// One choice shared by every command on the page.
+// One choice shared by every command, on every page and in every tab.
+const storageKey = "rivunai:package-manager";
 const changes = new EventTarget();
-let selected: PackageManager = packageManagers[1];
+
+function readChoice(): PackageManager {
+    try {
+        const id = localStorage.getItem(storageKey);
+        return (
+            packageManagers.find((manager) => manager.id === id) ??
+            packageManagers[1]
+        );
+    } catch {
+        return packageManagers[1];
+    }
+}
 
 function subscribe(notify: () => void) {
     changes.addEventListener("change", notify);
-    return () => changes.removeEventListener("change", notify);
+    window.addEventListener("storage", notify);
+    return () => {
+        changes.removeEventListener("change", notify);
+        window.removeEventListener("storage", notify);
+    };
 }
 
 function select(manager: PackageManager) {
-    selected = manager;
+    try {
+        localStorage.setItem(storageKey, manager.id);
+    } catch {
+        // Storage can be blocked; the choice still applies until reload.
+    }
     changes.dispatchEvent(new Event("change"));
 }
 
 export function usePackageManager() {
     const manager = useSyncExternalStore(
         subscribe,
-        () => selected,
+        readChoice,
         () => packageManagers[1],
     );
     return [manager, select] as const;
@@ -77,6 +97,8 @@ export function PackageManagerSelect({
     const id = useId();
     const labelId = `${id}-label`;
     const valueId = `${id}-value`;
+    // Each dropdown needs its own anchor, or every list opens at the last button.
+    const anchor = `--package-manager-${id.replace(/\W/g, "")}`;
     const trigger = useRef<HTMLButtonElement>(null);
     const list = useRef<HTMLDivElement>(null);
     const [open, setOpen] = useState(false);
@@ -87,12 +109,11 @@ export function PackageManagerSelect({
             [index]?.focus();
     }
 
-    function openList(index: number, animate: boolean) {
+    function openList(index: number) {
         const popup = list.current;
         const bounds = trigger.current?.getBoundingClientRect();
         if (!popup || !bounds) return;
 
-        popup.toggleAttribute("data-animate", animate);
         popup.style.setProperty("--manager-left", `${bounds.left}px`);
         popup.style.setProperty("--manager-bottom", `${bounds.bottom}px`);
         popup.showPopover();
@@ -168,21 +189,18 @@ export function PackageManagerSelect({
                 aria-expanded={open}
                 aria-controls={id}
                 aria-labelledby={`${labelId} ${valueId}`}
-                onClick={(event) => {
+                style={{ anchorName: anchor }}
+                onClick={() => {
                     if (list.current?.matches(":popover-open"))
                         list.current.hidePopover();
-                    else
-                        openList(
-                            packageManagers.indexOf(value),
-                            event.detail > 0,
-                        );
+                    else openList(packageManagers.indexOf(value));
                 }}
                 onKeyDown={(event) => {
                     if (event.key !== "ArrowDown" && event.key !== "ArrowUp")
                         return;
                     event.preventDefault();
                     if (!list.current?.matches(":popover-open"))
-                        openList(packageManagers.indexOf(value), false);
+                        openList(packageManagers.indexOf(value));
                 }}
             >
                 <Image
@@ -202,6 +220,7 @@ export function PackageManagerSelect({
                 aria-labelledby={labelId}
                 popover="auto"
                 className={styles.options}
+                style={{ positionAnchor: anchor }}
                 onToggle={(event) =>
                     setOpen(event.currentTarget.matches(":popover-open"))
                 }

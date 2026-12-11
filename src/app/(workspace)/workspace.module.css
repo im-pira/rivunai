@@ -336,38 +336,88 @@
 }
 
 .heading p,
-.section > p,
-.empty {
+.section > p {
     margin-block-start: 0.625rem;
     color: var(--muted-foreground);
     font-size: 0.875rem;
     line-height: 1.6;
 }
 
-.search {
+/* All Components: a compact header, filter chips, and the full width. */
+.galleryHeading {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.625rem;
-    max-width: 28rem;
-    margin-block-start: 1.5rem;
+}
+
+.galleryHeading h1 {
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 550;
+    letter-spacing: -0.04em;
+}
+
+.section h2:has(> .plainCount) {
+    align-items: baseline;
+}
+
+.plainCount {
+    color: var(--muted-foreground);
+    font:
+        400 0.8125rem var(--font-geist-mono),
+        monospace;
+}
+
+.galleryIntro {
+    margin-block-start: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 1rem;
+}
+
+.filters button {
+    min-height: 2rem;
     padding-inline: 0.75rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--surface);
+    border-radius: 999px;
     color: var(--muted-foreground);
-}
-
-.search:focus-within {
-    border-color: var(--focus-ring);
-}
-
-.search input {
-    flex: 1;
-    min-width: 0;
-    min-height: 2.5rem;
-    outline: none;
-    color: var(--foreground);
     font-size: 0.8125rem;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background: var(--surface);
+    color: var(--foreground);
+}
+
+.filters button[aria-pressed="true"] {
+    border-color: var(--foreground);
+    background: var(--surface-raised);
+    color: var(--foreground);
+}
+
+.filters button:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+.columns[data-wide] {
+    grid-template-columns: 14rem minmax(0, 1fr);
+}
+
+.columns[data-wide] .main {
+    padding-block-start: 1.25rem;
+}
+
+.columns[data-wide] .section {
+    margin-block-start: 1.25rem;
 }
 
 .section {
@@ -392,6 +442,8 @@
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--border);
@@ -399,23 +451,59 @@
     background: var(--surface);
 }
 
+/* One dark frame and one height for every preview. The stage is laid out at a
+   fixed width, then scaled down to fit. */
 .canvas {
-    display: grid;
-    min-height: 10.75rem;
+    position: relative;
+    flex: none;
+    height: 11rem;
+    overflow: hidden;
     isolation: isolate;
+    background: #0a0a0a;
+}
+
+.stage {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    width: 20rem;
+    min-height: 10.75rem;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+    transform: translate(-50%, -50%) scale(var(--fit-scale, 1));
+}
+
+.canvas:not([data-ready]) .stage {
+    visibility: hidden;
+}
+
+.cardFooter {
+    display: flex;
+    flex: 1;
+    align-items: start;
+    border-top: 1px solid var(--workspace-line);
+}
+
+.cardFooter:hover {
+    background: var(--surface-raised);
+}
+
+.cardFooter > button {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin: 0.5rem 0.5rem 0 0;
 }
 
 .cardLink {
     display: flex;
+    flex: 1;
+    min-width: 0;
     align-items: start;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.75rem 0.875rem;
-    border-top: 1px solid var(--workspace-line);
-}
-
-.cardLink:hover {
-    background: var(--surface-raised);
+    padding: 0.75rem 0.5rem 0.75rem 0.875rem;
 }
 
 .cardLink:focus-visible {
@@ -493,6 +581,15 @@
 }
 
 @media (max-width: 65rem) {
+    .columns[data-wide] {
+        grid-template-columns: 12rem minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+    }
+
+    .columns[data-wide] .main {
+        grid-row: 1;
+    }
+
     .columns {
         grid-template-columns: 12rem minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1fr);
@@ -535,6 +632,15 @@
 }
 
 @media (max-width: 42rem) {
+    .columns[data-wide] {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .columns[data-wide] .main {
+        grid-row: 2;
+    }
+
     .columns {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto minmax(0, 1fr);
@@ -567,7 +673,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .cardLink,
+    .cardFooter,
     .headerNav a,
     .sideLink,
     .tree a {
