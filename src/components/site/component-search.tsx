@@ -14,7 +14,13 @@ import styles from "./component-search.module.css";
 
 const SUGGESTION_COUNT = 4;
 
-export function ComponentSearch({ items }: { items: CatalogItem[] }) {
+export function ComponentSearch({
+    items,
+    rectangular = false,
+}: {
+    items: CatalogItem[];
+    rectangular?: boolean;
+}) {
     const id = useId();
     const dialog = useRef<HTMLDialogElement>(null);
     const input = useRef<HTMLInputElement>(null);
@@ -76,6 +82,7 @@ export function ComponentSearch({ items }: { items: CatalogItem[] }) {
             <button
                 type="button"
                 className={styles.trigger}
+                data-rectangular={rectangular || undefined}
                 aria-label="Search components"
                 aria-haspopup="dialog"
                 aria-keyshortcuts="Meta+K Control+K"

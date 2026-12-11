@@ -45,7 +45,13 @@ export function WorkspaceNavbar({ items }: { items: CatalogItem[] }) {
                 ))}
             </nav>
             <div className={styles.headerActions}>
-                <ComponentSearch items={items} />
+                <ComponentSearch
+                    items={items}
+                    rectangular={
+                        pathname === "/components" ||
+                        pathname.startsWith("/components/")
+                    }
+                />
                 <AccountControl
                     items={items}
                     signInClassName={styles.signIn}
