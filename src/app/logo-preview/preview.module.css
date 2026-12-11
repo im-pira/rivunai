@@ -36,7 +36,7 @@
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
     gap: 1rem;
 }
 
@@ -55,7 +55,7 @@
 
 .sample {
     display: grid;
-    min-block-size: 8rem;
+    min-block-size: 6rem;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: clamp(0.5rem, 2vw, 1rem);
@@ -72,10 +72,27 @@
     color: #bcbcbc;
 }
 
+.lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.wordmark {
+    color: #080808;
+    font-size: clamp(1.125rem, 5vw, 1.625rem);
+    font-weight: 650;
+    letter-spacing: -0.065em;
+    line-height: 1;
+}
+
+.sample[data-background="dark"] .wordmark {
+    color: #fff;
+}
+
 .artwork {
     display: block;
     inline-size: 100%;
-    background-image: url("/rivunai-logo-concepts.png");
     background-repeat: no-repeat;
 }
 

@@ -9,61 +9,60 @@ export const metadata: Metadata = {
 
 type Region = readonly [x: number, y: number, width: number, height: number];
 
-// Regions on the original 1536 × 1024 concept board.
+const board = {
+    url: "/rivunai-abstract-marks.png",
+    width: 1536,
+    height: 1024,
+};
+
+const boardMarks = [
+    ["Slip", [102, 96, 194, 200]],
+    ["Cairn", [481, 90, 193, 210]],
+    ["Crescent", [854, 119, 219, 156]],
+    ["Quarry", [1237, 99, 209, 190]],
+    ["Trilobe", [85, 412, 220, 202]],
+    ["Offset", [474, 412, 205, 207]],
+    ["Window", [839, 436, 243, 160]],
+    ["Basin", [1224, 448, 238, 136]],
+    ["Shear", [85, 745, 211, 204]],
+    ["Portal", [471, 747, 208, 201]],
+    ["Sweep", [838, 753, 239, 183]],
+] as const satisfies readonly (readonly [name: string, region: Region])[];
+
 const concepts = [
+    ...boardMarks.map(([name, region]) => ({ name, region, source: board })),
     {
-        name: "Mortise 01",
-        artwork: { lockup: [45, 184, 447, 92], icon: [48, 190, 168, 81] },
+        name: "Notch",
+        region: [265, 220, 763, 824] as const,
+        source: { url: "/rivunai-notch-mark.png", width: 1254, height: 1254 },
     },
-    {
-        name: "Mortise 02",
-        artwork: { lockup: [555, 148, 427, 144], icon: [560, 151, 140, 138] },
-    },
-    {
-        name: "Mortise 03",
-        artwork: { lockup: [1048, 176, 451, 103], icon: [1051, 179, 166, 97] },
-    },
-    {
-        name: "Counter 01",
-        artwork: { lockup: [48, 642, 442, 149], icon: [51, 646, 152, 141] },
-    },
-    {
-        name: "Counter 02",
-        artwork: { lockup: [548, 642, 447, 150], icon: [551, 646, 157, 142] },
-    },
-    {
-        name: "Counter 03",
-        artwork: { lockup: [1055, 639, 443, 153], icon: [1058, 643, 154, 146] },
-    },
-] as const satisfies readonly {
-    name: string;
-    artwork: { lockup: Region; icon: Region };
-}[];
+];
 
 function Artwork({
-    region,
+    concept,
     label,
     size,
 }: {
-    region: Region;
-    label?: string;
-    size?: number;
+    concept: (typeof concepts)[number];
+    label: string;
+    size: number;
 }) {
-    const [x, y, width, height] = region;
+    const {
+        region: [x, y, width, height],
+        source,
+    } = concept;
 
     return (
         <span
-            role={label ? "img" : undefined}
+            role="img"
             aria-label={label}
-            aria-hidden={label ? undefined : true}
             className={styles.artwork}
             style={{
                 aspectRatio: `${width} / ${height}`,
-                backgroundSize: `${(1536 / width) * 100}% ${(1024 / height) * 100}%`,
-                backgroundPosition: `${(x / (1536 - width)) * 100}% ${(y / (1024 - height)) * 100}%`,
-                inlineSize: size
-                    ? (width / Math.max(width, height)) * size
-                    : undefined,
+                backgroundImage: `url(${source.url})`,
+                backgroundSize: `${(source.width / width) * 100}% ${(source.height / height) * 100}%`,
+                backgroundPosition: `${(x / (source.width - width)) * 100}% ${(y / (source.height - height)) * 100}%`,
+                inlineSize: (width / Math.max(width, height)) * size,
             }}
         />
     );
@@ -78,8 +77,8 @@ export default function LogoPreviewPage() {
                 </Link>
                 <h1>Logo concepts</h1>
                 <p>
-                    Six monochrome studies with wordmarks and 16 px and 32 px
-                    favicon previews.
+                    Twelve abstract marks with light and dark treatments and 16
+                    px and 32 px favicon previews.
                 </p>
             </header>
 
@@ -88,18 +87,22 @@ export default function LogoPreviewPage() {
                     <section className={styles.concept} key={concept.name}>
                         <h2>{concept.name}</h2>
                         {(["light", "dark"] as const).map((theme) => {
-                            const { lockup, icon } = concept.artwork;
-
                             return (
                                 <div
                                     className={styles.sample}
                                     data-background={theme}
                                     key={theme}
                                 >
-                                    <Artwork
-                                        region={lockup}
-                                        label={`${concept.name} and rivunai wordmark on ${theme}`}
-                                    />
+                                    <div className={styles.lockup}>
+                                        <Artwork
+                                            concept={concept}
+                                            label={`${concept.name} mark on ${theme}`}
+                                            size={44}
+                                        />
+                                        <span className={styles.wordmark}>
+                                            rivunai
+                                        </span>
+                                    </div>
                                     <div
                                         className={styles.favicons}
                                         aria-label={`${theme} favicon previews`}
@@ -119,7 +122,7 @@ export default function LogoPreviewPage() {
                                                     }}
                                                 >
                                                     <Artwork
-                                                        region={icon}
+                                                        concept={concept}
                                                         label={`${concept.name} favicon at ${size} pixels`}
                                                         size={size - 2}
                                                     />
