@@ -328,6 +328,12 @@
     scrollbar-width: none;
 }
 
+.main[data-docs] {
+    /* Keep absolutely positioned content inside the docs scroll pane. */
+    position: relative;
+    padding-block-end: clamp(1rem, 3dvh, 1.5rem);
+}
+
 .heading h1 {
     font-size: clamp(2rem, 4.5vw, 3.125rem);
     line-height: 1.04;

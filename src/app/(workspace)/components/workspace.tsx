@@ -112,6 +112,7 @@ export function Workspace({
             <main
                 className={styles.main}
                 data-component-detail={trackSections || undefined}
+                data-docs={Boolean(docs) || undefined}
             >
                 {children}
             </main>
