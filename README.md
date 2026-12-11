@@ -75,8 +75,11 @@ secret as `GITHUB_STAR_CLIENT_ID` and `GITHUB_STAR_CLIENT_SECRET` in
 These are separate from the credentials used to sign in to Rivunai.
 
 Visitors sign in to Rivunai and authorize the GitHub App before toggling a star.
-The connection uses an expiring user access token. When it expires, visitors can
-reconnect from the star control.
+Rivunai refreshes expiring GitHub user tokens while the connection is valid.
+Connections created before refresh support need to be renewed once after expiry.
+If GitHub denies a write, check the app registration and the user’s authorization
+for the selected account. The server logs GitHub’s request ID, HTTP status, and
+required permissions for denied requests.
 
 ## Design tokens
 

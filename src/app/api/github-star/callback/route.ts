@@ -2,11 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import {
     getSessionId,
     githubStarConfig,
-    grantCookie,
     readAuthorization,
-    sealAuthorization,
     stateCookie,
 } from "../authorization";
+import { exchangeToken, saveGrant } from "../github-token";
 
 export async function GET(request: NextRequest) {
     const config = githubStarConfig();
@@ -50,47 +49,14 @@ export async function GET(request: NextRequest) {
     if (!code) return finish("error");
 
     try {
-        const response = await fetch(
-            "https://github.com/login/oauth/access_token",
-            {
-                method: "POST",
-                headers: { Accept: "application/json" },
-                body: new URLSearchParams({
-                    client_id: config.clientId,
-                    client_secret: config.clientSecret,
-                    redirect_uri: config.callback.href,
-                    code,
-                    code_verifier: authorization.verifier,
-                }),
-                cache: "no-store",
-                redirect: "error",
-                signal: AbortSignal.timeout(5000),
-            },
-        );
-        const data = await response.json();
-        if (
-            !response.ok ||
-            typeof data?.access_token !== "string" ||
-            !data.access_token.startsWith("ghu_")
-        )
-            return finish("error");
+        const grant = await exchangeToken(config, {
+            redirect_uri: config.callback.href,
+            code,
+            code_verifier: authorization.verifier,
+        });
+        if (!grant) return finish("error");
 
-        const maxAge = Math.min(
-            typeof data.expires_in === "number" ? data.expires_in : 0,
-            28800,
-        );
-        if (maxAge <= 0) return finish("error");
-        const result = finish("connected");
-        result.cookies.set(
-            grantCookie,
-            await sealAuthorization(grantCookie, config.key, {
-                sessionId,
-                token: data.access_token,
-                expiresAt: Date.now() + maxAge * 1000,
-            }),
-            { ...config.cookieOptions, path: "/api/github-star", maxAge },
-        );
-        return result;
+        return await saveGrant(finish("connected"), config, sessionId, grant);
     } catch {
         return finish("error");
     }

@@ -9,6 +9,12 @@ import {
     sealAuthorization,
     stateCookie,
 } from "./authorization";
+import {
+    exchangeToken,
+    parseGrant,
+    saveGrant,
+    type GitHubGrant,
+} from "./github-token";
 
 const options = { headers: { "Cache-Control": "no-store" } };
 
@@ -28,24 +34,19 @@ async function star(request: NextRequest, method: "GET" | "PUT" | "DELETE") {
     const sessionId = await getSessionId(request);
     if (!sessionId) return reply("sign-in", 401);
 
-    const grant = await readAuthorization(request, grantCookie, config.key);
-    if (
-        grant?.sessionId !== sessionId ||
-        typeof grant.token !== "string" ||
-        typeof grant.expiresAt !== "number" ||
-        grant.expiresAt <= Date.now()
-    ) {
-        return reply("connect", 403);
-    }
+    const stored = await readAuthorization(request, grantCookie, config.key);
+    const original =
+        stored?.sessionId === sessionId ? parseGrant(stored) : null;
+    if (!original) return reply("connect", 403);
 
-    try {
-        const response = await fetch(
+    function upstream(token: string) {
+        return fetch(
             `https://api.github.com/user/starred/${githubRepository}`,
             {
                 method,
                 headers: {
                     Accept: "application/vnd.github+json",
-                    Authorization: `Bearer ${grant.token}`,
+                    Authorization: `Bearer ${token}`,
                     "X-GitHub-Api-Version": "2026-03-10",
                     ...(method === "PUT" ? { "Content-Length": "0" } : {}),
                 },
@@ -54,30 +55,66 @@ async function star(request: NextRequest, method: "GET" | "PUT" | "DELETE") {
                 signal: AbortSignal.timeout(5000),
             },
         );
+    }
+
+    let grant: GitHubGrant | null = original;
+    const finish = async (status: string, code = 200) => {
+        const result = reply(status, code);
+        return grant !== original
+            ? saveGrant(result, config, sessionId, grant)
+            : result;
+    };
+
+    try {
+        let response =
+            grant.expiresAt > Date.now() ? await upstream(grant.token) : null;
+
+        if (!response || response.status === 401) {
+            grant =
+                original.refreshToken &&
+                (original.refreshExpiresAt ?? 0) > Date.now()
+                    ? await exchangeToken(config, {
+                          grant_type: "refresh_token",
+                          refresh_token: original.refreshToken,
+                      })
+                    : null;
+            if (!grant) return await finish("connect", 403);
+            response = await upstream(grant.token);
+        }
 
         if (response.status === 204)
-            return reply(method === "DELETE" ? "unstarred" : "starred");
+            return await finish(method === "DELETE" ? "unstarred" : "starred");
         if (method === "GET" && response.status === 404)
-            return reply("unstarred");
+            return await finish("unstarred");
         if (response.status === 401) {
-            const result = reply("connect", 403);
-            result.cookies.set(grantCookie, "", {
-                ...config.cookieOptions,
-                path: "/api/github-star",
-                maxAge: 0,
+            grant = null;
+            return await finish("connect", 403);
+        }
+
+        const rateLimited =
+            response.status === 429 ||
+            response.headers.get("x-ratelimit-remaining") === "0" ||
+            response.headers.has("retry-after");
+        if (rateLimited) return await finish("rate-limited", 429);
+
+        if (response.status === 403 || response.status === 404) {
+            console.warn("GitHub denied the Rivunai star request", {
+                method,
+                status: response.status,
+                requiredPermissions: response.headers.get(
+                    "x-accepted-github-permissions",
+                ),
+                requestId: response.headers.get("x-github-request-id"),
             });
-            return result;
+            return await finish(
+                response.status === 404 ? "repository-access" : "permission",
+                403,
+            );
         }
-        if (
-            response.status === 403 &&
-            response.headers.get("x-ratelimit-remaining") !== "0" &&
-            !response.headers.has("retry-after")
-        ) {
-            return reply("permission", 403);
-        }
-        return reply("error", 502);
+
+        return await finish("error", 502);
     } catch {
-        return reply("error", 502);
+        return await finish("error", 502);
     }
 }
 

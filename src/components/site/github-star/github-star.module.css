@@ -93,9 +93,22 @@
     pointer-events: none;
 }
 
-.notice:empty {
+.notice:not(:has(button)):has([role="status"]:empty) {
     padding: 0;
     border: 0;
+}
+
+.notice:has(button) {
+    pointer-events: auto;
+}
+
+.notice button {
+    display: block;
+    margin-block-start: 0.25rem;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
 }
 
 @media (hover: hover) and (pointer: fine) {

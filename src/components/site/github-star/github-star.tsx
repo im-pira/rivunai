@@ -15,7 +15,11 @@ const api = "/api/github-star";
 const notices: Record<string, string> = {
     "not-configured": "GitHub starring isn’t configured on this server.",
     permission:
-        "GitHub didn’t grant starring permission. Check the app’s permissions on GitHub.",
+        "GitHub denied write access. Reconnect to approve the app’s current permissions.",
+    "repository-access":
+        "GitHub blocked access to the Rivunai repository for this app.",
+    "rate-limited":
+        "GitHub is temporarily limiting requests. Try again shortly.",
     cancelled: "GitHub authorization was cancelled.",
     error: "Couldn’t update your GitHub star. Try again.",
 };
@@ -24,9 +28,17 @@ async function requestStar(
     method: "GET" | "POST" | "PUT" | "DELETE",
     signal?: AbortSignal,
 ) {
-    const response = await fetch(api, { method, signal, cache: "no-store" });
-    const result: { status?: string; url?: string } = await response.json();
-    return result;
+    async function send() {
+        const response = await fetch(api, { method, cache: "no-store" });
+        const result: { status?: string; url?: string } = await response.json();
+        return result;
+    }
+
+    // GitHub rotates refresh tokens. Serialize requests across tabs so they
+    // use the latest cookie, and let in-flight refresh responses set it.
+    return navigator.locks
+        ? navigator.locks.request(api, { signal }, send)
+        : send();
 }
 
 export function GitHubStar() {
@@ -34,6 +46,7 @@ export function GitHubStar() {
     const sessionId = session?.session.id;
     const [status, setStatus] = useState<string>();
     const [notice, setNotice] = useState("");
+    const [canReconnect, setCanReconnect] = useState(false);
     const [pending, setPending] = useState(false);
     const [burst, setBurst] = useState(0);
     const [signInError, setSignInError] = useState("");
@@ -81,21 +94,25 @@ export function GitHubStar() {
     }, []);
 
     useEffect(() => {
-        if (!notice) return;
+        if (!notice || canReconnect) return;
         const timer = window.setTimeout(() => setNotice(""), 5000);
         return () => window.clearTimeout(timer);
-    }, [notice]);
+    }, [notice, canReconnect]);
 
-    async function toggle() {
+    async function toggle(reconnect = false) {
         if (busy.current) return;
         busy.current = true;
         read.current?.abort();
         setPending(true);
         setNotice("");
+        setCanReconnect(false);
 
         try {
-            let current = status ?? (await requestStar("GET")).status;
+            let current = reconnect
+                ? "connect"
+                : (await requestStar("GET")).status;
             if (current === "starred" || current === "unstarred") {
+                setStatus(current);
                 current = (
                     await requestStar(current === "starred" ? "DELETE" : "PUT")
                 ).status;
@@ -124,6 +141,7 @@ export function GitHubStar() {
                 setStatus("sign-in");
                 signIn.current?.open();
             } else {
+                setCanReconnect(current === "permission");
                 setNotice(notices[current ?? "error"] ?? notices.error);
             }
         } catch {
@@ -163,7 +181,7 @@ export function GitHubStar() {
                     aria-disabled={pending}
                     aria-busy={pending}
                     title={starred ? "Unstar Rivunai" : "Star Rivunai"}
-                    onClick={toggle}
+                    onClick={() => void toggle()}
                 >
                     <ReactionFeedback active={starred} burst={burst}>
                         <svg
@@ -190,8 +208,13 @@ export function GitHubStar() {
                     </ReactionFeedback>
                 </button>
             </span>
-            <span role="status" className={styles.notice}>
-                {notice}
+            <span className={styles.notice}>
+                <span role="status">{notice}</span>
+                {canReconnect && (
+                    <button type="button" onClick={() => void toggle(true)}>
+                        Reconnect GitHub
+                    </button>
+                )}
             </span>
             <SignInDialog
                 ref={signIn}
