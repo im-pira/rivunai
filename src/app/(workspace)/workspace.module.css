@@ -319,7 +319,10 @@
 }
 
 .main {
+    /* Keep absolutely positioned content inside the workspace scroll pane. */
+    position: relative;
     min-width: 0;
+    overscroll-behavior-y: none;
     padding: clamp(1.5rem, 4vw, 3.75rem) clamp(1rem, 4vw, 3.5rem) 4rem;
 }
 
@@ -329,8 +332,6 @@
 }
 
 .main[data-docs] {
-    /* Keep absolutely positioned content inside the docs scroll pane. */
-    position: relative;
     padding-block-end: clamp(1rem, 3dvh, 1.5rem);
 }
 
