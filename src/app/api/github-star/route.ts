@@ -22,6 +22,62 @@ function reply(status: string, code = 200) {
     return NextResponse.json({ status }, { ...options, status: code });
 }
 
+async function repositoryInstallation(token: string) {
+    const [owner] = githubRepository.split("/");
+    const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2026-03-10",
+    };
+    const github = (path: string) =>
+        fetch(`https://api.github.com${path}`, {
+            headers,
+            cache: "no-store",
+            redirect: "error",
+            signal: AbortSignal.timeout(2500),
+        });
+
+    try {
+        const [user, installations] = await Promise.all([
+            github("/user"),
+            github("/user/installations?per_page=100"),
+        ]);
+        if (
+            !user.ok ||
+            !installations.ok ||
+            (await user.json()).login !== owner
+        )
+            return "unknown";
+
+        const { installations: entries } = await installations.json();
+        const installation = entries.find(
+            (entry: { account?: { login?: string } }) =>
+                entry.account?.login === owner,
+        );
+        if (!installation)
+            return installations.headers.has("link") ? "unknown" : "missing";
+        if (installation.suspended_at) return "suspended";
+
+        const repositories = await github(
+            `/user/installations/${installation.id}/repositories?per_page=100`,
+        );
+        if (!repositories.ok) return "unknown";
+        const { repositories: entriesForUser } = await repositories.json();
+        if (
+            entriesForUser.some(
+                (entry: { full_name?: string }) =>
+                    entry.full_name === githubRepository,
+            )
+        )
+            return "available";
+        return repositories.headers.has("link")
+            ? "unknown"
+            : "repository-excluded";
+    } catch {
+        return "unknown";
+    }
+}
+
 async function star(request: NextRequest, method: "GET" | "PUT" | "DELETE") {
     const config = githubStarConfig();
     if (!config) return reply("not-configured", 503);
@@ -98,18 +154,22 @@ async function star(request: NextRequest, method: "GET" | "PUT" | "DELETE") {
         if (rateLimited) return await finish("rate-limited", 429);
 
         if (response.status === 403 || response.status === 404) {
+            const installation = await repositoryInstallation(grant.token);
             console.warn("GitHub denied the Rivunai star request", {
                 method,
                 status: response.status,
+                installation,
                 requiredPermissions: response.headers.get(
                     "x-accepted-github-permissions",
                 ),
                 requestId: response.headers.get("x-github-request-id"),
             });
-            return await finish(
-                response.status === 404 ? "repository-access" : "permission",
-                403,
-            );
+            const needsSetup = [
+                "missing",
+                "suspended",
+                "repository-excluded",
+            ].includes(installation);
+            return await finish(needsSetup ? "setup" : "permission", 403);
         }
 
         return await finish("error", 502);

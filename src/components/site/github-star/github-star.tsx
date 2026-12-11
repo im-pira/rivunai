@@ -11,17 +11,25 @@ import { ReactionFeedback } from "../reaction-feedback";
 import styles from "./github-star.module.css";
 
 const api = "/api/github-star";
+const desktopHover = "(hover: hover) and (pointer: fine)";
+const confirmation = {
+    starred: "Starred on GitHub.",
+    unstarred: "Star removed on GitHub.",
+};
+
+function isConfirmation(message: string) {
+    return (
+        message === confirmation.starred || message === confirmation.unstarred
+    );
+}
 
 const notices: Record<string, string> = {
-    "not-configured": "GitHub starring isn’t configured on this server.",
-    permission:
-        "GitHub denied write access. Reconnect to approve the app’s current permissions.",
-    "repository-access":
-        "GitHub blocked access to the Rivunai repository for this app.",
-    "rate-limited":
-        "GitHub is temporarily limiting requests. Try again shortly.",
-    cancelled: "GitHub authorization was cancelled.",
-    error: "Couldn’t update your GitHub star. Try again.",
+    "not-configured": "Starring is unavailable right now.",
+    setup: "Starring is unavailable right now.",
+    permission: "Reconnect GitHub to update your star.",
+    "rate-limited": "GitHub is busy. Try again in a moment.",
+    cancelled: "GitHub wasn’t connected.",
+    error: "Couldn’t update your star. Try again.",
 };
 
 async function requestStar(
@@ -50,10 +58,12 @@ export function GitHubStar() {
     const [pending, setPending] = useState(false);
     const [burst, setBurst] = useState(0);
     const [signInError, setSignInError] = useState("");
+    const control = useRef<HTMLDivElement>(null);
     const signIn = useRef<SignInDialogHandle>(null);
     const busy = useRef(false);
     const read = useRef<AbortController>(null);
     const starred = status === "starred";
+    const showConfirmation = isConfirmation(notice);
 
     useEffect(() => {
         function refresh() {
@@ -95,9 +105,20 @@ export function GitHubStar() {
 
     useEffect(() => {
         if (!notice || canReconnect) return;
-        const timer = window.setTimeout(() => setNotice(""), 5000);
+        const lifetime = showConfirmation
+            ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? 2000
+                : 2160
+            : 5000;
+        const timer = window.setTimeout(() => setNotice(""), lifetime);
         return () => window.clearTimeout(timer);
-    }, [notice, canReconnect]);
+    }, [notice, canReconnect, showConfirmation]);
+
+    function dismissConfirmation() {
+        if (window.matchMedia(desktopHover).matches) {
+            setNotice((message) => (isConfirmation(message) ? "" : message));
+        }
+    }
 
     async function toggle(reconnect = false) {
         if (busy.current) return;
@@ -110,7 +131,7 @@ export function GitHubStar() {
         try {
             let current = reconnect
                 ? "connect"
-                : (await requestStar("GET")).status;
+                : (status ?? (await requestStar("GET")).status);
             if (current === "starred" || current === "unstarred") {
                 setStatus(current);
                 current = (
@@ -119,11 +140,12 @@ export function GitHubStar() {
                 if (current === "starred" || current === "unstarred") {
                     setStatus(current);
                     if (current === "starred") setBurst((value) => value + 1);
-                    setNotice(
-                        current === "starred"
-                            ? "Starred on GitHub."
-                            : "Star removed on GitHub.",
-                    );
+                    if (
+                        !window.matchMedia(desktopHover).matches ||
+                        control.current?.matches(":hover, :focus-within")
+                    ) {
+                        setNotice(confirmation[current]);
+                    }
                     return;
                 }
             }
@@ -153,7 +175,22 @@ export function GitHubStar() {
     }
 
     return (
-        <div className={styles.control}>
+        <div
+            ref={control}
+            className={styles.control}
+            onPointerLeave={(event) => {
+                if (!event.currentTarget.matches(":focus-within"))
+                    dismissConfirmation();
+            }}
+            onBlur={(event) => {
+                if (
+                    !event.currentTarget.contains(event.relatedTarget) &&
+                    !event.currentTarget.matches(":hover")
+                ) {
+                    dismissConfirmation();
+                }
+            }}
+        >
             <a
                 href={githubRepositoryUrl}
                 target="_blank"
@@ -180,7 +217,6 @@ export function GitHubStar() {
                     aria-pressed={starred}
                     aria-disabled={pending}
                     aria-busy={pending}
-                    title={starred ? "Unstar Rivunai" : "Star Rivunai"}
                     onClick={() => void toggle()}
                 >
                     <ReactionFeedback active={starred} burst={burst}>
@@ -208,7 +244,13 @@ export function GitHubStar() {
                     </ReactionFeedback>
                 </button>
             </span>
-            <span className={styles.notice}>
+            <span className={styles.tooltip} aria-hidden="true">
+                {starred ? "Unstar Rivunai" : "Star Rivunai"}
+            </span>
+            <span
+                className={styles.notice}
+                data-confirmation={showConfirmation || undefined}
+            >
                 <span role="status">{notice}</span>
                 {canReconnect && (
                     <button type="button" onClick={() => void toggle(true)}>
