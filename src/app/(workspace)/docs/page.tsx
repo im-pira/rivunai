@@ -1,8 +1,16 @@
+import {
+    ChevronRight,
+    Clipboard,
+    Plug,
+    Sparkles,
+    Terminal,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { registryItemUrl, shadcnPackage } from "@/lib/site";
 import { CodeBlock } from "../components/[name]/code-block";
 import { DocsPage } from "./docs-page";
+import styles from "./docs.module.css";
 import { PackageCommands } from "./package-commands";
 import { docsPages } from "./pages";
 
@@ -39,6 +47,13 @@ const tsconfig = `{
 
 const addCommand = `{run} ${shadcnPackage} add ${registryItemUrl("delete-button")}`;
 const finishCommands = `{run} ${shadcnPackage} init -d\n${addCommand}\n{dev}`;
+
+const installMethodIcons = new Map([
+    ["/docs/cli", Terminal],
+    ["/docs/manual", Clipboard],
+    ["/docs/ai-assistant", Sparkles],
+    ["/docs/mcp", Plug],
+]);
 
 const usage = `import DeleteButton from "@/components/rivunai/delete-button/delete-button";
 
@@ -208,13 +223,44 @@ export default function GettingStartedPage() {
                     id: "methods",
                     title: "Ways to install",
                     content: (
-                        <ul>
-                            {docsPages.slice(1).map((page) => (
-                                <li key={page.href}>
-                                    <Link href={page.href}>{page.title}</Link>:{" "}
-                                    {page.description}
-                                </li>
-                            ))}
+                        <ul className={styles.installMethods} role="list">
+                            {docsPages.slice(1).map((page) => {
+                                const Icon = installMethodIcons.get(page.href);
+
+                                return (
+                                    <li key={page.href}>
+                                        <Link
+                                            className={styles.installMethod}
+                                            href={page.href}
+                                        >
+                                            {Icon && (
+                                                <Icon
+                                                    size={18}
+                                                    aria-hidden="true"
+                                                />
+                                            )}
+                                            <span
+                                                className={
+                                                    styles.installMethodCopy
+                                                }
+                                            >
+                                                <span
+                                                    className={
+                                                        styles.installMethodTitle
+                                                    }
+                                                >
+                                                    {page.title}
+                                                </span>
+                                                <span>{page.description}</span>
+                                            </span>
+                                            <ChevronRight
+                                                size={16}
+                                                aria-hidden="true"
+                                            />
+                                        </Link>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     ),
                 },
