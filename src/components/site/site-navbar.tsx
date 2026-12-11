@@ -79,7 +79,7 @@ export function SiteNavbar() {
                             <NavbarSearch items={registry.items} />
                             <GitHubStar />
                             {/* On phones it sits under the search, beside the links. */}
-                            <div className="flex items-center max-sm:absolute max-sm:top-[calc(100%+0.375rem)] max-sm:right-0 max-sm:h-9">
+                            <div className={`${styles.account} flex items-center max-sm:absolute max-sm:top-[calc(100%+0.375rem)] max-sm:right-0 max-sm:h-9`}>
                                 <AccountControl
                                     items={registry.items}
                                     signInClassName={`${actionPillClass} inline-flex cursor-pointer touch-manipulation whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-safe:transition-colors motion-safe:duration-150`}
