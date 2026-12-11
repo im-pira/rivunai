@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { registryItemUrl, shadcnPackage } from "@/lib/site";
-import registry from "../../../../registry.json";
 import { CodeBlock } from "../components/[name]/code-block";
-import styles from "../workspace.module.css";
 import { DocsPage } from "./docs-page";
 import { PackageCommands } from "./package-commands";
 import { docsPages } from "./pages";
@@ -215,21 +213,6 @@ export default function GettingStartedPage() {
                                 <li key={page.href}>
                                     <Link href={page.href}>{page.title}</Link>:{" "}
                                     {page.description}
-                                </li>
-                            ))}
-                        </ul>
-                    ),
-                },
-                {
-                    id: "components",
-                    title: "Components",
-                    content: (
-                        <ul className={styles.dependencies}>
-                            {registry.items.map(({ name, title }) => (
-                                <li key={name}>
-                                    <Link href={`/components/${name}`}>
-                                        {title}
-                                    </Link>
                                 </li>
                             ))}
                         </ul>
