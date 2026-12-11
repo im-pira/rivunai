@@ -43,7 +43,7 @@ export function SiteNavbar() {
                         <Link
                             href="/"
                             aria-label="Rivunai home"
-                            className={`${styles.leading} flex min-h-11 w-fit touch-manipulation items-center gap-2 rounded-control text-base font-normal tracking-tight focus-visible:outline-2 focus-visible:outline-focus-ring`}
+                            className={`${styles.leading} ${styles.brand} flex min-h-11 w-fit touch-manipulation items-center gap-2 rounded-control text-base font-normal tracking-tight focus-visible:outline-2 focus-visible:outline-focus-ring`}
                         >
                             <Logo size={22} className="shrink-0" />
                             <span>Rivunai</span>

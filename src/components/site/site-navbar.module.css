@@ -104,6 +104,11 @@
     width: fit-content;
 }
 
+.header[data-floating="false"] .brand {
+    --foreground: #f5f5f5;
+    color: var(--foreground);
+}
+
 .header[data-floating="true"]::before,
 .header[data-floating="true"]::after,
 .header[data-floating="true"] .navigation::before {
