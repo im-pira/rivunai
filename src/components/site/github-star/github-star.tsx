@@ -13,8 +13,7 @@ import styles from "./github-star.module.css";
 const api = "/api/github-star";
 
 const notices: Record<string, string> = {
-    unavailable:
-        "On-site starring is unavailable. You can still star Rivunai on GitHub.",
+    "not-configured": "GitHub starring isn’t configured on this server.",
     permission:
         "GitHub didn’t grant starring permission. Check the app’s permissions on GitHub.",
     cancelled: "GitHub authorization was cancelled.",
@@ -112,7 +111,7 @@ export function GitHubStar() {
                 }
             }
 
-            if (current === "connect" || current === "permission") {
+            if (current === "connect") {
                 const result = await requestStar("POST");
                 if (result.status === "authorize" && result.url) {
                     window.location.assign(result.url);

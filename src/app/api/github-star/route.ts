@@ -18,7 +18,7 @@ function reply(status: string, code = 200) {
 
 async function star(request: NextRequest, method: "GET" | "PUT" | "DELETE") {
     const config = githubStarConfig();
-    if (!config) return reply("unavailable", 503);
+    if (!config) return reply("not-configured", 503);
     if (
         method !== "GET" &&
         request.headers.get("origin") !== config.callback.origin
@@ -47,6 +47,7 @@ async function star(request: NextRequest, method: "GET" | "PUT" | "DELETE") {
                     Accept: "application/vnd.github+json",
                     Authorization: `Bearer ${grant.token}`,
                     "X-GitHub-Api-Version": "2026-03-10",
+                    ...(method === "PUT" ? { "Content-Length": "0" } : {}),
                 },
                 cache: "no-store",
                 redirect: "error",
@@ -92,7 +93,7 @@ export function DELETE(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     const config = githubStarConfig();
-    if (!config) return reply("unavailable", 503);
+    if (!config) return reply("not-configured", 503);
     if (request.headers.get("origin") !== config.callback.origin)
         return reply("forbidden", 403);
 
