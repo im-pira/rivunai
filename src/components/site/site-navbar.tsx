@@ -39,7 +39,7 @@ export function SiteNavbar() {
                 <div className={styles.frame}>
                     <nav
                         aria-label="Main navigation"
-                        className={`${styles.navigation} grid w-full grid-cols-[1fr_auto] items-center gap-x-4 py-1 ps-1 pe-2 sm:grid-cols-[auto_1fr_auto] sm:gap-x-3 sm:py-2 sm:ps-2 sm:pe-3 lg:gap-x-10 lg:px-12`}
+                        className={`${styles.navigation} grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 py-1 ps-1 pe-2 sm:grid-cols-[auto_auto_minmax(0,1fr)] sm:gap-x-3 sm:py-2 sm:ps-2 sm:pe-3 lg:gap-x-10 lg:px-12`}
                     >
                         <Link
                             href="/"
@@ -74,7 +74,7 @@ export function SiteNavbar() {
                         </ul>
 
                         <div
-                            className={`${styles.trailing} relative col-start-2 row-start-1 flex items-center gap-2 sm:col-start-3`}
+                            className={`${styles.trailing} relative col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-2 sm:col-start-3`}
                         >
                             <NavbarSearch items={registry.items} />
                             <GitHubStar />

@@ -66,6 +66,7 @@
 }
 
 .header[data-floating="true"] .navigation {
+    --navbar-search-width: 12rem;
     width: min(calc(100% - 0.25rem), 46rem);
     padding-block: 0.1875rem;
     padding-inline: 0.625rem;

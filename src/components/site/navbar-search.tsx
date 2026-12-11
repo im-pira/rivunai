@@ -94,7 +94,7 @@ export function NavbarSearch({ items }: { items: CatalogItem[] }) {
     return (
         <div
             ref={root}
-            className="relative flex shrink-0"
+            className="relative flex min-w-0"
             onBlur={(event) => {
                 if (!event.currentTarget.contains(event.relatedTarget)) {
                     close();
@@ -110,9 +110,9 @@ export function NavbarSearch({ items }: { items: CatalogItem[] }) {
         >
             <div
                 className={cn(
-                    "relative flex h-9 shrink-0 items-center overflow-hidden rounded-full bg-surface text-muted-foreground has-[:focus-visible]:bg-surface-hover",
+                    "relative flex h-9 max-w-full shrink-0 items-center overflow-hidden rounded-full bg-surface text-muted-foreground has-[:focus-visible]:bg-surface-hover",
                     expanded
-                        ? "w-[40vw] sm:w-[clamp(9rem,calc(100vw-30rem),20rem)]"
+                        ? "w-[clamp(7.5rem,34vw,9rem)] sm:w-[clamp(7.5rem,calc(100vw_-_31rem),var(--navbar-search-width,15rem))]"
                         : "w-[6.5rem]",
                     animate &&
                         "motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-in-out",
