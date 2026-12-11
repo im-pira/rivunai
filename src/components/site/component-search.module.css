@@ -13,6 +13,10 @@
     cursor: pointer;
 }
 
+.trigger[data-rectangular] {
+    border-radius: var(--radius-control);
+}
+
 .trigger kbd {
     border-radius: 0.25rem;
     padding: 0.125rem 0.25rem;

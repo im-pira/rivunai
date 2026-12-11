@@ -1,16 +1,14 @@
 "use client";
 
 import {
-    Check,
-    CircleAlert,
     Maximize,
     Minimize,
     Monitor,
     RotateCcw,
-    Share2,
     Smartphone,
 } from "lucide-react";
 import { useEffect, useRef, useState, Fragment, type ReactNode } from "react";
+import { CopyButton } from "./copy-button";
 import { DetailTabs } from "./detail-tabs";
 import { FavouriteButton } from "./favourite-button";
 import { PreviewViewport } from "./preview-viewport";
@@ -34,30 +32,9 @@ export function ComponentPreview({
     const [mobile, setMobile] = useState(false);
     const [replay, setReplay] = useState(0);
     const [expanded, setExpanded] = useState(false);
-    const [shareStatus, setShareStatus] = useState<"copied" | "failed" | null>(
-        null,
-    );
     const stage = useRef<HTMLDialogElement>(null);
     const canvas = useRef<HTMLDivElement>(null);
     const expandButton = useRef<HTMLButtonElement>(null);
-
-    async function share() {
-        try {
-            await navigator.clipboard.writeText(
-                window.location.origin + window.location.pathname,
-            );
-            setShareStatus("copied");
-        } catch {
-            setShareStatus("failed");
-        }
-    }
-
-    useEffect(() => {
-        if (!shareStatus) return;
-
-        const timeout = window.setTimeout(() => setShareStatus(null), 2000);
-        return () => window.clearTimeout(timeout);
-    }, [shareStatus]);
 
     useEffect(() => {
         const preview = canvas.current;
@@ -187,27 +164,13 @@ export function ComponentPreview({
                             </button>
                         </div>
                         <FavouriteButton name={name} />
-                        <button
-                            type="button"
-                            className={styles.iconButton}
-                            aria-label="Share component"
-                            title="Copy component link"
-                            onClick={share}
-                        >
-                            {shareStatus === "copied" ? (
-                                <Check size={15} aria-hidden="true" />
-                            ) : shareStatus === "failed" ? (
-                                <CircleAlert size={15} aria-hidden="true" />
-                            ) : (
-                                <Share2 size={15} aria-hidden="true" />
-                            )}
-                        </button>
-                        <span className="sr-only" role="status">
-                            {shareStatus === "copied" &&
-                                "Component link copied"}
-                            {shareStatus === "failed" &&
-                                "Could not copy the component link"}
-                        </span>
+                        <CopyButton
+                            share
+                            value={() =>
+                                window.location.origin +
+                                window.location.pathname
+                            }
+                        />
                         <button
                             type="button"
                             className={styles.iconButton}

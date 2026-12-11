@@ -1,10 +1,16 @@
+import {
+    ArrowRight,
+    Files,
+    MessageSquareCode,
+    Plug,
+    Terminal,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { registryItemUrl, shadcnPackage } from "@/lib/site";
-import registry from "../../../../registry.json";
 import { CodeBlock } from "../components/[name]/code-block";
-import styles from "../workspace.module.css";
 import { DocsPage } from "./docs-page";
+import styles from "./docs.module.css";
 import { PackageCommands } from "./package-commands";
 import { docsPages } from "./pages";
 
@@ -41,6 +47,13 @@ const tsconfig = `{
 
 const addCommand = `{run} ${shadcnPackage} add ${registryItemUrl("delete-button")}`;
 const finishCommands = `{run} ${shadcnPackage} init -d\n${addCommand}\n{dev}`;
+
+const installMethodIcons = new Map([
+    ["/docs/cli", Terminal],
+    ["/docs/manual", Files],
+    ["/docs/ai-assistant", MessageSquareCode],
+    ["/docs/mcp", Plug],
+]);
 
 const usage = `import DeleteButton from "@/components/rivunai/delete-button/delete-button";
 
@@ -210,28 +223,49 @@ export default function GettingStartedPage() {
                     id: "methods",
                     title: "Ways to install",
                     content: (
-                        <ul>
-                            {docsPages.slice(1).map((page) => (
-                                <li key={page.href}>
-                                    <Link href={page.href}>{page.title}</Link>:{" "}
-                                    {page.description}
-                                </li>
-                            ))}
-                        </ul>
-                    ),
-                },
-                {
-                    id: "components",
-                    title: "Components",
-                    content: (
-                        <ul className={styles.dependencies}>
-                            {registry.items.map(({ name, title }) => (
-                                <li key={name}>
-                                    <Link href={`/components/${name}`}>
-                                        {title}
-                                    </Link>
-                                </li>
-                            ))}
+                        <ul className={styles.installMethods} role="list">
+                            {docsPages.slice(1).map((page) => {
+                                const Icon = installMethodIcons.get(page.href);
+
+                                return (
+                                    <li key={page.href}>
+                                        <Link
+                                            className={styles.installMethod}
+                                            href={page.href}
+                                        >
+                                            {Icon && (
+                                                <Icon
+                                                    size={15}
+                                                    strokeWidth={1.65}
+                                                    aria-hidden="true"
+                                                />
+                                            )}
+                                            <span
+                                                className={
+                                                    styles.installMethodCopy
+                                                }
+                                            >
+                                                <span
+                                                    className={
+                                                        styles.installMethodTitle
+                                                    }
+                                                >
+                                                    {page.title}
+                                                </span>
+                                                <span>{page.description}</span>
+                                            </span>
+                                            <ArrowRight
+                                                className={
+                                                    styles.installMethodArrow
+                                                }
+                                                size={14}
+                                                strokeWidth={1.65}
+                                                aria-hidden="true"
+                                            />
+                                        </Link>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     ),
                 },
