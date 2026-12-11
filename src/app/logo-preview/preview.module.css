@@ -1,0 +1,110 @@
+.page {
+    min-block-size: 100dvh;
+    padding: clamp(1.5rem, 5vw, 4.5rem);
+    background: #111;
+    color: #f5f5f5;
+}
+
+.header,
+.grid {
+    max-inline-size: 76rem;
+    margin-inline: auto;
+}
+
+.home {
+    color: #bcbcbc;
+    font-size: 0.875rem;
+}
+
+.home:hover {
+    color: #fff;
+}
+
+.header h1 {
+    margin-block-start: 0.625rem;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 1.05;
+}
+
+.header p {
+    margin-block: 0.75rem 2rem;
+    color: #bcbcbc;
+    font-size: 0.875rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+}
+
+.concept {
+    min-inline-size: 0;
+    overflow: hidden;
+    border: 1px solid #343434;
+    border-radius: 0.625rem;
+}
+
+.concept h2 {
+    padding: 0.625rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 550;
+}
+
+.sample {
+    display: grid;
+    min-block-size: 8rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    padding: 0.875rem;
+}
+
+.sample[data-background="light"] {
+    background: #faf9f7;
+    color: #525252;
+}
+
+.sample[data-background="dark"] {
+    background: #101012;
+    color: #bcbcbc;
+}
+
+.artwork {
+    display: block;
+    inline-size: 100%;
+    background-image: url("/rivunai-logo-concepts.png");
+    background-repeat: no-repeat;
+}
+
+.sample[data-background="light"] .artwork {
+    filter: grayscale(1) contrast(1.35);
+    mix-blend-mode: multiply;
+}
+
+.sample[data-background="dark"] .artwork {
+    filter: grayscale(1) contrast(1.35) invert(1);
+    mix-blend-mode: screen;
+}
+
+.favicons {
+    display: flex;
+    align-items: end;
+    gap: 0.5rem;
+}
+
+.favicon {
+    display: grid;
+    justify-items: center;
+    gap: 0.375rem;
+    font-size: 0.625rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.faviconFrame {
+    display: grid;
+    place-items: center;
+}
