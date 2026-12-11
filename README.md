@@ -63,6 +63,20 @@ Then set these in `.env.local`, which Git ignores:
 The callback addresses are `/api/auth/callback/github` and
 `/api/auth/callback/google` on the same site address.
 
+### GitHub starring
+
+Configure a GitHub App with **Starring** user permission set to **Read and write**.
+Set its user authorization callback to `/api/github-star/callback` on the
+`BETTER_AUTH_URL` origin. For local development, the full callback is
+`http://localhost:3000/api/github-star/callback`. Set the app's client ID and
+secret as `GITHUB_STAR_CLIENT_ID` and `GITHUB_STAR_CLIENT_SECRET` in
+`.env.local` or the deployment environment. These are separate from the
+credentials used to sign in to Rivunai.
+
+Visitors sign in to Rivunai and authorize the GitHub App before toggling a star.
+The connection uses an expiring user access token. When it expires, visitors can
+reconnect from the star control.
+
 ## Design tokens
 
 The website defaults to dark. Set `data-theme="light"` or `data-theme="dark"` on
