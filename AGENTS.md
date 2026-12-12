@@ -26,13 +26,46 @@ and demo code.
 - Use `@/` for imports across source areas and relative imports within a module.
 - Keep modules focused and readable. Reuse existing logic and extract shared code when it has a concrete purpose. Remove unused code and avoid speculative abstractions.
 
-## Registry and component documentation
+## Migrate a component from the design repository
 
-- Use `registry.json` for component metadata, file lists, install targets, and dependency requirements. Display canonical source and preserve declared version ranges. If reporting a resolved version, verify it against the lockfile or the consumer project used for testing.
-- Keep previews and customization controls connected to the shipped component. Document only supported props, using the implementation's TypeScript types and defaults. Use tested React examples that import the real component. Avoid placeholder code and fabricated metadata, versions, or outputs.
-- Build installation commands from the actual registry endpoint and supported package managers. Run the documented commands in fresh consumer projects and check that the installed examples build and work before marking an installation milestone complete.
-- Before completing a component migration, verify the source and its mobile preview at 320px, 375px, 390px, and 430px. Exercise interactive states, check for unintended overflow or clipped controls, and verify that the desktop design still works.
-- State which frameworks, package managers, and endpoints were tested. Distinguish local verification from publicly available functionality and label planned integrations explicitly.
+1. **Establish the baseline.** Review the original source, assets, and demo.
+   Record the default appearance, responsive layout, interactive states, and
+   animation timing, easing, and sequencing. Preserve these when porting.
+   Compare against the original before finishing and report any necessary
+   deviations. Verify that shipped artwork, fonts, and audio can be redistributed
+   and include required notices.
+2. **Port the distributable source.** Use `src/registry/<name>/` for the entry
+   point and its styles, assets, hooks, and defaults. Follow the existing
+   default-export and typed props pattern. Use `"use client"` where hooks or
+   browser interactions require it. Expose useful configuration and callbacks
+   through typed props while keeping defaults faithful to the original. Keep
+   demo state and controls outside the registry.
+3. **Register the item.** Add its metadata, categories, and all shipped files
+   to root `registry.json`. Use install targets under
+   `@components/rivunai/<name>/` and preserve relative import paths. Declare
+   imported runtime packages in `dependencies`, tooling in `devDependencies`,
+   and required registry items in `registryDependencies`. Use full item URLs
+   for published Rivunai dependencies. Add packages the site itself needs to
+   `package.json` with pnpm and keep the lockfile in sync. Preserve declared
+   ranges and verify resolved versions before reporting them.
+4. **Wire the preview and docs.** Add `src/examples/<name>.tsx` with a working
+   import of the registry entry. In `src/app/(workspace)/components/[name]/`,
+   register the preview in `page.tsx`, use the shared `ComponentPreview`, and
+   add supported props, defaults, and usage notes to `component-notes.ts`.
+   Connect customization, reset, and replay where applicable to the shipped
+   component. The detail page reads canonical files and the example for its
+   code tabs. Derive install commands from the manifest's public URL.
+5. **Verify the result.** Compare the original and port on desktop, then check
+   the shipped component and its mobile preview at 320px, 375px, 390px, and
+   430px. Exercise interactive states and relevant pointer, touch, and keyboard
+   inputs. Check for unintended overflow, clipped controls, and animation
+   regressions. Run `pnpm lint`, `pnpm typecheck`, and `pnpm build`. The build
+   runs `pnpm registry:build` and generates the Git-ignored `public/r/` payloads.
+   Before calling an installation milestone complete, run the documented
+   commands against the intended endpoint in fresh consumers and verify that
+   the installed examples build and work. Report the frameworks, package
+   managers, and endpoints tested, distinguishing local checks, public
+   availability, and planned integrations.
 
 ## Git
 
