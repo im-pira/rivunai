@@ -66,11 +66,17 @@ export function ComponentPreview({
                 }
 
                 if (step.pointer) {
-                    // Motion hover handlers listen for non-touch pointer events.
+                    // React derives enter and leave from over and out events.
                     control.dispatchEvent(
-                        new PointerEvent(`pointer${step.pointer}`, {
-                            pointerType: "mouse",
-                        }),
+                        new PointerEvent(
+                            step.pointer === "enter"
+                                ? "pointerover"
+                                : "pointerout",
+                            {
+                                bubbles: true,
+                                pointerType: "mouse",
+                            },
+                        ),
                     );
                 } else if (step.holdKey) {
                     // A complete hold runs until the component resolves the action.

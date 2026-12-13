@@ -96,8 +96,12 @@ export default function GitHubStarButton({
             <motion.div
                 data-github-star-button
                 style={{ borderRadius: radius, width }}
-                onHoverStart={() => setHovered(true)}
-                onHoverEnd={() => setHovered(false)}
+                // React pointer events also work when the button renders in
+                // another document, where motion's hover gesture cannot attach.
+                onPointerEnter={(event) =>
+                    setHovered(event.pointerType !== "touch")
+                }
+                onPointerLeave={() => setHovered(false)}
                 onFocus={(event) =>
                     setKeyboardFocus(event.target.matches(":focus-visible"))
                 }
