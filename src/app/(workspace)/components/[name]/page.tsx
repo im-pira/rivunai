@@ -1,5 +1,6 @@
 import { LoveTogglePreview } from "./love-toggle-preview";
 import { GlowButtonPreview } from "./glow-button-preview";
+import { DustDeleteButtonPreview } from "./dust-delete-button-preview";
 import { readFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { ChevronRight } from "lucide-react";
@@ -126,6 +127,8 @@ export default async function ComponentPage({ params }: Props) {
                 <h2 className="sr-only">Example</h2>
                 {name === "glow-button" ? (
                     <GlowButtonPreview name={name} code={sourceBlocks} />
+                ) : name === "dust-delete-button" ? (
+                    <DustDeleteButtonPreview name={name} code={sourceBlocks} />
                 ) : name === "love-toggle" ? (
                     <LoveTogglePreview name={name} code={sourceBlocks} />
                 ) : name === "delete-button" ? (

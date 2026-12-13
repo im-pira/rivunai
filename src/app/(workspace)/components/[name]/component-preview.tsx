@@ -24,7 +24,12 @@ export function ComponentPreview({
 }: {
     name: string;
     code: ReactNode;
-    replaySteps: { selector: string; delay: number; pressDuration?: number }[];
+    replaySteps: {
+        selector: string;
+        delay: number;
+        pressDuration?: number;
+        holdKey?: boolean;
+    }[];
     customization?: ReactNode;
     onReset?: () => void;
     children: ReactNode;
@@ -59,7 +64,15 @@ export function ComponentPreview({
                     return;
                 }
 
-                if (step.pressDuration) {
+                if (step.holdKey) {
+                    // A complete hold runs until the component resolves the action.
+                    control.dispatchEvent(
+                        new KeyboardEvent("keydown", {
+                            key: "Enter",
+                            bubbles: true,
+                        }),
+                    );
+                } else if (step.pressDuration) {
                     control.setAttribute("data-demo-pressed", "");
                     const releaseTimer = window.setTimeout(
                         () => control.removeAttribute("data-demo-pressed"),
