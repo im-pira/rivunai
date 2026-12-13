@@ -24,11 +24,12 @@ export function ComponentPreview({
 }: {
     name: string;
     code: ReactNode;
-    replaySteps: {
+    replaySteps: readonly {
         selector: string;
         delay: number;
         pressDuration?: number;
         holdKey?: boolean;
+        pointer?: "enter" | "leave";
     }[];
     customization?: ReactNode;
     onReset?: () => void;
@@ -64,7 +65,14 @@ export function ComponentPreview({
                     return;
                 }
 
-                if (step.holdKey) {
+                if (step.pointer) {
+                    // Motion hover handlers listen for non-touch pointer events.
+                    control.dispatchEvent(
+                        new PointerEvent(`pointer${step.pointer}`, {
+                            pointerType: "mouse",
+                        }),
+                    );
+                } else if (step.holdKey) {
                     // A complete hold runs until the component resolves the action.
                     control.dispatchEvent(
                         new KeyboardEvent("keydown", {

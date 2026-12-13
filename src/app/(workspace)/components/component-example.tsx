@@ -5,6 +5,9 @@ const examples: Record<string, ComponentType> = {
     "dust-delete-button": dynamic(
         () => import("@/examples/dust-delete-button"),
     ),
+    "github-star-button": dynamic(
+        () => import("@/examples/github-star-button"),
+    ),
     "glow-button": dynamic(() => import("@/examples/glow-button")),
     "love-toggle": dynamic(() => import("@/examples/love-toggle")),
     "retro-skeuomo": dynamic(() => import("@/examples/retro-skeuomo")),
