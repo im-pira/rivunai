@@ -7,7 +7,7 @@ import { DetailTabs } from "./detail-tabs";
 import {
     PackageManagerSelect,
     usePackageManager,
-} from "./package-manager-select";
+} from "@/components/site/installation/package-manager-select";
 import styles from "./detail.module.css";
 
 export function InstallationPanel({

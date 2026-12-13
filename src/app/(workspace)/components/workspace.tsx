@@ -39,7 +39,7 @@ export function Workspace({
 }) {
     return (
         <div className={styles.columns} data-wide={gallery || undefined}>
-            <aside className={styles.sidebar}>
+            <aside id="workspace-sidebar" className={styles.sidebar}>
                 <nav aria-label="Component library">
                     {docs && (
                         <details open>

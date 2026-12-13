@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
+import { PreferencesProvider } from "@/components/site/preferences/preferences";
+import { themeScript } from "@/components/site/preferences/theme";
 import { siteDescription, siteUrl } from "@/lib/site";
 import { RouteFade } from "./route-fade";
 
@@ -29,10 +31,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+        <html
+            lang="en"
+            className={`${geist.variable} ${geistMono.variable}`}
+            suppressHydrationWarning
+        >
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+            </head>
             <body>
                 <RouteFade />
-                {children}
+                <PreferencesProvider>{children}</PreferencesProvider>
             </body>
         </html>
     );

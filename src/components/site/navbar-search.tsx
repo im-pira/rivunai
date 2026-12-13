@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { searchComponents, type CatalogItem } from "@/lib/catalog";
+import { canHandleShortcut, matchesCommand } from "@/lib/keyboard-shortcuts";
 import { cn } from "@/lib/utils";
 
 export function NavbarSearch({ items }: { items: CatalogItem[] }) {
@@ -40,10 +41,7 @@ export function NavbarSearch({ items }: { items: CatalogItem[] }) {
 
     useEffect(() => {
         function openWithShortcut(event: KeyboardEvent) {
-            if (
-                !(event.metaKey || event.ctrlKey) ||
-                event.key.toLowerCase() !== "k"
-            )
+            if (!matchesCommand(event, "k") || !canHandleShortcut(event))
                 return;
 
             event.preventDefault();

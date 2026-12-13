@@ -9,6 +9,8 @@ import {
     useSyncExternalStore,
     type KeyboardEvent,
 } from "react";
+import { cn } from "@/lib/utils";
+import { createLocalPreference } from "@/lib/local-preference";
 import styles from "./package-manager-select.module.css";
 
 export const packageManagers = [
@@ -45,54 +47,32 @@ export const packageManagers = [
 type PackageManager = (typeof packageManagers)[number];
 
 // One choice shared by every command, on every page and in every tab.
-const storageKey = "rivunai:package-manager";
-const changes = new EventTarget();
-
-function readChoice(): PackageManager {
-    try {
-        const id = localStorage.getItem(storageKey);
-        return (
-            packageManagers.find((manager) => manager.id === id) ??
-            packageManagers[1]
-        );
-    } catch {
-        return packageManagers[1];
-    }
-}
-
-function subscribe(notify: () => void) {
-    changes.addEventListener("change", notify);
-    window.addEventListener("storage", notify);
-    return () => {
-        changes.removeEventListener("change", notify);
-        window.removeEventListener("storage", notify);
-    };
-}
-
-function select(manager: PackageManager) {
-    try {
-        localStorage.setItem(storageKey, manager.id);
-    } catch {
-        // Storage can be blocked; the choice still applies until reload.
-    }
-    changes.dispatchEvent(new Event("change"));
-}
+const preference = createLocalPreference<PackageManager>(
+    "rivunai:package-manager",
+    packageManagers[1],
+    (id) =>
+        packageManagers.find((manager) => manager.id === id) ??
+        packageManagers[1],
+    (manager) => manager.id,
+);
 
 export function usePackageManager() {
     const manager = useSyncExternalStore(
-        subscribe,
-        readChoice,
-        () => packageManagers[1],
+        preference.subscribe,
+        preference.read,
+        preference.readServer,
     );
-    return [manager, select] as const;
+    return [manager, preference.write] as const;
 }
 
 export function PackageManagerSelect({
     value,
     onChange,
+    className,
 }: {
     value: PackageManager;
     onChange: (manager: PackageManager) => void;
+    className?: string;
 }) {
     const id = useId();
     const labelId = `${id}-label`;
@@ -171,7 +151,7 @@ export function PackageManagerSelect({
 
     return (
         <div
-            className={styles.select}
+            className={cn(styles.select, className)}
             onBlur={(event) => {
                 if (
                     !event.currentTarget.contains(event.relatedTarget) &&
