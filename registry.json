@@ -436,6 +436,27 @@
                     "target": "@components/rivunai/love-toggle/love-toggle.css"
                 }
             ]
+        },
+        {
+            "name": "glow-button",
+            "type": "registry:component",
+            "title": "Glow Button",
+            "description": "A dark button with a multicolor rim that orbits on hover.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/glow-button/glow-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/glow-button/glow-button.tsx"
+                },
+                {
+                    "path": "src/registry/glow-button/glow-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/glow-button/glow-button.css"
+                }
+            ]
         }
     ]
 }

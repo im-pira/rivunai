@@ -1,4 +1,5 @@
 import type { LoveToggleProps } from "@/registry/love-toggle/love-toggle";
+import type { GlowButtonProps } from "@/registry/glow-button/glow-button";
 import { retroDefaults } from "@/registry/retro-skeuomo/retro-defaults";
 import type { RetroSkeuomoProps } from "@/registry/retro-skeuomo/retro-skeuomo";
 import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
@@ -336,6 +337,34 @@ export const componentNotes: Record<
                 description: "Called with the new state after each toggle.",
             },
         } satisfies Partial<Record<keyof LoveToggleProps, PropNote>>,
+    },
+    "glow-button": {
+        useCases: [
+            "Highlight a primary action on a dark surface.",
+            "Pass native button props such as onClick, disabled, or type. The orbit runs on fine pointers with motion enabled.",
+        ],
+        props: {
+            radius: {
+                type: 'CSSProperties["borderRadius"]',
+                defaultValue: "9999px",
+                description: "Corner radius in pixels or a CSS length.",
+            },
+            animationDurationMs: {
+                type: "number",
+                defaultValue: 2400,
+                description: "Time in milliseconds for one orbit.",
+            },
+            glowIntensity: {
+                type: "number",
+                defaultValue: 0.85,
+                description: "Opacity of the blurred rim from 0 to 1.",
+            },
+            children: {
+                type: "ReactNode",
+                defaultValue: "Get started",
+                description: "Content inside the button.",
+            },
+        } satisfies Partial<Record<keyof GlowButtonProps, PropNote>>,
     },
     "delete-button": {
         useCases: [
