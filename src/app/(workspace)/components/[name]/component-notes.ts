@@ -1,3 +1,7 @@
+import type { LoveToggleProps } from "@/registry/love-toggle/love-toggle";
+import type { GlowButtonProps } from "@/registry/glow-button/glow-button";
+import type { GitHubStarButtonProps } from "@/registry/github-star-button/github-star-button";
+import type { DustDeleteButtonProps } from "@/registry/dust-delete-button/dust-delete-button";
 import { retroDefaults } from "@/registry/retro-skeuomo/retro-defaults";
 import type { RetroSkeuomoProps } from "@/registry/retro-skeuomo/retro-skeuomo";
 import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
@@ -318,6 +322,110 @@ export const componentNotes: Record<
         props: Record<string, PropNote>;
     }
 > = {
+    "love-toggle": {
+        useCases: [
+            "Mark a post as liked or save an item to a collection.",
+            "Use onCheckedChange to sync the selection with your application.",
+        ],
+        props: {
+            defaultChecked: {
+                type: "boolean",
+                defaultValue: true,
+                description: "Initial pressed state.",
+            },
+            onCheckedChange: {
+                type: "(checked: boolean) => void",
+                defaultValue: undefined,
+                description: "Called with the new state after each toggle.",
+            },
+        } satisfies Partial<Record<keyof LoveToggleProps, PropNote>>,
+    },
+    "glow-button": {
+        useCases: [
+            "Highlight a primary action on a dark surface.",
+            "Pass native button props such as onClick, disabled, or type. The orbit runs on fine pointers with motion enabled.",
+        ],
+        props: {
+            radius: {
+                type: 'CSSProperties["borderRadius"]',
+                defaultValue: "9999px",
+                description: "Corner radius in pixels or a CSS length.",
+            },
+            animationDurationMs: {
+                type: "number",
+                defaultValue: 2400,
+                description: "Time in milliseconds for one orbit.",
+            },
+            glowIntensity: {
+                type: "number",
+                defaultValue: 0.85,
+                description: "Opacity of the blurred rim from 0 to 1.",
+            },
+            children: {
+                type: "ReactNode",
+                defaultValue: "Get started",
+                description: "Content inside the button.",
+            },
+        } satisfies Partial<Record<keyof GlowButtonProps, PropNote>>,
+    },
+    "github-star-button": {
+        useCases: [
+            "Link to a repository from a header or hero with a compact, expanding pill.",
+            "The star toggle is a local preview and never calls GitHub. Use onStarredChange to connect it to your own flow. It expands on hover or keyboard focus, and stays expanded on touch devices.",
+        ],
+        props: {
+            repositoryUrl: {
+                type: "string",
+                defaultValue: undefined,
+                description: "Required. Repository URL the GitHub link opens.",
+            },
+            radius: {
+                type: 'CSSProperties["borderRadius"]',
+                defaultValue: 9999,
+                description: "Corner radius in pixels or a CSS length.",
+            },
+            defaultStarred: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Initial local star state.",
+            },
+            onStarredChange: {
+                type: "(starred: boolean) => void",
+                defaultValue: undefined,
+                description: "Called with the new state after each toggle.",
+            },
+        } satisfies Partial<Record<keyof GitHubStarButtonProps, PropNote>>,
+    },
+    "dust-delete-button": {
+        useCases: [
+            "Hold with a pointer, Space, or Enter to confirm. Release early or press Escape to cancel.",
+            "Return a promise from onDelete to show progress. Reject it to show an error and allow another attempt.",
+        ],
+        props: {
+            radius: {
+                type: 'CSSProperties["borderRadius"]',
+                defaultValue: 9,
+                description: "Corner radius in pixels or a CSS length.",
+            },
+            holdDurationMs: {
+                type: "number",
+                defaultValue: 1100,
+                description: "Continuous hold required in milliseconds.",
+            },
+            labels: {
+                type: 'Partial<Record<"trigger" | "pending" | "deleted" | "error", string>>',
+                defaultValue:
+                    "Delete / Deleting… / Deleted / Couldn’t delete. Try again.",
+                description: "Override individual status messages.",
+            },
+            onDelete: {
+                type: "() => void | Promise<void>",
+                defaultValue: undefined,
+                description:
+                    "Runs once the hold completes. Without a callback the animation runs locally.",
+            },
+        } satisfies Partial<Record<keyof DustDeleteButtonProps, PropNote>>,
+    },
     "delete-button": {
         useCases: [
             "Confirm removal of an item in a list without opening a separate dialog.",
