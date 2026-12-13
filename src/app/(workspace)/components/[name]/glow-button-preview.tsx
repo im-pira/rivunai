@@ -12,7 +12,6 @@ export function GlowButtonPreview({
 }) {
     const [animationDurationMs, setAnimationDurationMs] = useState(2400);
     const [glowIntensity, setGlowIntensity] = useState(0.85);
-    const [disabled, setDisabled] = useState(false);
     return (
         <ComponentPreview
             name={name}
@@ -21,7 +20,6 @@ export function GlowButtonPreview({
             onReset={() => {
                 setAnimationDurationMs(2400);
                 setGlowIntensity(0.85);
-                setDisabled(false);
             }}
             customization={
                 <>
@@ -69,23 +67,12 @@ export function GlowButtonPreview({
                             }
                         />
                     </label>
-                    <label>
-                        Disabled
-                        <input
-                            type="checkbox"
-                            checked={disabled}
-                            onChange={(event) =>
-                                setDisabled(event.target.checked)
-                            }
-                        />
-                    </label>
                 </>
             }
         >
             <GlowButtonExample
                 animationDurationMs={animationDurationMs}
                 glowIntensity={glowIntensity}
-                disabled={disabled}
             />
         </ComponentPreview>
     );

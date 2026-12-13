@@ -25,8 +25,8 @@ export function ComponentPreview({
     name: string;
     code: ReactNode;
     replaySteps: { selector: string; delay: number; pressDuration?: number }[];
-    customization: ReactNode;
-    onReset: () => void;
+    customization?: ReactNode;
+    onReset?: () => void;
     children: ReactNode;
 }) {
     const [mobile, setMobile] = useState(false);
@@ -216,24 +216,26 @@ export function ComponentPreview({
                                 >
                                     <Fragment key={replay}>{children}</Fragment>
                                 </PreviewViewport>
-                                <fieldset className={styles.customize}>
-                                    <legend className="sr-only">
-                                        Customize preview
-                                    </legend>
-                                    <div className={styles.customizeHeader}>
-                                        <span>Customize</span>
-                                        <button
-                                            type="button"
-                                            className={styles.reset}
-                                            onClick={onReset}
-                                        >
-                                            Reset
-                                        </button>
-                                    </div>
-                                    <div className={styles.properties}>
-                                        {customization}
-                                    </div>
-                                </fieldset>
+                                {customization && (
+                                    <fieldset className={styles.customize}>
+                                        <legend className="sr-only">
+                                            Customize preview
+                                        </legend>
+                                        <div className={styles.customizeHeader}>
+                                            <span>Customize</span>
+                                            <button
+                                                type="button"
+                                                className={styles.reset}
+                                                onClick={onReset}
+                                            >
+                                                Reset
+                                            </button>
+                                        </div>
+                                        <div className={styles.properties}>
+                                            {customization}
+                                        </div>
+                                    </fieldset>
+                                )}
                             </>
                         ),
                     },
