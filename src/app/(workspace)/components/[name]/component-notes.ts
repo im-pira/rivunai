@@ -1,5 +1,6 @@
 import type { LoveToggleProps } from "@/registry/love-toggle/love-toggle";
 import type { GlowButtonProps } from "@/registry/glow-button/glow-button";
+import type { DustDeleteButtonProps } from "@/registry/dust-delete-button/dust-delete-button";
 import { retroDefaults } from "@/registry/retro-skeuomo/retro-defaults";
 import type { RetroSkeuomoProps } from "@/registry/retro-skeuomo/retro-skeuomo";
 import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
@@ -365,6 +366,36 @@ export const componentNotes: Record<
                 description: "Content inside the button.",
             },
         } satisfies Partial<Record<keyof GlowButtonProps, PropNote>>,
+    },
+    "dust-delete-button": {
+        useCases: [
+            "Hold with a pointer, Space, or Enter to confirm. Release early or press Escape to cancel.",
+            "Return a promise from onDelete to show progress. Reject it to show an error and allow another attempt.",
+        ],
+        props: {
+            radius: {
+                type: 'CSSProperties["borderRadius"]',
+                defaultValue: 9,
+                description: "Corner radius in pixels or a CSS length.",
+            },
+            holdDurationMs: {
+                type: "number",
+                defaultValue: 1100,
+                description: "Continuous hold required in milliseconds.",
+            },
+            labels: {
+                type: 'Partial<Record<"trigger" | "pending" | "deleted" | "error", string>>',
+                defaultValue:
+                    "Delete / Deleting… / Deleted / Couldn’t delete. Try again.",
+                description: "Override individual status messages.",
+            },
+            onDelete: {
+                type: "() => void | Promise<void>",
+                defaultValue: undefined,
+                description:
+                    "Runs once the hold completes. Without a callback the animation runs locally.",
+            },
+        } satisfies Partial<Record<keyof DustDeleteButtonProps, PropNote>>,
     },
     "delete-button": {
         useCases: [

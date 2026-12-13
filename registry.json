@@ -457,6 +457,32 @@
                     "target": "@components/rivunai/glow-button/glow-button.css"
                 }
             ]
+        },
+        {
+            "name": "dust-delete-button",
+            "type": "registry:component",
+            "title": "Dust Delete Button",
+            "description": "A hold-to-delete button with a rising wave and a particle dissolve.",
+            "categories": ["buttons"],
+            "dependencies": ["motion@^13.1.1", "lucide-react@^1.84.0"],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/dust-delete-button/dust-delete-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/dust-delete-button/dust-delete-button.tsx"
+                },
+                {
+                    "path": "src/registry/dust-delete-button/dust-delete-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/dust-delete-button/dust-delete-button.css"
+                },
+                {
+                    "path": "src/registry/dust-delete-button/dust-particles.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/dust-delete-button/dust-particles.tsx"
+                }
+            ]
         }
     ]
 }
