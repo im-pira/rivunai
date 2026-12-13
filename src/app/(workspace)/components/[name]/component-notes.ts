@@ -1,5 +1,6 @@
 import type { LoveToggleProps } from "@/registry/love-toggle/love-toggle";
 import type { GlowButtonProps } from "@/registry/glow-button/glow-button";
+import type { GitHubStarButtonProps } from "@/registry/github-star-button/github-star-button";
 import type { DustDeleteButtonProps } from "@/registry/dust-delete-button/dust-delete-button";
 import { retroDefaults } from "@/registry/retro-skeuomo/retro-defaults";
 import type { RetroSkeuomoProps } from "@/registry/retro-skeuomo/retro-skeuomo";
@@ -366,6 +367,34 @@ export const componentNotes: Record<
                 description: "Content inside the button.",
             },
         } satisfies Partial<Record<keyof GlowButtonProps, PropNote>>,
+    },
+    "github-star-button": {
+        useCases: [
+            "Link to a repository from a header or hero with a compact, expanding pill.",
+            "The star toggle is a local preview and never calls GitHub. Use onStarredChange to connect it to your own flow. It expands on hover or keyboard focus, and stays expanded on touch devices.",
+        ],
+        props: {
+            repositoryUrl: {
+                type: "string",
+                defaultValue: undefined,
+                description: "Required. Repository URL the GitHub link opens.",
+            },
+            radius: {
+                type: 'CSSProperties["borderRadius"]',
+                defaultValue: 9999,
+                description: "Corner radius in pixels or a CSS length.",
+            },
+            defaultStarred: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Initial local star state.",
+            },
+            onStarredChange: {
+                type: "(starred: boolean) => void",
+                defaultValue: undefined,
+                description: "Called with the new state after each toggle.",
+            },
+        } satisfies Partial<Record<keyof GitHubStarButtonProps, PropNote>>,
     },
     "dust-delete-button": {
         useCases: [

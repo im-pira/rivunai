@@ -483,6 +483,27 @@
                     "target": "@components/rivunai/dust-delete-button/dust-particles.tsx"
                 }
             ]
+        },
+        {
+            "name": "github-star-button",
+            "type": "registry:component",
+            "title": "GitHub Star Button",
+            "description": "A GitHub link pill that expands to reveal a star toggle with a spark burst.",
+            "categories": ["buttons"],
+            "dependencies": ["motion@^13.1.1"],
+            "docs": "Requires a React project configured with Tailwind CSS v4. The star toggle is local and does not call GitHub.",
+            "files": [
+                {
+                    "path": "src/registry/github-star-button/github-star-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/github-star-button/github-star-button.tsx"
+                },
+                {
+                    "path": "src/registry/github-star-button/github-star-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/github-star-button/github-star-button.css"
+                }
+            ]
         }
     ]
 }
