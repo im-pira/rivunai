@@ -1,3 +1,4 @@
+import { LoveTogglePreview } from "./love-toggle-preview";
 import { readFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { ChevronRight } from "lucide-react";
@@ -122,7 +123,9 @@ export default async function ComponentPage({ params }: Props) {
             </div>
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
-                {name === "delete-button" ? (
+                {name === "love-toggle" ? (
+                    <LoveTogglePreview name={name} code={sourceBlocks} />
+                ) : name === "delete-button" ? (
                     <DeleteButtonPreview name={name} code={sourceBlocks} />
                 ) : name === "switch-button" ? (
                     <SwitchButtonPreview name={name} code={sourceBlocks} />
