@@ -1,3 +1,4 @@
+import type { LoveToggleProps } from "@/registry/love-toggle/love-toggle";
 import { retroDefaults } from "@/registry/retro-skeuomo/retro-defaults";
 import type { RetroSkeuomoProps } from "@/registry/retro-skeuomo/retro-skeuomo";
 import { pixelDefaults } from "@/registry/pixel-button/pixel-defaults";
@@ -318,6 +319,24 @@ export const componentNotes: Record<
         props: Record<string, PropNote>;
     }
 > = {
+    "love-toggle": {
+        useCases: [
+            "Mark a post as liked or save an item to a collection.",
+            "Use onCheckedChange to sync the selection with your application.",
+        ],
+        props: {
+            defaultChecked: {
+                type: "boolean",
+                defaultValue: true,
+                description: "Initial pressed state.",
+            },
+            onCheckedChange: {
+                type: "(checked: boolean) => void",
+                defaultValue: undefined,
+                description: "Called with the new state after each toggle.",
+            },
+        } satisfies Partial<Record<keyof LoveToggleProps, PropNote>>,
+    },
     "delete-button": {
         useCases: [
             "Confirm removal of an item in a list without opening a separate dialog.",

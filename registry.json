@@ -415,6 +415,27 @@
                     "target": "@components/rivunai/retro-skeuomo/components/speaker.tsx"
                 }
             ]
+        },
+        {
+            "name": "love-toggle",
+            "type": "registry:component",
+            "title": "Love Toggle",
+            "description": "A heart-shaped toggle with a sliding knob and a pink gradient fill.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/love-toggle/love-toggle.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/love-toggle/love-toggle.tsx"
+                },
+                {
+                    "path": "src/registry/love-toggle/love-toggle.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/love-toggle/love-toggle.css"
+                }
+            ]
         }
     ]
 }
