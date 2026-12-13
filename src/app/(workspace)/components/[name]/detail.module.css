@@ -771,3 +771,13 @@
             color 140ms ease;
     }
 }
+
+.frameCanvas :global(.glow-button)[data-demo-pressed] > span:first-child {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .frameCanvas :global(.glow-button)[data-demo-pressed] :global(.glow-button-rim)::before {
+        animation-play-state: running;
+    }
+}

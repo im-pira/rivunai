@@ -415,6 +415,95 @@
                     "target": "@components/rivunai/retro-skeuomo/components/speaker.tsx"
                 }
             ]
+        },
+        {
+            "name": "love-toggle",
+            "type": "registry:component",
+            "title": "Love Toggle",
+            "description": "A heart-shaped toggle with a sliding knob and a pink gradient fill.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/love-toggle/love-toggle.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/love-toggle/love-toggle.tsx"
+                },
+                {
+                    "path": "src/registry/love-toggle/love-toggle.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/love-toggle/love-toggle.css"
+                }
+            ]
+        },
+        {
+            "name": "glow-button",
+            "type": "registry:component",
+            "title": "Glow Button",
+            "description": "A dark button with a multicolor rim that orbits on hover.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/glow-button/glow-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/glow-button/glow-button.tsx"
+                },
+                {
+                    "path": "src/registry/glow-button/glow-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/glow-button/glow-button.css"
+                }
+            ]
+        },
+        {
+            "name": "dust-delete-button",
+            "type": "registry:component",
+            "title": "Dust Delete Button",
+            "description": "A hold-to-delete button with a rising wave and a particle dissolve.",
+            "categories": ["buttons"],
+            "dependencies": ["motion@^13.1.1", "lucide-react@^1.84.0"],
+            "docs": "Requires a React project configured with Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/dust-delete-button/dust-delete-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/dust-delete-button/dust-delete-button.tsx"
+                },
+                {
+                    "path": "src/registry/dust-delete-button/dust-delete-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/dust-delete-button/dust-delete-button.css"
+                },
+                {
+                    "path": "src/registry/dust-delete-button/dust-particles.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/dust-delete-button/dust-particles.tsx"
+                }
+            ]
+        },
+        {
+            "name": "github-star-button",
+            "type": "registry:component",
+            "title": "GitHub Star Button",
+            "description": "A GitHub link pill that expands to reveal a star toggle with a spark burst.",
+            "categories": ["buttons"],
+            "dependencies": ["motion@^13.1.1"],
+            "docs": "Requires a React project configured with Tailwind CSS v4. The star toggle is local and does not call GitHub.",
+            "files": [
+                {
+                    "path": "src/registry/github-star-button/github-star-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/github-star-button/github-star-button.tsx"
+                },
+                {
+                    "path": "src/registry/github-star-button/github-star-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/github-star-button/github-star-button.css"
+                }
+            ]
         }
     ]
 }

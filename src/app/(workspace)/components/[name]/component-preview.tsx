@@ -24,9 +24,15 @@ export function ComponentPreview({
 }: {
     name: string;
     code: ReactNode;
-    replaySteps: { selector: string; delay: number; pressDuration?: number }[];
-    customization: ReactNode;
-    onReset: () => void;
+    replaySteps: readonly {
+        selector: string;
+        delay: number;
+        pressDuration?: number;
+        holdKey?: boolean;
+        pointer?: "enter" | "leave";
+    }[];
+    customization?: ReactNode;
+    onReset?: () => void;
     children: ReactNode;
 }) {
     const [mobile, setMobile] = useState(false);
@@ -59,7 +65,28 @@ export function ComponentPreview({
                     return;
                 }
 
-                if (step.pressDuration) {
+                if (step.pointer) {
+                    // React derives enter and leave from over and out events.
+                    control.dispatchEvent(
+                        new PointerEvent(
+                            step.pointer === "enter"
+                                ? "pointerover"
+                                : "pointerout",
+                            {
+                                bubbles: true,
+                                pointerType: "mouse",
+                            },
+                        ),
+                    );
+                } else if (step.holdKey) {
+                    // A complete hold runs until the component resolves the action.
+                    control.dispatchEvent(
+                        new KeyboardEvent("keydown", {
+                            key: "Enter",
+                            bubbles: true,
+                        }),
+                    );
+                } else if (step.pressDuration) {
                     control.setAttribute("data-demo-pressed", "");
                     const releaseTimer = window.setTimeout(
                         () => control.removeAttribute("data-demo-pressed"),
@@ -216,24 +243,26 @@ export function ComponentPreview({
                                 >
                                     <Fragment key={replay}>{children}</Fragment>
                                 </PreviewViewport>
-                                <fieldset className={styles.customize}>
-                                    <legend className="sr-only">
-                                        Customize preview
-                                    </legend>
-                                    <div className={styles.customizeHeader}>
-                                        <span>Customize</span>
-                                        <button
-                                            type="button"
-                                            className={styles.reset}
-                                            onClick={onReset}
-                                        >
-                                            Reset
-                                        </button>
-                                    </div>
-                                    <div className={styles.properties}>
-                                        {customization}
-                                    </div>
-                                </fieldset>
+                                {customization && (
+                                    <fieldset className={styles.customize}>
+                                        <legend className="sr-only">
+                                            Customize preview
+                                        </legend>
+                                        <div className={styles.customizeHeader}>
+                                            <span>Customize</span>
+                                            <button
+                                                type="button"
+                                                className={styles.reset}
+                                                onClick={onReset}
+                                            >
+                                                Reset
+                                            </button>
+                                        </div>
+                                        <div className={styles.properties}>
+                                            {customization}
+                                        </div>
+                                    </fieldset>
+                                )}
                             </>
                         ),
                     },

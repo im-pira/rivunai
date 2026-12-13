@@ -153,9 +153,24 @@ export default function GettingStartedPage() {
                                 source={tsconfig}
                             />
                             <p>
-                                Add the same <code>paths</code> line inside{" "}
-                                <code>compilerOptions</code> in{" "}
-                                <code>tsconfig.app.json</code>.
+                                Vite&apos;s build runs <code>tsc -b</code>,
+                                which reads <code>tsconfig.app.json</code>, so
+                                add the same <code>paths</code> entry inside its{" "}
+                                <code>compilerOptions</code> too. Without it the
+                                build fails with TS2307 for{" "}
+                                <code>@/components/…</code> imports.
+                            </p>
+                            <CodeBlock
+                                label="tsconfig.app.json"
+                                source={`{
+    "compilerOptions": {
+        "paths": { "@/*": ["./src/*"] }
+    }
+}`}
+                            />
+                            <p>
+                                Keep the other options already in that file;
+                                only add <code>paths</code>.
                             </p>
                             <h3>Set up, add a component, and run</h3>
                             <p>
