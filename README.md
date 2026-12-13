@@ -29,7 +29,7 @@ Claude Code only. A machine-readable summary is served at
 
 ## Local development
 
-Use Node.js 20.9 or later and pnpm.
+Use Node.js 22 (see `.nvmrc`) and pnpm.
 
 ```sh
 pnpm install
