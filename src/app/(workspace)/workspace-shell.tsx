@@ -4,7 +4,9 @@ import { PanelLeft, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+    createContext,
     useCallback,
+    useContext,
     useEffect,
     useRef,
     useSyncExternalStore,
@@ -29,12 +31,25 @@ const links = [
 ];
 
 const sidebarId = "workspace-sidebar";
+const SidebarCollapsedContext = createContext(false);
 const sidebarPreference = createLocalPreference(
     "rivunai:sidebar-collapsed",
     false,
     (value) => value === "true",
     String,
 );
+
+export function WorkspaceSidebar({ children }: { children: ReactNode }) {
+    const collapsed = useContext(SidebarCollapsedContext);
+
+    return (
+        <div className={styles.sidebarPane} inert={collapsed}>
+            <aside id={sidebarId} className={styles.sidebar}>
+                {children}
+            </aside>
+        </div>
+    );
+}
 
 export function WorkspaceShell({
     items,
@@ -150,7 +165,9 @@ export function WorkspaceShell({
                     />
                 </div>
             </header>
-            {children}
+            <SidebarCollapsedContext value={collapsed}>
+                {children}
+            </SidebarCollapsedContext>
         </div>
     );
 }

@@ -7,6 +7,7 @@ import {
     type CatalogItem,
 } from "@/lib/catalog";
 import { docsPages } from "../docs/pages";
+import { WorkspaceSidebar } from "../workspace-shell";
 import { FavouriteComponents } from "./favourite-components";
 import { SectionContents } from "./section-contents";
 import styles from "../workspace.module.css";
@@ -39,7 +40,7 @@ export function Workspace({
 }) {
     return (
         <div className={styles.columns} data-wide={gallery || undefined}>
-            <aside id="workspace-sidebar" className={styles.sidebar}>
+            <WorkspaceSidebar>
                 <nav aria-label="Component library">
                     {docs && (
                         <details open>
@@ -108,7 +109,7 @@ export function Workspace({
                         </details>
                     ))}
                 </nav>
-            </aside>
+            </WorkspaceSidebar>
             <main
                 className={styles.main}
                 data-component-detail={trackSections || undefined}
