@@ -1,7 +1,16 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
+import { ButtonStage, isFinalizedButton } from "./button-stage";
 
 const examples: Record<string, ComponentType> = {
+    "submit-button": dynamic(() => import("@/examples/submit-button")),
+    "prismatic-glow-button": dynamic(
+        () => import("@/examples/prismatic-glow-button"),
+    ),
+    "morphing-music-button": dynamic(
+        () => import("@/examples/morphing-music-button"),
+    ),
+
     "dust-delete-button": dynamic(
         () => import("@/examples/dust-delete-button"),
     ),
@@ -32,5 +41,11 @@ export function ComponentExample({ name }: { name: string }) {
 
     if (!Example) throw new Error(`Missing component example: ${name}`);
 
-    return <Example />;
+    return isFinalizedButton(name) ? (
+        <ButtonStage name={name}>
+            <Example />
+        </ButtonStage>
+    ) : (
+        <Example />
+    );
 }
