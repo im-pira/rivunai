@@ -1,0 +1,124 @@
+.dialog {
+    --dialog-top: min(15dvh, 6rem);
+    --dialog-width: 25rem;
+    --dialog-line: color-mix(in srgb, var(--border) 68%, var(--background));
+}
+
+.heading,
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+}
+
+.heading {
+    min-height: 3.25rem;
+    padding-inline: 1rem 0.75rem;
+    border-bottom: 1px solid var(--dialog-line);
+}
+
+.heading h2 {
+    font-size: 0.9375rem;
+    font-weight: 550;
+}
+
+.close {
+    display: grid;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    border-radius: var(--radius-control);
+    color: var(--muted-foreground);
+    cursor: pointer;
+}
+
+.close:hover,
+.footer button:hover {
+    background: var(--surface-hover);
+    color: var(--foreground);
+}
+
+.rows {
+    padding: 0.375rem;
+}
+
+.rows .row {
+    min-height: 2.875rem;
+    margin: 0;
+    padding: 0.375rem 0.625rem;
+    color: var(--foreground);
+    font-size: 0.8125rem;
+}
+
+.row select {
+    min-width: 6.125rem;
+    min-height: 2rem;
+    padding-inline: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    background: var(--background);
+    cursor: pointer;
+}
+
+.row select:hover,
+.shortcutsButton:hover {
+    background: var(--surface-raised);
+}
+
+.shortcutsButton {
+    width: 100%;
+    border-radius: var(--radius-control);
+    text-align: start;
+    cursor: pointer;
+}
+
+.shortcutsButton svg {
+    color: var(--muted-foreground);
+}
+
+.keys {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.keys kbd {
+    display: inline-block;
+    padding: 0.125rem 0.3125rem;
+    border: 1px solid var(--dialog-line);
+    border-radius: 0.3125rem;
+    background: var(--surface);
+    color: var(--muted-foreground);
+    font:
+        0.6875rem var(--font-geist-mono),
+        monospace;
+    white-space: nowrap;
+}
+
+.footer {
+    padding: 0.375rem;
+    border-top: 1px solid var(--dialog-line);
+}
+
+.footer button {
+    display: flex;
+    min-height: 2rem;
+    align-items: center;
+    gap: 0.375rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-control);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.close:focus-visible,
+.row select:focus-visible,
+.shortcutsButton:focus-visible,
+.footer button:focus-visible {
+    outline: 1px solid var(--focus-ring);
+    outline-offset: -1px;
+}

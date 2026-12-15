@@ -72,7 +72,7 @@ export default function PixelButton({
                 onClick={play}
                 style={{ backgroundColor: color, ...palette } as CSSProperties}
                 className="
-        relative h-[130px] w-[400px] shrink-0 [zoom:min(1,calc((100cqw_-_48px)/400px))] overflow-hidden rounded-[30px]
+        relative h-[130px] w-[400px] shrink-0 [zoom:min(0.45,calc((100cqw_-_48px)/400px))] overflow-hidden rounded-[30px]
         shadow-[0_30px_60px_-24px_rgba(0,0,0,.35),0_12px_24px_-16px_rgba(0,0,0,.28),inset_0_1px_0_rgba(255,255,255,.35),inset_0_-2px_4px_rgba(0,0,0,.12)]
         transition-transform duration-150
         ease-[cubic-bezier(.23,1,.32,1)]

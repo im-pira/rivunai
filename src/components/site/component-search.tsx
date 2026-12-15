@@ -10,6 +10,8 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { searchComponents, type CatalogItem } from "@/lib/catalog";
+import { canHandleShortcut, matchesCommand } from "@/lib/keyboard-shortcuts";
+import dialogStyles from "./dialog.module.css";
 import styles from "./component-search.module.css";
 
 const SUGGESTION_COUNT = 4;
@@ -47,11 +49,12 @@ export function ComponentSearch({
     useEffect(() => {
         function openWithShortcut(event: KeyboardEvent) {
             if (
-                !(event.metaKey || event.ctrlKey) ||
-                event.key.toLowerCase() !== "k"
+                !matchesCommand(event, "k") ||
+                !canHandleShortcut(event, dialog.current)
             )
                 return;
             event.preventDefault();
+            if (event.repeat) return;
             openSearch(false);
         }
 
@@ -94,8 +97,17 @@ export function ComponentSearch({
             </button>
             <dialog
                 ref={dialog}
-                className={styles.searchDialog}
+                className={`${dialogStyles.dialog} ${styles.searchDialog}`}
                 aria-label="Search components"
+                onKeyDown={(event) => {
+                    if (event.key !== "Escape" || event.nativeEvent.isComposing)
+                        return;
+
+                    // A search input can consume Escape to clear its value.
+                    event.preventDefault();
+                    event.currentTarget.removeAttribute("data-animate");
+                    event.currentTarget.close();
+                }}
                 onCancel={() => dialog.current?.removeAttribute("data-animate")}
                 onClick={(event) => {
                     if (event.target === event.currentTarget)
