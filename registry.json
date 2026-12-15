@@ -504,6 +504,109 @@
                     "target": "@components/rivunai/github-star-button/github-star-button.css"
                 }
             ]
+        },
+        {
+            "name": "submit-button",
+            "type": "registry:component",
+            "title": "Submit Button",
+            "description": "A rolling submit button with animated loading dots, a success check, and confetti.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires React 19. Pass an async onSubmit handler to run your own submission.",
+            "files": [
+                {
+                    "path": "src/registry/submit-button/submit-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/submit-button/submit-button.tsx"
+                },
+                {
+                    "path": "src/registry/submit-button/manrope-ofl.txt",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/submit-button/manrope-ofl.txt"
+                },
+                {
+                    "path": "src/registry/submit-button/manrope.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/submit-button/manrope.css"
+                },
+                {
+                    "path": "src/registry/submit-button/submit-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/submit-button/submit-button.css"
+                }
+            ]
+        },
+        {
+            "name": "prismatic-glow-button",
+            "type": "registry:component",
+            "title": "Prismatic Glow Button",
+            "description": "A dimensional icon button with a moving spectrum of light and an optional pressed state.",
+            "categories": ["buttons"],
+            "dependencies": [],
+            "docs": "Requires React 19 and a browser with Canvas 2D support.",
+            "files": [
+                {
+                    "path": "src/registry/prismatic-glow-button/prismatic-glow-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/prismatic-glow-button/prismatic-glow-button.tsx"
+                },
+                {
+                    "path": "src/registry/prismatic-glow-button/prismatic-glow-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/prismatic-glow-button/prismatic-glow-button.css"
+                },
+                {
+                    "path": "src/registry/prismatic-glow-button/prismatic-light.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/prismatic-glow-button/prismatic-light.tsx"
+                }
+            ]
+        },
+        {
+            "name": "morphing-music-button",
+            "type": "registry:component",
+            "title": "Morphing Music Button",
+            "description": "An animated gradient button that unfolds into a compact music player with local audio.",
+            "categories": ["buttons", "media"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19. The bundled tracks play locally. Play starts on user interaction.",
+            "files": [
+                {
+                    "path": "src/registry/morphing-music-button/morphing-music-button.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/morphing-music-button/morphing-music-button.tsx"
+                },
+                {
+                    "path": "src/registry/morphing-music-button/loops.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/morphing-music-button/loops.ts"
+                },
+                {
+                    "path": "src/registry/morphing-music-button/manrope-ofl.txt",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/morphing-music-button/manrope-ofl.txt"
+                },
+                {
+                    "path": "src/registry/morphing-music-button/manrope.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/morphing-music-button/manrope.css"
+                },
+                {
+                    "path": "src/registry/morphing-music-button/morphing-music-button.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/morphing-music-button/morphing-music-button.css"
+                },
+                {
+                    "path": "src/registry/morphing-music-button/playlist.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/morphing-music-button/playlist.ts"
+                },
+                {
+                    "path": "src/registry/morphing-music-button/use-playback.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/morphing-music-button/use-playback.ts"
+                }
+            ]
         }
     ]
 }

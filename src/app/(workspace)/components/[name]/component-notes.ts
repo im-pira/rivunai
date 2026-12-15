@@ -322,6 +322,113 @@ export const componentNotes: Record<
         props: Record<string, PropNote>;
     }
 > = {
+    "submit-button": {
+        useCases: [
+            "Show progress and confirmation when saving a form or sending a request.",
+            "Pass onSubmit for async work. The loading animation runs for at least 2,450 ms. A rejected submission returns to idle and calls onSubmitError.",
+            "For native forms, pass type=submit and use the form's onSubmit handler. The built-in sequence runs independently when the button has no onSubmit callback.",
+        ],
+        props: {
+            label: {
+                type: "string",
+                defaultValue: "Submit",
+                description: "Visible idle label and default accessible name.",
+            },
+            successLabel: {
+                type: "string",
+                defaultValue: "Success",
+                description: "Visible success label and announcement.",
+            },
+            onSubmit: {
+                type: "() => void | Promise<void>",
+                description:
+                    "Runs once per activation. Resolving starts the success sequence after the minimum loading time.",
+            },
+            onSubmitError: {
+                type: "(error: unknown) => void",
+                description:
+                    "Receives a thrown error or rejected submission so the application can display feedback.",
+            },
+            type: {
+                type: '"button" | "submit" | "reset"',
+                defaultValue: "button",
+                description:
+                    "Native button type. Native button props and refs are forwarded.",
+            },
+        },
+    },
+    "prismatic-glow-button": {
+        useCases: [
+            "Highlight an icon-only navigation action or use active and onClick to build a toggle.",
+            "Supply a meaningful label for a custom icon. The ring pauses while disabled, offscreen, or when reduced motion is enabled.",
+        ],
+        props: {
+            label: {
+                type: "string",
+                defaultValue: "Home",
+                description:
+                    "Accessible name for the icon-only button. aria-label takes precedence.",
+            },
+            icon: {
+                type: "ReactNode",
+                defaultValue: "Home icon",
+                description: "Content rendered inside the lens.",
+            },
+            active: {
+                type: "boolean",
+                description:
+                    "Controlled pressed state. Omit for a regular action button.",
+            },
+            disabled: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Disables the native button and pauses the ring.",
+            },
+            onClick: {
+                type: "MouseEventHandler<HTMLButtonElement>",
+                description:
+                    "Handles activation. Native button props and refs are forwarded.",
+            },
+        },
+    },
+    "morphing-music-button": {
+        useCases: [
+            "Embed a compact playlist that expands in place. Play starts on interaction, and closing the player pauses playback.",
+            "Use the bundled Rivunai Lab tracks offline or pass your own audio and optional cover art. Press Escape to close the player and return focus to the trigger.",
+        ],
+        props: {
+            label: {
+                type: "string",
+                defaultValue: "Create",
+                description:
+                    "Visible and accessible label on the closed trigger.",
+            },
+            playlist: {
+                type: "readonly [MusicTrack, ...MusicTrack[]]",
+                defaultValue: "Lantern Loop, Pebble Groove",
+                description:
+                    "Non-empty sequence of tracks with title, artist, audio URL, and optional artwork URL. Use URLs your app can play.",
+            },
+            volume: {
+                type: "number",
+                defaultValue: 1,
+                description: "Playback volume between 0 and 1.",
+            },
+            className: {
+                type: "string",
+                description:
+                    "Additional classes on the outer player container.",
+            },
+            style: {
+                type: "CSSProperties",
+                description: "Inline styles on the outer player container.",
+            },
+            onOpenChange: {
+                type: "(open: boolean) => void",
+                description: "Called when the player opens or closes.",
+            },
+        },
+    },
     "love-toggle": {
         useCases: [
             "Mark a post as liked or save an item to a collection.",

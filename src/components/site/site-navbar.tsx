@@ -7,6 +7,7 @@ import { GitHubStar } from "./github-star/github-star";
 import { Logo } from "./logo";
 import registry from "../../../registry.json";
 import { NavbarSearch } from "./navbar-search";
+import { PreferencesButton } from "./preferences/preferences";
 import { UnreadyAction } from "./unready-action";
 import styles from "./site-navbar.module.css";
 
@@ -77,9 +78,14 @@ export function SiteNavbar() {
                             className={`${styles.trailing} relative col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-2 sm:col-start-3`}
                         >
                             <NavbarSearch items={registry.items} />
+                            <PreferencesButton
+                                className={`${actionPillClass} inline-flex w-9 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-safe:transition-colors motion-safe:duration-150`}
+                            />
                             <GitHubStar />
                             {/* On phones it sits under the search, beside the links. */}
-                            <div className={`${styles.account} flex items-center max-sm:absolute max-sm:top-[calc(100%+0.375rem)] max-sm:right-0 max-sm:h-9`}>
+                            <div
+                                className={`${styles.account} flex items-center max-sm:absolute max-sm:top-[calc(100%+0.375rem)] max-sm:right-0 max-sm:h-9`}
+                            >
                                 <AccountControl
                                     items={registry.items}
                                     signInClassName={`${actionPillClass} inline-flex cursor-pointer touch-manipulation whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring motion-safe:transition-colors motion-safe:duration-150`}

@@ -1,0 +1,34 @@
+.stage {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    overflow: clip;
+}
+
+.submit {
+    background: #000;
+}
+
+.prismatic {
+    padding: 24px;
+    background: radial-gradient(
+        ellipse 360px 210px at center,
+        #0d0d0d,
+        #070707 68%,
+        #050505
+    );
+}
+
+.music {
+    padding: 16px;
+    background: #090909;
+}
+
+.labelInput {
+    min-width: 0;
+    width: 9rem;
+    max-width: 100%;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+}

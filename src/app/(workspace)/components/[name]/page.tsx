@@ -1,3 +1,5 @@
+import { ButtonPreview } from "./button-preview";
+import { isFinalizedButton } from "../button-stage";
 import { LoveTogglePreview } from "./love-toggle-preview";
 import { GlowButtonPreview } from "./glow-button-preview";
 import { DustDeleteButtonPreview } from "./dust-delete-button-preview";
@@ -126,7 +128,9 @@ export default async function ComponentPage({ params }: Props) {
             </div>
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
-                {name === "glow-button" ? (
+                {isFinalizedButton(name) ? (
+                    <ButtonPreview name={name} code={sourceBlocks} />
+                ) : name === "glow-button" ? (
                     <GlowButtonPreview name={name} code={sourceBlocks} />
                 ) : name === "dust-delete-button" ? (
                     <DustDeleteButtonPreview name={name} code={sourceBlocks} />

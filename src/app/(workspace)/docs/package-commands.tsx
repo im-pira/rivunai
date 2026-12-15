@@ -4,7 +4,7 @@ import { CodeBlock } from "../components/[name]/code-block";
 import {
     PackageManagerSelect,
     usePackageManager,
-} from "../components/[name]/package-manager-select";
+} from "@/components/site/installation/package-manager-select";
 import styles from "./docs.module.css";
 
 /** `{run}`, `{add}`, and `{dev}` follow the chosen package manager. */

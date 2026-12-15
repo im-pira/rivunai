@@ -21,8 +21,8 @@ export default function SwitchButton({
     return (
         <div className="grid min-h-full w-full min-w-0 place-items-center bg-[#dedede] [container-type:inline-size]">
             <div
-                style={{ zoom: "clamp(0.78, calc(100cqw / 450px), 1)" }}
-                className="relative h-[160px] w-full max-w-[320px] rounded-[73px]
+                style={{ zoom: "min(0.45, calc(100cqw / 320px))" }}
+                className="relative h-[160px] w-[320px] rounded-[73px]
                    bg-gradient-to-br from-[#f0ede8] to-[#d8d4ce]
                    shadow-[0_2px_3px_rgba(255,255,255,.9),0_5px_7px_rgba(62,56,50,.18),0_14px_24px_-12px_rgba(43,38,33,.38)]"
             >
