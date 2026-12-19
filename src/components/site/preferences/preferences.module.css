@@ -46,6 +46,7 @@
 
 .rows .row {
     min-height: 2.875rem;
+    flex-wrap: nowrap;
     margin: 0;
     padding: 0.375rem 0.625rem;
     color: var(--foreground);
@@ -53,16 +54,24 @@
 }
 
 .row select {
+    appearance: none;
     min-width: 6.125rem;
     min-height: 2rem;
-    padding-inline: 0.5rem;
+    padding: 0.25rem 1.75rem 0.25rem 0.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
-    background: var(--background);
+    background: var(--background)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%238a8a8a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        no-repeat right 0.5rem center;
+    color: var(--foreground);
+    font: inherit;
     cursor: pointer;
 }
 
-.row select:hover,
+.row select:hover {
+    background-color: var(--surface-raised);
+}
+
 .shortcutsButton:hover {
     background: var(--surface-raised);
 }
@@ -75,6 +84,8 @@
 }
 
 .shortcutsButton svg {
+    flex: none;
+    margin-inline-end: 0.125rem;
     color: var(--muted-foreground);
 }
 

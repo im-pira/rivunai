@@ -8,6 +8,7 @@ import {
     useCallback,
     useContext,
     useEffect,
+    useLayoutEffect,
     useRef,
     useSyncExternalStore,
     type ReactNode,
@@ -39,12 +40,27 @@ const sidebarPreference = createLocalPreference(
     String,
 );
 
+// The sidebar remounts with each page; remember where it was scrolled.
+let sidebarScroll = 0;
+
 export function WorkspaceSidebar({ children }: { children: ReactNode }) {
     const collapsed = useContext(SidebarCollapsedContext);
+    const aside = useRef<HTMLElement>(null);
+
+    useLayoutEffect(() => {
+        if (aside.current) aside.current.scrollTop = sidebarScroll;
+    }, []);
 
     return (
         <div className={styles.sidebarPane} inert={collapsed}>
-            <aside id={sidebarId} className={styles.sidebar}>
+            <aside
+                ref={aside}
+                id={sidebarId}
+                className={styles.sidebar}
+                onScroll={(event) => {
+                    sidebarScroll = event.currentTarget.scrollTop;
+                }}
+            >
                 {children}
             </aside>
         </div>

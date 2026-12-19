@@ -70,7 +70,7 @@ export default function NFTCard({
             </span>
 
             <div
-                className="w-[640px] shrink-0 [zoom:min(1,calc((100cqw_-_48px)/640px))]"
+                className="w-[640px] shrink-0 [zoom:min(0.7,calc((100cqw_-_64px)/640px))]"
                 onMouseMove={handleMouseMove}
                 onMouseLeave={resetCard}
             >

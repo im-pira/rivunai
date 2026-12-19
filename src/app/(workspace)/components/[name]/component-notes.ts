@@ -322,6 +322,256 @@ export const componentNotes: Record<
         props: Record<string, PropNote>;
     }
 > = {
+    "feature-card": {
+        useCases: [
+            "Showcase a collection. The original demo\u2019s call to action runs an action when onSelect is supplied.",
+        ],
+        props: {
+            imageSrc: {
+                type: "string",
+                defaultValue: "Bundled photograph",
+                description: "Feature image URL.",
+            },
+            imageAlt: {
+                type: "string",
+                defaultValue: "Fashion model",
+                description: "Image alternative text.",
+            },
+            title: {
+                type: "string",
+                defaultValue: "Redefine Your Look",
+                description: "Card heading.",
+            },
+            description: {
+                type: "string",
+                description: "Card description.",
+            },
+            onSelect: {
+                type: "() => void",
+                description: "Called when the user activates Know more.",
+            },
+        },
+    },
+    "comparison-slider": {
+        useCases: [
+            "Drag across the original image, select Before or After, or move the divider with the keyboard.",
+        ],
+        props: {
+            imageSrc: {
+                type: "string",
+                defaultValue: "Bundled photograph",
+                description: "Image shown in grayscale and color.",
+            },
+            imageAlt: {
+                type: "string",
+                defaultValue: "Crocheted flower bouquet",
+                description: "Image alternative text.",
+            },
+            defaultPosition: {
+                type: "number",
+                defaultValue: 50,
+                description: "Initial percentage of the grayscale image.",
+            },
+        },
+    },
+    "contact-highlight-card": {
+        useCases: [
+            "Highlight the name or email domain when the corresponding field is selected.",
+        ],
+        props: {
+            name: {
+                type: "string",
+                defaultValue: "alex",
+                description: "Local part of the displayed email address.",
+            },
+            domain: {
+                type: "string",
+                defaultValue: "mailify.co",
+                description: "Domain of the displayed email address.",
+            },
+        },
+    },
+    "archive-folder-stack": {
+        useCases: [
+            "Inspect folder contents by hovering over, focusing, or tapping a tab.",
+        ],
+        props: {
+            folders: {
+                type: "Folder[]",
+                defaultValue: "Seven sample folders",
+                description:
+                    "Folder IDs, labels, colors, and document previews.",
+            },
+        },
+    },
+    "profile-popup": {
+        useCases: [
+            "Open the profile cluster to reveal placeholders. The plus signs are decorative.",
+        ],
+        props: {
+            defaultOpen: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Whether the cluster starts open.",
+            },
+        },
+    },
+    "search-box": {
+        useCases: [
+            "Expand the field and type a query. The theme toggle affects this component.",
+        ],
+        props: {
+            defaultOpen: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Whether the search starts expanded.",
+            },
+            defaultDark: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Whether the control starts in dark mode.",
+            },
+        },
+    },
+    "hover-reveal-card": {
+        useCases: [
+            "Reveal details on hover or activation. The original frosted cover includes a menu action to pause its colors.",
+        ],
+        props: {
+            cover: {
+                type: "({ src: string } | { artwork: ReactNode }) & { alt: string }",
+                defaultValue: "Frosted cubes",
+                description:
+                    "Image or custom React artwork with an accessible description.",
+            },
+            title: {
+                type: "string",
+                defaultValue: "Experiment Library",
+                description: "Details heading.",
+            },
+            titleTo: {
+                type: "string",
+                description: "Optional link URL for the title.",
+            },
+            measurements: {
+                type: "readonly { label: string; value: string }[]",
+                description: "Measurements displayed under the heading.",
+            },
+            action: {
+                type: "{ label: string; onSelect: () => void }",
+                description: "Optional menu action.",
+            },
+            className: {
+                type: "string",
+                description: "Additional classes for the card.",
+            },
+        },
+    },
+    "photo-box": {
+        useCases: [
+            "Open the sleeve, choose a print, and dismiss the close-up with Escape.",
+        ],
+        props: {
+            prints: {
+                type: "readonly [PhotoPrint, PhotoPrint, PhotoPrint]",
+                defaultValue: "Three original prints",
+                description:
+                    "Provide three image URLs, captions and descriptions.",
+            },
+        },
+    },
+    "perspective-card-stack": {
+        useCases: [
+            "Activate the stack to spread the cards or dismiss the open stack by clicking outside.",
+        ],
+        props: {
+            cards: {
+                type: "readonly [PerspectiveCard, PerspectiveCard, PerspectiveCard]",
+                defaultValue: "Three original prints",
+                description:
+                    "Provide three cards with unique IDs, images and labels.",
+            },
+        },
+    },
+    "stamp-gallery": {
+        useCases: [
+            "Tilt a stamp with the pointer. Activate it to open its close-up, then press Escape to dismiss.",
+        ],
+        props: {
+            stamps: {
+                type: "readonly [Stamp, Stamp, Stamp]",
+                defaultValue: "Three original stamps",
+                description:
+                    "Each stamp can provide an image and four directional lighting images.",
+            },
+        },
+    },
+    "tear-off-boarding-pass": {
+        useCases: [
+            "Pull the seat stub to the right, or activate it with Enter or Space. Remount to restore the pass.",
+        ],
+        props: {
+            details: {
+                type: "BoardingPassDetails",
+                defaultValue: "LIS to TYO",
+                description:
+                    "Origin, destination, flight, gate, boarding time and seat.",
+            },
+        },
+    },
+    "refractive-card-carousel": {
+        useCases: [
+            "Use the arrow keys or swipe to move between cards. A flat fallback appears if WebGL is unavailable.",
+        ],
+        props: {
+            cards: {
+                type: "readonly CarouselCard[]",
+                defaultValue: "Original card set",
+                description: "Card artwork parameters.",
+            },
+            autoPlay: {
+                type: "boolean",
+                defaultValue: true,
+                description: "Starts rotation when reduced motion is disabled.",
+            },
+            speed: {
+                type: "number",
+                defaultValue: 1,
+                description: "Playback speed multiplier.",
+            },
+            distortion: {
+                type: "number",
+                defaultValue: 1,
+                description: "Lens strength between 0 and 1.",
+            },
+            className: {
+                type: "string",
+                description: "Additional classes on the carousel.",
+            },
+            label: {
+                type: "string",
+                defaultValue: "Refractive card carousel",
+                description: "Accessible label.",
+            },
+        },
+    },
+    "tideline-cloth-poster": {
+        useCases: [
+            "Pull the poster with the pointer or arrow keys. Escape releases it. Artwork can also display without WebGL.",
+        ],
+        props: {
+            imageSrc: {
+                type: "string",
+                defaultValue: "Original Tideline poster",
+                description:
+                    "Image URL. Remote images need to allow cross-origin canvas access.",
+            },
+            imageAlt: {
+                type: "string",
+                description: "Alternative text for the image and canvas.",
+            },
+        },
+    },
     "submit-button": {
         useCases: [
             "Show progress and confirmation when saving a form or sending a request.",

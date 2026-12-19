@@ -2,7 +2,35 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { ButtonStage, isFinalizedButton } from "./button-stage";
 
+import { ExperimentStage } from "./experiment-stage";
+import { isMigratedExperiment } from "./migrated-experiments";
+
 const examples: Record<string, ComponentType> = {
+    "feature-card": dynamic(() => import("@/examples/feature-card")),
+    "comparison-slider": dynamic(() => import("@/examples/comparison-slider")),
+    "contact-highlight-card": dynamic(
+        () => import("@/examples/contact-highlight-card"),
+    ),
+    "archive-folder-stack": dynamic(
+        () => import("@/examples/archive-folder-stack"),
+    ),
+    "profile-popup": dynamic(() => import("@/examples/profile-popup")),
+    "search-box": dynamic(() => import("@/examples/search-box")),
+    "hover-reveal-card": dynamic(() => import("@/examples/hover-reveal-card")),
+    "photo-box": dynamic(() => import("@/examples/photo-box")),
+    "perspective-card-stack": dynamic(
+        () => import("@/examples/perspective-card-stack"),
+    ),
+    "stamp-gallery": dynamic(() => import("@/examples/stamp-gallery")),
+    "tear-off-boarding-pass": dynamic(
+        () => import("@/examples/tear-off-boarding-pass"),
+    ),
+    "refractive-card-carousel": dynamic(
+        () => import("@/examples/refractive-card-carousel"),
+    ),
+    "tideline-cloth-poster": dynamic(
+        () => import("@/examples/tideline-cloth-poster"),
+    ),
     "submit-button": dynamic(() => import("@/examples/submit-button")),
     "prismatic-glow-button": dynamic(
         () => import("@/examples/prismatic-glow-button"),
@@ -36,10 +64,24 @@ const examples: Record<string, ComponentType> = {
     "switch-button": dynamic(() => import("@/examples/switch-button")),
 };
 
-export function ComponentExample({ name }: { name: string }) {
+export function ComponentExample({
+    name,
+    detail = false,
+}: {
+    name: string;
+    detail?: boolean;
+}) {
     const Example = examples[name];
 
     if (!Example) throw new Error(`Missing component example: ${name}`);
+
+    if (isMigratedExperiment(name)) {
+        return (
+            <ExperimentStage name={name} detail={detail}>
+                <Example />
+            </ExperimentStage>
+        );
+    }
 
     return isFinalizedButton(name) ? (
         <ButtonStage name={name}>

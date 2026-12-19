@@ -16,6 +16,9 @@ import registry from "../../../../../registry.json";
 import { Workspace } from "../workspace";
 import styles from "../../workspace.module.css";
 import { ComponentExample } from "../component-example";
+import { isMigratedExperiment } from "../migrated-experiments";
+import { ExperimentPreview } from "./experiment-preview";
+import { RegistryAsset } from "./registry-asset";
 import { CameraControlPanelPreview } from "./camera-control-panel-preview";
 import { ProfileCardPreview } from "./profile-card-preview";
 import { NFTCardPreview } from "./nft-card-preview";
@@ -103,9 +106,21 @@ export default async function ComponentPage({ params }: Props) {
                 .replace(/\.tsx$/, ""),
         );
 
-    const sourceBlocks = files.map(({ filename, source }) => (
-        <CodeBlock key={filename} label={filename} source={source} />
-    ));
+    // Encoded artwork can be several megabytes. Keep its source in the registry payload.
+    const displayFiles = files.map((file) => ({
+        ...file,
+        source:
+            isMigratedExperiment(name) && file.source.length > 64_000
+                ? undefined
+                : file.source,
+    }));
+    const sourceBlocks = displayFiles.map(({ filename, source }) =>
+        source === undefined ? (
+            <RegistryAsset key={filename} name={name} label={filename} />
+        ) : (
+            <CodeBlock key={filename} label={filename} source={source} />
+        ),
+    );
 
     return (
         <Workspace
@@ -128,7 +143,9 @@ export default async function ComponentPage({ params }: Props) {
             </div>
             <section id="example" className={styles.section}>
                 <h2 className="sr-only">Example</h2>
-                {isFinalizedButton(name) ? (
+                {isMigratedExperiment(name) ? (
+                    <ExperimentPreview name={name} code={sourceBlocks} />
+                ) : isFinalizedButton(name) ? (
                     <ButtonPreview name={name} code={sourceBlocks} />
                 ) : name === "glow-button" ? (
                     <GlowButtonPreview name={name} code={sourceBlocks} />
@@ -199,7 +216,7 @@ export default async function ComponentPage({ params }: Props) {
                 <InstallationPanel
                     name={item.name}
                     dependencies={item.dependencies}
-                    files={files}
+                    files={displayFiles}
                 />
             </section>
             <section id="usage" className={styles.section}>

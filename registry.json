@@ -607,6 +607,329 @@
                     "target": "@components/rivunai/morphing-music-button/use-playback.ts"
                 }
             ]
+        },
+        {
+            "name": "feature-card",
+            "type": "registry:component",
+            "title": "Feature Card",
+            "description": "An editorial feature card with an animated image and call to action.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/feature-card/feature-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/feature-card/feature-card.tsx"
+                },
+                {
+                    "path": "src/registry/feature-card/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/feature-card/artwork.ts"
+                }
+            ]
+        },
+        {
+            "name": "comparison-slider",
+            "type": "registry:component",
+            "title": "Comparison Slider",
+            "description": "A draggable grayscale and color comparison with instant Before and After controls.",
+            "categories": ["inputs"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/comparison-slider/comparison-slider.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/comparison-slider/comparison-slider.tsx"
+                },
+                {
+                    "path": "src/registry/comparison-slider/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/comparison-slider/artwork.ts"
+                }
+            ]
+        },
+        {
+            "name": "contact-highlight-card",
+            "type": "registry:component",
+            "title": "Contact Highlight Card",
+            "description": "A contact card with a highlight that follows the selected field.",
+            "categories": ["cards"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/contact-highlight-card/contact-highlight-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/contact-highlight-card/contact-highlight-card.tsx"
+                },
+                {
+                    "path": "src/registry/contact-highlight-card/contact-highlight-card.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/contact-highlight-card/contact-highlight-card.css"
+                }
+            ]
+        },
+        {
+            "name": "archive-folder-stack",
+            "type": "registry:component",
+            "title": "Archive Folder Stack",
+            "description": "A cascading stack of interactive archive folders.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/archive-folder-stack/archive-folder-stack.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/archive-folder-stack/archive-folder-stack.tsx"
+                },
+                {
+                    "path": "src/registry/archive-folder-stack/archive-folder-stack.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/archive-folder-stack/archive-folder-stack.css"
+                }
+            ]
+        },
+        {
+            "name": "profile-popup",
+            "type": "registry:component",
+            "title": "Profile Popup",
+            "description": "Five empty profile bubbles that fan out and reverse into a single trigger.",
+            "categories": ["animations"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/profile-popup/profile-popup.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/profile-popup/profile-popup.tsx"
+                }
+            ]
+        },
+        {
+            "name": "search-box",
+            "type": "registry:component",
+            "title": "Search Box",
+            "description": "An expanding search control with a theme toggle.",
+            "categories": ["inputs"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/search-box/search-box.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/search-box/search-box.tsx"
+                }
+            ]
+        },
+        {
+            "name": "hover-reveal-card",
+            "type": "registry:component",
+            "title": "Hover Reveal Card",
+            "description": "A frosted cover that reveals its details and options on hover or activation.",
+            "categories": ["cards"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/hover-reveal-card/hover-reveal-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/hover-reveal-card/hover-reveal-card.tsx"
+                },
+                {
+                    "path": "src/registry/hover-reveal-card/frosted-cubes.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/hover-reveal-card/frosted-cubes.css"
+                },
+                {
+                    "path": "src/registry/hover-reveal-card/frosted-cubes.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/hover-reveal-card/frosted-cubes.tsx"
+                },
+                {
+                    "path": "src/registry/hover-reveal-card/hover-reveal-card.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/hover-reveal-card/hover-reveal-card.css"
+                }
+            ]
+        },
+        {
+            "name": "photo-box",
+            "type": "registry:component",
+            "title": "Photo Box",
+            "description": "A textured photo sleeve with three prints that lift into a close-up.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/photo-box/photo-box.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/photo-box/photo-box.tsx"
+                },
+                {
+                    "path": "src/registry/photo-box/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/photo-box/artwork.ts"
+                },
+                {
+                    "path": "src/registry/photo-box/photo-box.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/photo-box/photo-box.css"
+                }
+            ]
+        },
+        {
+            "name": "perspective-card-stack",
+            "type": "registry:component",
+            "title": "Perspective Card Stack",
+            "description": "A perspective stack that expands to reveal three layered prints.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/perspective-card-stack/perspective-card-stack.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/perspective-card-stack/perspective-card-stack.tsx"
+                },
+                {
+                    "path": "src/registry/perspective-card-stack/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/perspective-card-stack/artwork.ts"
+                },
+                {
+                    "path": "src/registry/perspective-card-stack/perspective-card-stack.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/perspective-card-stack/perspective-card-stack.css"
+                }
+            ]
+        },
+        {
+            "name": "stamp-gallery",
+            "type": "registry:component",
+            "title": "Stamp Gallery",
+            "description": "An interactive collection of textured stamps with a close-up view.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/stamp-gallery/stamp-gallery.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/stamp-gallery/stamp-gallery.tsx"
+                },
+                {
+                    "path": "src/registry/stamp-gallery/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/stamp-gallery/artwork.ts"
+                },
+                {
+                    "path": "src/registry/stamp-gallery/stamp-gallery.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/stamp-gallery/stamp-gallery.css"
+                }
+            ]
+        },
+        {
+            "name": "tear-off-boarding-pass",
+            "type": "registry:component",
+            "title": "Tear-Off Boarding Pass",
+            "description": "A boarding pass with a draggable, animated paper stub.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/tear-off-boarding-pass/tear-off-boarding-pass.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/tear-off-boarding-pass/tear-off-boarding-pass.tsx"
+                },
+                {
+                    "path": "src/registry/tear-off-boarding-pass/paper-tear.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tear-off-boarding-pass/paper-tear.ts"
+                },
+                {
+                    "path": "src/registry/tear-off-boarding-pass/tear-off-boarding-pass.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tear-off-boarding-pass/tear-off-boarding-pass.css"
+                }
+            ]
+        },
+        {
+            "name": "refractive-card-carousel",
+            "type": "registry:component",
+            "title": "Refractive Card Carousel",
+            "description": "A WebGL card carousel with refractive edges, autoplay and keyboard controls.",
+            "categories": ["animations"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/refractive-card-carousel/refractive-card-carousel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/refractive-card-carousel/refractive-card-carousel.tsx"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/card-artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/card-artwork.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/carousel-motion.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/carousel-motion.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/carousel-renderer.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/carousel-renderer.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/carousel-shaders.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/carousel-shaders.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/refractive-card-carousel.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/refractive-card-carousel.css"
+                }
+            ]
+        },
+        {
+            "name": "tideline-cloth-poster",
+            "type": "registry:component",
+            "title": "Tideline Cloth Poster",
+            "description": "A deformable WebGL poster with drag and keyboard interactions.",
+            "categories": ["animations"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/tideline-cloth-poster/tideline-cloth-poster.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/tideline-cloth-poster/tideline-cloth-poster.tsx"
+                },
+                {
+                    "path": "src/registry/tideline-cloth-poster/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tideline-cloth-poster/artwork.ts"
+                },
+                {
+                    "path": "src/registry/tideline-cloth-poster/cloth-renderer.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tideline-cloth-poster/cloth-renderer.ts"
+                },
+                {
+                    "path": "src/registry/tideline-cloth-poster/red-cloth-poster.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tideline-cloth-poster/red-cloth-poster.css"
+                }
+            ]
         }
     ]
 }

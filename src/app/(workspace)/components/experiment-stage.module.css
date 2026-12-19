@@ -1,0 +1,68 @@
+.stage {
+    --experiment-height: 320px;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--experiment-height);
+    display: grid;
+    isolation: isolate;
+    color: #111;
+    font-family: system-ui, sans-serif;
+    --font-mono: ui-monospace, monospace;
+}
+
+.stage[data-detail] {
+    --experiment-height: 100dvh;
+}
+
+.stage[data-experiment="feature-card"] {
+    container-type: inline-size;
+}
+
+.stage :global(.feature-card-surface) {
+    zoom: min(
+        0.8,
+        calc((100cqw - 48px) / 300px),
+        calc((var(--experiment-height) - 48px) / 455px)
+    );
+}
+
+.stage :global(.comparison-slider-surface) {
+    zoom: min(1, calc((var(--experiment-height) - 24px) / 490px));
+}
+
+.stage :global(.chc) {
+    zoom: min(0.8, calc((var(--experiment-width, 320px) - 48px) / 320px));
+}
+
+.stage :global(.afs) {
+    zoom: min(
+        1,
+        calc((var(--experiment-height) - 32px) / 590px),
+        calc((var(--experiment-width, 320px) - 12px) / 320px)
+    );
+}
+
+.stage :global(.hover-reveal-card) {
+    zoom: 0.75;
+}
+
+.stage :global(.perspective-stack) {
+    zoom: 1.12;
+}
+
+.stage[data-experiment="search-box"] > div > div {
+    zoom: 0.85;
+}
+
+.stage[data-experiment="search-box"] > div {
+    align-items: flex-start;
+    padding-top: clamp(44px, 22dvh, 128px);
+}
+
+.stage[data-experiment="comparison-slider"] > div {
+    padding-block: 8px;
+}
+
+.stage[data-experiment="stamp-gallery"] :global(.stamp-gallery__scene) {
+    top: calc(50% - clamp(38px, var(--experiment-width, 320px) * 0.09, 78px));
+}
