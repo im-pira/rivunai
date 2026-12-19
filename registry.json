@@ -607,6 +607,105 @@
                     "target": "@components/rivunai/morphing-music-button/use-playback.ts"
                 }
             ]
+        },
+        {
+            "name": "feature-card",
+            "type": "registry:component",
+            "title": "Feature Card",
+            "description": "An editorial feature card with an animated image and call to action.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/feature-card/feature-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/feature-card/feature-card.tsx"
+                },
+                {
+                    "path": "src/registry/feature-card/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/feature-card/artwork.ts"
+                }
+            ]
+        },
+        {
+            "name": "contact-highlight-card",
+            "type": "registry:component",
+            "title": "Contact Highlight Card",
+            "description": "A contact card with a highlight that follows the selected field.",
+            "categories": ["cards"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/contact-highlight-card/contact-highlight-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/contact-highlight-card/contact-highlight-card.tsx"
+                },
+                {
+                    "path": "src/registry/contact-highlight-card/contact-highlight-card.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/contact-highlight-card/contact-highlight-card.css"
+                }
+            ]
+        },
+        {
+            "name": "hover-reveal-card",
+            "type": "registry:component",
+            "title": "Hover Reveal Card",
+            "description": "A frosted cover that reveals its details and options on hover or activation.",
+            "categories": ["cards"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/hover-reveal-card/hover-reveal-card.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/hover-reveal-card/hover-reveal-card.tsx"
+                },
+                {
+                    "path": "src/registry/hover-reveal-card/frosted-cubes.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/hover-reveal-card/frosted-cubes.css"
+                },
+                {
+                    "path": "src/registry/hover-reveal-card/frosted-cubes.tsx",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/hover-reveal-card/frosted-cubes.tsx"
+                },
+                {
+                    "path": "src/registry/hover-reveal-card/hover-reveal-card.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/hover-reveal-card/hover-reveal-card.css"
+                }
+            ]
+        },
+        {
+            "name": "perspective-card-stack",
+            "type": "registry:component",
+            "title": "Perspective Card Stack",
+            "description": "A perspective stack that expands to reveal three layered prints.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/perspective-card-stack/perspective-card-stack.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/perspective-card-stack/perspective-card-stack.tsx"
+                },
+                {
+                    "path": "src/registry/perspective-card-stack/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/perspective-card-stack/artwork.ts"
+                },
+                {
+                    "path": "src/registry/perspective-card-stack/perspective-card-stack.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/perspective-card-stack/perspective-card-stack.css"
+                }
+            ]
         }
     ]
 }

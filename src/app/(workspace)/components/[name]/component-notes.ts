@@ -322,6 +322,100 @@ export const componentNotes: Record<
         props: Record<string, PropNote>;
     }
 > = {
+    "feature-card": {
+        useCases: [
+            "Showcase a collection. The original demo\u2019s call to action runs an action when onSelect is supplied.",
+        ],
+        props: {
+            imageSrc: {
+                type: "string",
+                defaultValue: "Bundled photograph",
+                description: "Feature image URL.",
+            },
+            imageAlt: {
+                type: "string",
+                defaultValue: "Fashion model",
+                description: "Image alternative text.",
+            },
+            title: {
+                type: "string",
+                defaultValue: "Redefine Your Look",
+                description: "Card heading.",
+            },
+            description: {
+                type: "string",
+                description: "Card description.",
+            },
+            onSelect: {
+                type: "() => void",
+                description: "Called when the user activates Know more.",
+            },
+        },
+    },
+    "contact-highlight-card": {
+        useCases: [
+            "Highlight the name or email domain when the corresponding field is selected.",
+        ],
+        props: {
+            name: {
+                type: "string",
+                defaultValue: "alex",
+                description: "Local part of the displayed email address.",
+            },
+            domain: {
+                type: "string",
+                defaultValue: "mailify.co",
+                description: "Domain of the displayed email address.",
+            },
+        },
+    },
+    "hover-reveal-card": {
+        useCases: [
+            "Reveal details on hover or activation. The original frosted cover includes a menu action to pause its colors.",
+        ],
+        props: {
+            cover: {
+                type: "({ src: string } | { artwork: ReactNode }) & { alt: string }",
+                defaultValue: "Frosted cubes",
+                description:
+                    "Image or custom React artwork with an accessible description.",
+            },
+            title: {
+                type: "string",
+                defaultValue: "Experiment Library",
+                description: "Details heading.",
+            },
+            titleTo: {
+                type: "string",
+                description: "Optional link URL for the title.",
+            },
+            measurements: {
+                type: "readonly { label: string; value: string }[]",
+                description: "Measurements displayed under the heading.",
+            },
+            action: {
+                type: "{ label: string; onSelect: () => void }",
+                description: "Optional menu action.",
+            },
+            className: {
+                type: "string",
+                description: "Additional classes for the card.",
+            },
+        },
+    },
+    "perspective-card-stack": {
+        useCases: [
+            "Activate the stack to spread the cards or dismiss the open stack by clicking outside.",
+        ],
+        props: {
+            cards: {
+                type: "readonly [PerspectiveCard, PerspectiveCard, PerspectiveCard]",
+                defaultValue: "Three original prints",
+                description:
+                    "Provide three cards with unique IDs, images and labels.",
+            },
+        },
+    },
     "submit-button": {
         useCases: [
             "Show progress and confirmation when saving a form or sending a request.",

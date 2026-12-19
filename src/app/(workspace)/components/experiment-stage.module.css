@@ -1,0 +1,39 @@
+.stage {
+    --experiment-height: 320px;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--experiment-height);
+    display: grid;
+    isolation: isolate;
+    color: #111;
+    font-family: system-ui, sans-serif;
+    --font-mono: ui-monospace, monospace;
+}
+
+.stage[data-detail] {
+    --experiment-height: 100dvh;
+}
+
+.stage[data-experiment="feature-card"] {
+    container-type: inline-size;
+}
+
+.stage :global(.feature-card-surface) {
+    zoom: min(
+        0.8,
+        calc((100cqw - 48px) / 300px),
+        calc((var(--experiment-height) - 48px) / 455px)
+    );
+}
+
+.stage :global(.chc) {
+    zoom: min(0.8, calc((var(--experiment-width, 320px) - 48px) / 320px));
+}
+
+.stage :global(.hover-reveal-card) {
+    zoom: 0.75;
+}
+
+.stage :global(.perspective-stack) {
+    zoom: 1.12;
+}

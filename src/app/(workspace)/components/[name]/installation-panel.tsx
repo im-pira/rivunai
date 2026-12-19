@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { registryItemUrl, shadcnPackage } from "@/lib/site";
+import { RegistryAsset } from "./registry-asset";
 import { CodeBlock } from "./code-block";
 import { DetailTabs } from "./detail-tabs";
 import {
@@ -17,7 +18,7 @@ export function InstallationPanel({
 }: {
     name: string;
     dependencies: string[];
-    files: { filename: string; target: string; source: string }[];
+    files: { filename: string; target: string; source?: string }[];
 }) {
     const [manager, setManager] = usePackageManager();
 
@@ -60,18 +61,26 @@ export function InstallationPanel({
                                     the usage example. Without a src directory,
                                     drop the leading src/.
                                 </p>
-                                {files.map(({ filename, target, source }) => (
-                                    <CodeBlock
-                                        key={filename}
-                                        label={
-                                            target?.replace(
-                                                /^@components\//,
-                                                "src/components/",
-                                            ) || filename
-                                        }
-                                        source={source}
-                                    />
-                                ))}
+                                {files.map(({ filename, target, source }) => {
+                                    const label =
+                                        target?.replace(
+                                            /^@components\//,
+                                            "src/components/",
+                                        ) || filename;
+                                    return source === undefined ? (
+                                        <RegistryAsset
+                                            key={filename}
+                                            name={name}
+                                            label={label}
+                                        />
+                                    ) : (
+                                        <CodeBlock
+                                            key={filename}
+                                            label={label}
+                                            source={source}
+                                        />
+                                    );
+                                })}
                             </div>
                         ),
                     },

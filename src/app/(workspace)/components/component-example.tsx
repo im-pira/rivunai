@@ -2,7 +2,18 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 import { ButtonStage, isFinalizedButton } from "./button-stage";
 
+import { ExperimentStage } from "./experiment-stage";
+import { isMigratedExperiment } from "./migrated-experiments";
+
 const examples: Record<string, ComponentType> = {
+    "feature-card": dynamic(() => import("@/examples/feature-card")),
+    "contact-highlight-card": dynamic(
+        () => import("@/examples/contact-highlight-card"),
+    ),
+    "hover-reveal-card": dynamic(() => import("@/examples/hover-reveal-card")),
+    "perspective-card-stack": dynamic(
+        () => import("@/examples/perspective-card-stack"),
+    ),
     "submit-button": dynamic(() => import("@/examples/submit-button")),
     "prismatic-glow-button": dynamic(
         () => import("@/examples/prismatic-glow-button"),
@@ -36,10 +47,24 @@ const examples: Record<string, ComponentType> = {
     "switch-button": dynamic(() => import("@/examples/switch-button")),
 };
 
-export function ComponentExample({ name }: { name: string }) {
+export function ComponentExample({
+    name,
+    detail = false,
+}: {
+    name: string;
+    detail?: boolean;
+}) {
     const Example = examples[name];
 
     if (!Example) throw new Error(`Missing component example: ${name}`);
+
+    if (isMigratedExperiment(name)) {
+        return (
+            <ExperimentStage name={name} detail={detail}>
+                <Example />
+            </ExperimentStage>
+        );
+    }
 
     return isFinalizedButton(name) ? (
         <ButtonStage name={name}>
