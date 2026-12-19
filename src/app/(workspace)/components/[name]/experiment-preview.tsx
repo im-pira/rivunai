@@ -17,6 +17,8 @@ const replaySteps: Record<string, { selector: string; delay: number }[]> = {
     "hover-reveal-card": [
         { selector: ".hover-reveal-card__cover", delay: 150 },
     ],
+    "photo-box": [{ selector: ".photo-box__sleeve", delay: 150 }],
+    "tear-off-boarding-pass": [{ selector: ".tear-pass__stub", delay: 150 }],
 };
 const resetOnly: [] = [];
 

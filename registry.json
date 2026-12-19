@@ -672,6 +672,27 @@
             ]
         },
         {
+            "name": "archive-folder-stack",
+            "type": "registry:component",
+            "title": "Archive Folder Stack",
+            "description": "A cascading stack of interactive archive folders.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/archive-folder-stack/archive-folder-stack.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/archive-folder-stack/archive-folder-stack.tsx"
+                },
+                {
+                    "path": "src/registry/archive-folder-stack/archive-folder-stack.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/archive-folder-stack/archive-folder-stack.css"
+                }
+            ]
+        },
+        {
             "name": "profile-popup",
             "type": "registry:component",
             "title": "Profile Popup",
@@ -735,6 +756,32 @@
             ]
         },
         {
+            "name": "photo-box",
+            "type": "registry:component",
+            "title": "Photo Box",
+            "description": "A textured photo sleeve with three prints that lift into a close-up.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/photo-box/photo-box.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/photo-box/photo-box.tsx"
+                },
+                {
+                    "path": "src/registry/photo-box/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/photo-box/artwork.ts"
+                },
+                {
+                    "path": "src/registry/photo-box/photo-box.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/photo-box/photo-box.css"
+                }
+            ]
+        },
+        {
             "name": "perspective-card-stack",
             "type": "registry:component",
             "title": "Perspective Card Stack",
@@ -757,6 +804,58 @@
                     "path": "src/registry/perspective-card-stack/perspective-card-stack.css",
                     "type": "registry:file",
                     "target": "@components/rivunai/perspective-card-stack/perspective-card-stack.css"
+                }
+            ]
+        },
+        {
+            "name": "stamp-gallery",
+            "type": "registry:component",
+            "title": "Stamp Gallery",
+            "description": "An interactive collection of textured stamps with a close-up view.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/stamp-gallery/stamp-gallery.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/stamp-gallery/stamp-gallery.tsx"
+                },
+                {
+                    "path": "src/registry/stamp-gallery/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/stamp-gallery/artwork.ts"
+                },
+                {
+                    "path": "src/registry/stamp-gallery/stamp-gallery.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/stamp-gallery/stamp-gallery.css"
+                }
+            ]
+        },
+        {
+            "name": "tear-off-boarding-pass",
+            "type": "registry:component",
+            "title": "Tear-Off Boarding Pass",
+            "description": "A boarding pass with a draggable, animated paper stub.",
+            "categories": ["cards"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/tear-off-boarding-pass/tear-off-boarding-pass.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/tear-off-boarding-pass/tear-off-boarding-pass.tsx"
+                },
+                {
+                    "path": "src/registry/tear-off-boarding-pass/paper-tear.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tear-off-boarding-pass/paper-tear.ts"
+                },
+                {
+                    "path": "src/registry/tear-off-boarding-pass/tear-off-boarding-pass.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tear-off-boarding-pass/tear-off-boarding-pass.css"
                 }
             ]
         }

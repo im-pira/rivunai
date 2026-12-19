@@ -391,6 +391,19 @@ export const componentNotes: Record<
             },
         },
     },
+    "archive-folder-stack": {
+        useCases: [
+            "Inspect folder contents by hovering over, focusing, or tapping a tab.",
+        ],
+        props: {
+            folders: {
+                type: "Folder[]",
+                defaultValue: "Seven sample folders",
+                description:
+                    "Folder IDs, labels, colors, and document previews.",
+            },
+        },
+    },
     "profile-popup": {
         useCases: [
             "Open the profile cluster to reveal placeholders. The plus signs are decorative.",
@@ -454,6 +467,19 @@ export const componentNotes: Record<
             },
         },
     },
+    "photo-box": {
+        useCases: [
+            "Open the sleeve, choose a print, and dismiss the close-up with Escape.",
+        ],
+        props: {
+            prints: {
+                type: "readonly [PhotoPrint, PhotoPrint, PhotoPrint]",
+                defaultValue: "Three original prints",
+                description:
+                    "Provide three image URLs, captions and descriptions.",
+            },
+        },
+    },
     "perspective-card-stack": {
         useCases: [
             "Activate the stack to spread the cards or dismiss the open stack by clicking outside.",
@@ -464,6 +490,32 @@ export const componentNotes: Record<
                 defaultValue: "Three original prints",
                 description:
                     "Provide three cards with unique IDs, images and labels.",
+            },
+        },
+    },
+    "stamp-gallery": {
+        useCases: [
+            "Tilt a stamp with the pointer. Activate it to open its close-up, then press Escape to dismiss.",
+        ],
+        props: {
+            stamps: {
+                type: "readonly [Stamp, Stamp, Stamp]",
+                defaultValue: "Three original stamps",
+                description:
+                    "Each stamp can provide an image and four directional lighting images.",
+            },
+        },
+    },
+    "tear-off-boarding-pass": {
+        useCases: [
+            "Pull the seat stub to the right, or activate it with Enter or Space. Remount to restore the pass.",
+        ],
+        props: {
+            details: {
+                type: "BoardingPassDetails",
+                defaultValue: "LIS to TYO",
+                description:
+                    "Origin, destination, flight, gate, boarding time and seat.",
             },
         },
     },

@@ -34,6 +34,14 @@
     zoom: min(0.8, calc((var(--experiment-width, 320px) - 48px) / 320px));
 }
 
+.stage :global(.afs) {
+    zoom: min(
+        1,
+        calc((var(--experiment-height) - 32px) / 590px),
+        calc((var(--experiment-width, 320px) - 12px) / 320px)
+    );
+}
+
 .stage :global(.hover-reveal-card) {
     zoom: 0.75;
 }
@@ -53,4 +61,8 @@
 
 .stage[data-experiment="comparison-slider"] > div {
     padding-block: 8px;
+}
+
+.stage[data-experiment="stamp-gallery"] :global(.stamp-gallery__scene) {
+    top: calc(50% - clamp(38px, var(--experiment-width, 320px) * 0.09, 78px));
 }

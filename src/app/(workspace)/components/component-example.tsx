@@ -11,11 +11,19 @@ const examples: Record<string, ComponentType> = {
     "contact-highlight-card": dynamic(
         () => import("@/examples/contact-highlight-card"),
     ),
+    "archive-folder-stack": dynamic(
+        () => import("@/examples/archive-folder-stack"),
+    ),
     "profile-popup": dynamic(() => import("@/examples/profile-popup")),
     "search-box": dynamic(() => import("@/examples/search-box")),
     "hover-reveal-card": dynamic(() => import("@/examples/hover-reveal-card")),
+    "photo-box": dynamic(() => import("@/examples/photo-box")),
     "perspective-card-stack": dynamic(
         () => import("@/examples/perspective-card-stack"),
+    ),
+    "stamp-gallery": dynamic(() => import("@/examples/stamp-gallery")),
+    "tear-off-boarding-pass": dynamic(
+        () => import("@/examples/tear-off-boarding-pass"),
     ),
     "submit-button": dynamic(() => import("@/examples/submit-button")),
     "prismatic-glow-button": dynamic(
