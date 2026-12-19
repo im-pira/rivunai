@@ -25,6 +25,12 @@ const examples: Record<string, ComponentType> = {
     "tear-off-boarding-pass": dynamic(
         () => import("@/examples/tear-off-boarding-pass"),
     ),
+    "refractive-card-carousel": dynamic(
+        () => import("@/examples/refractive-card-carousel"),
+    ),
+    "tideline-cloth-poster": dynamic(
+        () => import("@/examples/tideline-cloth-poster"),
+    ),
     "submit-button": dynamic(() => import("@/examples/submit-button")),
     "prismatic-glow-button": dynamic(
         () => import("@/examples/prismatic-glow-button"),

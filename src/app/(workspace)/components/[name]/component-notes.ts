@@ -519,6 +519,59 @@ export const componentNotes: Record<
             },
         },
     },
+    "refractive-card-carousel": {
+        useCases: [
+            "Use the arrow keys or swipe to move between cards. A flat fallback appears if WebGL is unavailable.",
+        ],
+        props: {
+            cards: {
+                type: "readonly CarouselCard[]",
+                defaultValue: "Original card set",
+                description: "Card artwork parameters.",
+            },
+            autoPlay: {
+                type: "boolean",
+                defaultValue: true,
+                description: "Starts rotation when reduced motion is disabled.",
+            },
+            speed: {
+                type: "number",
+                defaultValue: 1,
+                description: "Playback speed multiplier.",
+            },
+            distortion: {
+                type: "number",
+                defaultValue: 1,
+                description: "Lens strength between 0 and 1.",
+            },
+            className: {
+                type: "string",
+                description: "Additional classes on the carousel.",
+            },
+            label: {
+                type: "string",
+                defaultValue: "Refractive card carousel",
+                description: "Accessible label.",
+            },
+        },
+    },
+    "tideline-cloth-poster": {
+        useCases: [
+            "Pull the poster with the pointer or arrow keys. Escape releases it. Artwork can also display without WebGL.",
+        ],
+        props: {
+            imageSrc: {
+                type: "string",
+                defaultValue: "Original Tideline poster",
+                description:
+                    "Image URL. Remote images need to allow cross-origin canvas access.",
+            },
+            imageAlt: {
+                type: "string",
+                description: "Alternative text for the image and canvas.",
+            },
+        },
+    },
     "submit-button": {
         useCases: [
             "Show progress and confirmation when saving a form or sending a request.",

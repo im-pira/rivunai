@@ -858,6 +858,78 @@
                     "target": "@components/rivunai/tear-off-boarding-pass/tear-off-boarding-pass.css"
                 }
             ]
+        },
+        {
+            "name": "refractive-card-carousel",
+            "type": "registry:component",
+            "title": "Refractive Card Carousel",
+            "description": "A WebGL card carousel with refractive edges, autoplay and keyboard controls.",
+            "categories": ["animations"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/refractive-card-carousel/refractive-card-carousel.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/refractive-card-carousel/refractive-card-carousel.tsx"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/card-artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/card-artwork.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/carousel-motion.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/carousel-motion.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/carousel-renderer.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/carousel-renderer.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/carousel-shaders.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/carousel-shaders.ts"
+                },
+                {
+                    "path": "src/registry/refractive-card-carousel/refractive-card-carousel.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/refractive-card-carousel/refractive-card-carousel.css"
+                }
+            ]
+        },
+        {
+            "name": "tideline-cloth-poster",
+            "type": "registry:component",
+            "title": "Tideline Cloth Poster",
+            "description": "A deformable WebGL poster with drag and keyboard interactions.",
+            "categories": ["animations"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/tideline-cloth-poster/tideline-cloth-poster.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/tideline-cloth-poster/tideline-cloth-poster.tsx"
+                },
+                {
+                    "path": "src/registry/tideline-cloth-poster/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tideline-cloth-poster/artwork.ts"
+                },
+                {
+                    "path": "src/registry/tideline-cloth-poster/cloth-renderer.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tideline-cloth-poster/cloth-renderer.ts"
+                },
+                {
+                    "path": "src/registry/tideline-cloth-poster/red-cloth-poster.css",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/tideline-cloth-poster/red-cloth-poster.css"
+                }
+            ]
         }
     ]
 }

@@ -10,6 +10,8 @@ export const migratedExperiments = [
     "perspective-card-stack",
     "stamp-gallery",
     "tear-off-boarding-pass",
+    "refractive-card-carousel",
+    "tideline-cloth-poster",
 ] as const;
 
 export type MigratedExperiment = (typeof migratedExperiments)[number];
