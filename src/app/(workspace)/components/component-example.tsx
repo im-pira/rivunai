@@ -7,9 +7,12 @@ import { isMigratedExperiment } from "./migrated-experiments";
 
 const examples: Record<string, ComponentType> = {
     "feature-card": dynamic(() => import("@/examples/feature-card")),
+    "comparison-slider": dynamic(() => import("@/examples/comparison-slider")),
     "contact-highlight-card": dynamic(
         () => import("@/examples/contact-highlight-card"),
     ),
+    "profile-popup": dynamic(() => import("@/examples/profile-popup")),
+    "search-box": dynamic(() => import("@/examples/search-box")),
     "hover-reveal-card": dynamic(() => import("@/examples/hover-reveal-card")),
     "perspective-card-stack": dynamic(
         () => import("@/examples/perspective-card-stack"),

@@ -26,6 +26,10 @@
     );
 }
 
+.stage :global(.comparison-slider-surface) {
+    zoom: min(1, calc((var(--experiment-height) - 24px) / 490px));
+}
+
 .stage :global(.chc) {
     zoom: min(0.8, calc((var(--experiment-width, 320px) - 48px) / 320px));
 }
@@ -36,4 +40,17 @@
 
 .stage :global(.perspective-stack) {
     zoom: 1.12;
+}
+
+.stage[data-experiment="search-box"] > div > div {
+    zoom: 0.85;
+}
+
+.stage[data-experiment="search-box"] > div {
+    align-items: flex-start;
+    padding-top: clamp(44px, 22dvh, 128px);
+}
+
+.stage[data-experiment="comparison-slider"] > div {
+    padding-block: 8px;
 }

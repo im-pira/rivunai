@@ -630,6 +630,27 @@
             ]
         },
         {
+            "name": "comparison-slider",
+            "type": "registry:component",
+            "title": "Comparison Slider",
+            "description": "A draggable grayscale and color comparison with instant Before and After controls.",
+            "categories": ["inputs"],
+            "dependencies": [],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/comparison-slider/comparison-slider.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/comparison-slider/comparison-slider.tsx"
+                },
+                {
+                    "path": "src/registry/comparison-slider/artwork.ts",
+                    "type": "registry:file",
+                    "target": "@components/rivunai/comparison-slider/artwork.ts"
+                }
+            ]
+        },
+        {
             "name": "contact-highlight-card",
             "type": "registry:component",
             "title": "Contact Highlight Card",
@@ -647,6 +668,38 @@
                     "path": "src/registry/contact-highlight-card/contact-highlight-card.css",
                     "type": "registry:file",
                     "target": "@components/rivunai/contact-highlight-card/contact-highlight-card.css"
+                }
+            ]
+        },
+        {
+            "name": "profile-popup",
+            "type": "registry:component",
+            "title": "Profile Popup",
+            "description": "Five empty profile bubbles that fan out and reverse into a single trigger.",
+            "categories": ["animations"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/profile-popup/profile-popup.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/profile-popup/profile-popup.tsx"
+                }
+            ]
+        },
+        {
+            "name": "search-box",
+            "type": "registry:component",
+            "title": "Search Box",
+            "description": "An expanding search control with a theme toggle.",
+            "categories": ["inputs"],
+            "dependencies": ["lucide-react@^1.84.0"],
+            "docs": "Requires React 19 and Tailwind CSS v4.",
+            "files": [
+                {
+                    "path": "src/registry/search-box/search-box.tsx",
+                    "type": "registry:component",
+                    "target": "@components/rivunai/search-box/search-box.tsx"
                 }
             ]
         },

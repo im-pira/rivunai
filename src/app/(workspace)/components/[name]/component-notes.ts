@@ -352,6 +352,28 @@ export const componentNotes: Record<
             },
         },
     },
+    "comparison-slider": {
+        useCases: [
+            "Drag across the original image, select Before or After, or move the divider with the keyboard.",
+        ],
+        props: {
+            imageSrc: {
+                type: "string",
+                defaultValue: "Bundled photograph",
+                description: "Image shown in grayscale and color.",
+            },
+            imageAlt: {
+                type: "string",
+                defaultValue: "Crocheted flower bouquet",
+                description: "Image alternative text.",
+            },
+            defaultPosition: {
+                type: "number",
+                defaultValue: 50,
+                description: "Initial percentage of the grayscale image.",
+            },
+        },
+    },
     "contact-highlight-card": {
         useCases: [
             "Highlight the name or email domain when the corresponding field is selected.",
@@ -366,6 +388,35 @@ export const componentNotes: Record<
                 type: "string",
                 defaultValue: "mailify.co",
                 description: "Domain of the displayed email address.",
+            },
+        },
+    },
+    "profile-popup": {
+        useCases: [
+            "Open the profile cluster to reveal placeholders. The plus signs are decorative.",
+        ],
+        props: {
+            defaultOpen: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Whether the cluster starts open.",
+            },
+        },
+    },
+    "search-box": {
+        useCases: [
+            "Expand the field and type a query. The theme toggle affects this component.",
+        ],
+        props: {
+            defaultOpen: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Whether the search starts expanded.",
+            },
+            defaultDark: {
+                type: "boolean",
+                defaultValue: false,
+                description: "Whether the control starts in dark mode.",
             },
         },
     },

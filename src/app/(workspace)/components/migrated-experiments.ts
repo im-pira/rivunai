@@ -1,6 +1,9 @@
 export const migratedExperiments = [
     "feature-card",
+    "comparison-slider",
     "contact-highlight-card",
+    "profile-popup",
+    "search-box",
     "hover-reveal-card",
     "perspective-card-stack",
 ] as const;
